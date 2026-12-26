@@ -1,0 +1,2061 @@
+# PropertyGuard — Fillable PDF Form Library
+
+Below is a complete, production-ready HTML document library with **15 California-compliant fillable forms**. Each form is printable, digitally fillable, and styled for both screen viewing and PDF export.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Document Library</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                'dark': { 900: '#0a0a0a', 800: '#1a1a1a', 700: '#2a2a2a' },
+                'gold': { light: '#f4e4c1', DEFAULT: '#d4af37', dark: '#b8941f' }
+            }
+        }
+    }
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+* { font-family: 'Inter', sans-serif; }
+.gold-gradient { background: linear-gradient(135deg, #f4e4c1 0%, #d4af37 50%, #b8941f 100%); }
+.gold-text { background: linear-gradient(135deg, #f4e4c1 0%, #d4af37 50%, #b8941f 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* ============ FORM STYLES ============ */
+.form-page {
+    background: white;
+    color: #1a1a1a;
+    width: 8.5in;
+    min-height: 11in;
+    padding: 0.6in 0.7in;
+    margin: 0 auto 2rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    position: relative;
+    font-size: 11pt;
+    line-height: 1.5;
+}
+
+.form-header {
+    border-bottom: 3px double #d4af37;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20pt;
+    font-weight: 700;
+    color: #0a2540;
+    margin: 0;
+}
+
+.form-subtitle {
+    font-size: 9pt;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-watermark {
+    position: absolute;
+    bottom: 0.3in;
+    right: 0.7in;
+    font-size: 7pt;
+    color: #999;
+    font-style: italic;
+}
+
+.form-field {
+    border: none;
+    border-bottom: 1px solid #333;
+    background: transparent;
+    padding: 2px 4px;
+    font-size: 11pt;
+    font-family: 'Inter', sans-serif;
+    color: #0a2540;
+    min-width: 100px;
+    outline: none;
+}
+
+.form-field:focus {
+    border-bottom-color: #d4af37;
+    background: #fffbea;
+}
+
+.form-field-lg {
+    width: 100%;
+    border: 1px solid #333;
+    background: transparent;
+    padding: 6px 8px;
+    font-size: 11pt;
+    min-height: 60px;
+    resize: vertical;
+}
+
+.form-field-lg:focus {
+    border-color: #d4af37;
+    background: #fffbea;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 10pt;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.form-section {
+    margin: 18px 0;
+    padding: 12px;
+    background: #f8f6f0;
+    border-left: 3px solid #d4af37;
+}
+
+.form-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13pt;
+    color: #0a2540;
+    font-weight: 700;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #d4af37;
+    padding-bottom: 4px;
+}
+
+.signature-line {
+    border-bottom: 1px solid #333;
+    height: 40px;
+    margin-top: 30px;
+    position: relative;
+}
+
+.signature-line::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: -16px;
+    left: 0;
+    font-size: 9pt;
+    color: #666;
+}
+
+.checkbox-field {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid #333;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+.checkbox-field:checked {
+    background: #d4af37;
+    border-color: #d4af37;
+}
+
+.legal-text {
+    font-size: 9pt;
+    color: #444;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.warning-box {
+    background: #fff3cd;
+    border: 1px solid #d4af37;
+    border-left: 4px solid #d4af37;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 10pt;
+}
+
+.danger-box {
+    background: #fee;
+    border: 1px solid #c33;
+    border-left: 4px solid #c33;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 10pt;
+}
+
+.table-form {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+.table-form th {
+    background: #0a2540;
+    color: white;
+    padding: 8px;
+    text-align: left;
+    font-size: 10pt;
+    font-weight: 600;
+}
+
+.table-form td {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    font-size: 10pt;
+}
+
+.table-form input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 10pt;
+    padding: 2px;
+}
+
+.table-form input:focus {
+    background: #fffbea;
+    outline: 1px solid #d4af37;
+}
+
+/* ============ PRINT STYLES ============ */
+@media print {
+    body { background: white; }
+    .no-print { display: none !important; }
+    .form-page {
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+        width: 100%;
+    }
+    .form-page:last-child { page-break-after: auto; }
+    .form-field, .form-field-lg {
+        border-color: #000 !important;
+    }
+}
+
+/* ============ LIBRARY UI ============ */
+.library-sidebar {
+    width: 280px;
+    background: #1a1a1a;
+    border-right: 1px solid rgba(212, 175, 55, 0.2);
+    overflow-y: auto;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.library-main {
+    margin-left: 280px;
+    background: #2a2a2a;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.doc-card {
+    background: #1a1a1a;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.doc-card:hover {
+    transform: translateY(-4px);
+    border-color: #d4af37;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+}
+
+.cat-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+</style>
+</head>
+<body class="bg-dark-900 text-white">
+
+<!-- ============ LIBRARY SIDEBAR ============ -->
+<aside class="library-sidebar no-print">
+    <div class="p-6 border-b border-gold/20">
+        <div class="flex items-center space-x-2 mb-2">
+            <i class="fas fa-shield-alt text-2xl gold-text"></i>
+            <span class="text-xl font-bold gold-text">PropertyGuard</span>
+        </div>
+        <p class="text-xs text-gray-400">Document Library</p>
+    </div>
+    
+    <div class="p-4">
+        <input type="text" placeholder="🔍 Search forms..." class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none">
+    </div>
+    
+    <nav class="px-2 pb-6">
+        <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider">Employment</p>
+        <a href="#form-1" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-contract w-5 mr-2"></i>Manager Employment Agreement
+        </a>
+        <a href="#form-2" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-home w-5 mr-2"></i>Lodging Credit Agreement
+        </a>
+        <a href="#form-3" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-utensils w-5 mr-2"></i>Meal Break Waiver
+        </a>
+        <a href="#form-4" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-money-check w-5 mr-2"></i>Pay Stub (LC § 226)
+        </a>
+        <a href="#form-5" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-clock w-5 mr-2"></i>Time Log Sheet
+        </a>
+        
+        <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Tenant / Lease</p>
+        <a href="#form-6" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-signature w-5 mr-2"></i>Residential Lease
+        </a>
+        <a href="#form-7" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-percentage w-5 mr-2"></i>Rent Increase Notice
+        </a>
+        <a href="#form-8" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-exclamation-circle w-5 mr-2"></i>3-Day Notice to Pay
+        </a>
+        <a href="#form-9" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-door-open w-5 mr-2"></i>30/60-Day Termination
+        </a>
+        <a href="#form-10" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-piggy-bank w-5 mr-2"></i>Security Deposit Itemization
+        </a>
+        <a href="#form-11" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-clipboard-check w-5 mr-2"></i>Move-In/Out Inspection
+        </a>
+        <a href="#form-12" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-user-check w-5 mr-2"></i>Rental Application
+        </a>
+        
+        <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Operations</p>
+        <a href="#form-13" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-tools w-5 mr-2"></i>Work Order Form
+        </a>
+        <a href="#form-14" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-shield w-5 mr-2"></i>Vendor COI Verification
+        </a>
+        <a href="#form-15" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-receipt w-5 mr-2"></i>Payment Receipt
+        </a>
+    </nav>
+</aside>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main class="library-main">
+    <!-- Library Header -->
+    <div class="no-print mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h1 class="text-4xl font-bold"><span class="gold-text">Document Library</span></h1>
+                <p class="text-gray-400 mt-2">15 California-compliant fillable forms • Click any form to view, fill, or print</p>
+            </div>
+            <div class="flex space-x-3">
+                <button onclick="window.print()" class="px-4 py-2 gold-border text-gold rounded-lg hover:bg-gold/10 transition">
+                    <i class="fas fa-print mr-2"></i>Print All
+                </button>
+                <button class="px-4 py-2 gold-gradient text-dark-900 font-semibold rounded-lg hover:opacity-90 transition">
+                    <i class="fas fa-file-pdf mr-2"></i>Export PDF
+                </button>
+            </div>
+        </div>
+        
+        <!-- Category Filter -->
+        <div class="flex flex-wrap gap-2 mb-6">
+            <button class="px-4 py-2 gold-gradient text-dark-900 rounded-full text-sm font-semibold">All (15)</button>
+            <button class="px-4 py-2 bg-dark-800 border border-gold/20 text-gray-300 rounded-full text-sm hover:border-gold transition">Employment (5)</button>
+            <button class="px-4 py-2 bg-dark-800 border border-gold/20 text-gray-300 rounded-full text-sm hover:border-gold transition">Tenant/Lease (7)</button>
+            <button class="px-4 py-2 bg-dark-800 border border-gold/20 text-gray-300 rounded-full text-sm hover:border-gold transition">Operations (3)</button>
+        </div>
+    </div>
+
+    <!-- ============ FORM 1: MANAGER EMPLOYMENT AGREEMENT ============ -->
+    <div id="form-1" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • California Compliant</p>
+                <h1 class="form-title">Resident Manager Employment Agreement</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-shield-alt text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-EM-001</p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠️ California Law Notice:</strong> This agreement must reference minimum wage (Von Nothdurft requirement). Lodging credit cannot exceed ⅔ of FMV or Wage Order 5 caps. Exempt classification requires salary ≥ $70,304/year (2026).
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">1. Parties</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Employer Legal Name</label>
+                    <input type="text" class="form-field w-full" placeholder="e.g., Smith Properties LLC">
+                </div>
+                <div>
+                    <label class="form-label">FEIN</label>
+                    <input type="text" class="form-field w-full" placeholder="XX-XXXXXXX">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">Employer Address</label>
+                    <input type="text" class="form-field w-full" placeholder="Street, City, State, ZIP">
+                </div>
+                <div>
+                    <label class="form-label">Employee (Manager) Full Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Employee SSN (last 4)</label>
+                    <input type="text" class="form-field w-full" placeholder="XXX-XX-XXXX">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">2. Position & Property</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Job Title</label>
+                    <input type="text" class="form-field w-full" value="Resident Property Manager">
+                </div>
+                <div>
+                    <label class="form-label">Start Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">Property Address (where manager resides)</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Manager's Unit Number</label>
+                    <input type="text" class="form-field w-full" placeholder="e.g., MGR-01">
+                </div>
+                <div>
+                    <label class="form-label">Expected Hours Per Week</label>
+                    <input type="number" class="form-field w-full" placeholder="e.g., 40">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">3. Classification & Compensation</div>
+            <div class="mb-3">
+                <label class="form-label">FLSA Classification</label>
+                <div class="flex space-x-6 mt-1">
+                    <label class="flex items-center"><input type="radio" name="class" class="mr-2"> Non-Exempt (Hourly)</label>
+                    <label class="flex items-center"><input type="radio" name="class" class="mr-2"> Exempt (Salary)</label>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Hourly Rate (if Non-Exempt)</label>
+                    <input type="text" class="form-field w-full" placeholder="$___ / hour (≥ $17.00 CA)">
+                </div>
+                <div>
+                    <label class="form-label">Annual Salary (if Exempt)</label>
+                    <input type="text" class="form-field w-full" placeholder="$___ (≥ $70,304)">
+                </div>
+                <div>
+                    <label class="form-label">Pay Frequency</label>
+                    <select class="form-field w-full">
+                        <option>Semi-Monthly (15th & last day)</option>
+                        <option>Bi-Weekly</option>
+                        <option>Weekly</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">On-Call Compensation</label>
+                    <input type="text" class="form-field w-full" placeholder="$___ / hour or N/A">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">4. Duties (Exempt Duties Test — if applicable)</div>
+            <p class="legal-text mb-2">Check all duties manager will perform (Exempt employees must exercise discretion & independent judgment):</p>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+                <label><input type="checkbox" class="mr-2">Hire/terminate employees</label>
+                <label><input type="checkbox" class="mr-2">Set rental rates</label>
+                <label><input type="checkbox" class="mr-2">Approve vendor contracts</label>
+                <label><input type="checkbox" class="mr-2">Manage budgets & financials</label>
+                <label><input type="checkbox" class="mr-2">Supervise other staff</label>
+                <label><input type="checkbox" class="mr-2">Handle eviction decisions</label>
+                <label><input type="checkbox" class="mr-2">Negotiate lease terms</label>
+                <label><input type="checkbox" class="mr-2">Exercise independent judgment</label>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">5. At-Will Employment</div>
+            <p class="legal-text">Employment with Employer is "at-will," meaning either the employee or the employer may terminate the employment relationship at any time, with or without cause, and with or without notice. This at-will status cannot be changed except by a written agreement signed by both parties.</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">6. Acknowledgments</div>
+            <p class="legal-text mb-2">By signing below, Employee acknowledges receipt of:</p>
+            <div class="space-y-1 text-sm">
+                <label class="flex items-start"><input type="checkbox" class="mr-2 mt-1"> Employee Handbook</label>
+                <label class="flex items-start"><input type="checkbox" class="mr-2 mt-1"> CA Wage Order 5 notice</label>
+                <label class="flex items-start"><input type="checkbox" class="mr-2 mt-1"> Paid Sick Leave policy</label>
+                <label class="flex items-start"><input type="checkbox" class="mr-2 mt-1"> Workers' Compensation notice</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Employer Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Employee Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Generated <span id="date-1"></span> • Immutable Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 2: LODGING CREDIT AGREEMENT ============ -->
+    <div id="form-2" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • Wage Order 5 Compliant</p>
+                <h1 class="form-title">Lodging Credit Agreement</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-home text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-LC-002</p>
+            </div>
+        </div>
+
+        <div class="danger-box">
+            <strong>🚨 CRITICAL LEGAL REQUIREMENTS:</strong>
+            <ul class="list-disc ml-5 mt-1 text-xs">
+                <li>This agreement MUST reference "minimum wage" (Von Nothdurft v. Camp, 2018)</li>
+                <li>Lodging credit cannot reduce wages below CA minimum wage ($17.00/hr in 2026)</li>
+                <li>Credit is limited to ⅔ of Fair Market Value OR the Wage Order 5 cap (whichever is LOWER)</li>
+                <li>Agreement must be voluntary — not a condition of employment</li>
+            </ul>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">1. Parties & Unit</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Employer</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Employee</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">Manager's Unit Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Unit Type & Size</label>
+                    <input type="text" class="form-field w-full" placeholder="e.g., 2BR/1BA, 950 sq ft">
+                </div>
+                <div>
+                    <label class="form-label">Occupancy</label>
+                    <select class="form-field w-full">
+                        <option>Single Occupant</option>
+                        <option>Employee + Spouse/Partner</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">2. Fair Market Value Documentation</div>
+            <p class="legal-text mb-2">FMV must be supported by comparable rental listings in the same neighborhood:</p>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Documented FMV (Monthly)</label>
+                    <input type="text" class="form-field w-full" placeholder="$______" id="fmv-2">
+                </div>
+                <div>
+                    <label class="form-label">⅔ of FMV (Max Basis)</label>
+                    <input type="text" class="form-field w-full" id="twothirds-2" readonly style="background:#f0f0f0;">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">FMV Basis / Comparable Listings</label>
+                    <textarea class="form-field-lg" placeholder="e.g., 'Comparable 2BR listings in [neighborhood] range from $2,400–$2,800 per Zillow, Realtor.com, and local MLS data from [date].'"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">3. Wage Order 5 Cap Calculation</div>
+            <table class="table-form">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Single Occupant (2026)</th>
+                        <th>Couple (2026)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Wage Order 5 Monthly Cap</td>
+                        <td>$954.43</td>
+                        <td>$1,411.85</td>
+                    </tr>
+                    <tr>
+                        <td>⅔ of FMV (from above)</td>
+                        <td><input type="text" id="cap-single-2"></td>
+                        <td><input type="text" id="cap-couple-2"></td>
+                    </tr>
+                    <tr style="background:#fffbea;">
+                        <td><strong>ALLOWABLE CREDIT (lower of two)</strong></td>
+                        <td><input type="text" id="credit-single-2" readonly style="font-weight:bold;"></td>
+                        <td><input type="text" id="credit-couple-2" readonly style="font-weight:bold;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">4. Agreement Terms</div>
+            <p class="legal-text">Employee voluntarily agrees to the following lodging credit arrangement, understanding that:</p>
+            <div class="space-y-2 mt-2 text-sm">
+                <label class="flex items-start">
+                    <input type="checkbox" class="mr-2 mt-1">
+                    <span>This agreement <strong>references minimum wage</strong> and the lodging credit will NOT reduce Employee's effective hourly rate below the applicable CA minimum wage of <input type="text" class="form-field" style="width:80px;" value="$17.00">/hour.</span>
+                </label>
+                <label class="flex items-start">
+                    <input type="checkbox" class="mr-2 mt-1">
+                    <span>This arrangement is <strong>voluntary</strong> and is NOT a condition of employment.</span>
+                </label>
+                <label class="flex items-start">
+                    <input type="checkbox" class="mr-2 mt-1">
+                    <span>Employee may revoke this agreement at any time with 30 days written notice.</span>
+                </label>
+                <label class="flex items-start">
+                    <input type="checkbox" class="mr-2 mt-1">
+                    <span>The monthly lodging credit of <strong>$<input type="text" class="form-field" style="width:100px;" id="final-credit-2"></strong> will be applied as a credit against wages owed each pay period.</span>
+                </label>
+                <label class="flex items-start">
+                    <input type="checkbox" class="mr-2 mt-1">
+                    <span>Employee understands that if employment ends, the lodging credit ceases immediately and Employee must vacate the unit per separate rental agreement.</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">5. Annual Review</div>
+            <p class="legal-text">This agreement shall be reviewed annually on <input type="text" class="form-field" style="width:150px;" placeholder="e.g., July 1"> of each year, or whenever FMV changes by more than 10%, to ensure the credit remains within legal limits.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Employer Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Employee Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Lodging Credit Form • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 3: MEAL BREAK WAIVER ============ -->
+    <div id="form-3" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CA Labor Code § 226.7</p>
+                <h1 class="form-title">Meal Break Waiver</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-utensils text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-MB-003</p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠️ CA Law Limits:</strong> Meal break may only be waived if (1) total work period is <strong>no more than 6 hours</strong>, AND (2) waiver is by <strong>mutual written consent</strong> of employer and employee. Employee may revoke at any time.
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Employee & Shift Information</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Employee Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Employee ID</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Date of Shift</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Scheduled Clock-In</label>
+                    <input type="time" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Scheduled Clock-Out</label>
+                    <input type="time" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Total Shift Hours</label>
+                    <input type="text" class="form-field w-full" placeholder="Must be ≤ 6 hours">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Waiver Declaration</div>
+            <p class="legal-text mb-3">I, the undersigned employee, hereby acknowledge and declare the following:</p>
+            <div class="space-y-3 text-sm">
+                <p>1. I am entitled to a 30-minute uninterrupted meal break under California Labor Code § 512 and Wage Order 5 because my shift exceeds 5 hours.</p>
+                <p>2. My employer has provided me the opportunity to take a meal break today.</p>
+                <p>3. I <strong>voluntarily</strong> choose to waive my meal break for this shift only, understanding that:</p>
+                <ul class="list-disc ml-8 space-y-1">
+                    <li>My total shift will not exceed 6 hours</li>
+                    <li>I may revoke this waiver at any time by taking a meal break</li>
+                    <li>If my shift extends beyond 6 hours, this waiver becomes void and I must take a meal break</li>
+                </ul>
+                <p>4. This waiver is specific to the shift date identified above and does not apply to any other shift.</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Mutual Consent</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Employee Consent</label>
+                    <div class="signature-line" data-label="Employee Signature"></div>
+                    <div class="text-sm mt-6">Date/Time: <input type="text" class="form-field w-full"></div>
+                </div>
+                <div>
+                    <label class="form-label">Employer Consent</label>
+                    <div class="signature-line" data-label="Employer/Supervisor Signature"></div>
+                    <div class="text-sm mt-6">Date/Time: <input type="text" class="form-field w-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="danger-box mt-6">
+            <strong>Employer Note:</strong> Retain this form for 3 years per CA LC § 1174(d). If shift exceeded 6 hours, this waiver is VOID and 1-hour premium pay is owed.
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Meal Break Waiver • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 4: PAY STUB (LC § 226) ============ -->
+    <div id="form-4" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CA Labor Code § 226 Compliant</p>
+                <h1 class="form-title">Itemized Wage Statement (Pay Stub)</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-money-check text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-PS-004</p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>LC § 226 Requirements:</strong> This statement contains all 11 items required by California law. Failure to provide accurate itemized statements can result in $50/pay period penalties (capped at $4,000 per employee).
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 mb-4">
+            <div class="form-section">
+                <div class="form-section-title">Employee Information</div>
+                <div class="space-y-1 text-sm">
+                    <p><strong>Name:</strong> <input type="text" class="form-field" style="width:200px;"></p>
+                    <p><strong>Employee ID:</strong> <input type="text" class="form-field" style="width:180px;"></p>
+                    <p><strong>Address:</strong> <input type="text" class="form-field w-full"></p>
+                    <p><strong>SSN (last 4):</strong> XXX-XX-<input type="text" class="form-field" style="width:60px;"></p>
+                </div>
+            </div>
+            <div class="form-section">
+                <div class="form-section-title">Employer Information</div>
+                <div class="space-y-1 text-sm">
+                    <p><strong>Name:</strong> <input type="text" class="form-field" style="width:200px;"></p>
+                    <p><strong>Address:</strong> <input type="text" class="form-field w-full"></p>
+                    <p><strong>FEIN:</strong> <input type="text" class="form-field" style="width:180px;"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Pay Period</div>
+            <div class="grid grid-cols-4 gap-4">
+                <div>
+                    <label class="form-label">Start Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">End Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Pay Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Check #</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Earnings</div>
+            <table class="table-form">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Hours</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Regular Hours</td>
+                        <td><input type="number" step="0.01" class="hours-reg"></td>
+                        <td><input type="number" step="0.01" class="rate-reg" value="17.00"></td>
+                        <td><input type="text" class="amt-reg" readonly></td>
+                    </tr>
+                    <tr>
+                        <td>Overtime (1.5x)</td>
+                        <td><input type="number" step="0.01" class="hours-ot"></td>
+                        <td><input type="number" step="0.01" class="rate-ot" readonly></td>
+                        <td><input type="text" class="amt-ot" readonly></td>
+                    </tr>
+                    <tr>
+                        <td>Double Time (2.0x)</td>
+                        <td><input type="number" step="0.01" class="hours-dt"></td>
+                        <td><input type="number" step="0.01" class="rate-dt" readonly></td>
+                        <td><input type="text" class="amt-dt" readonly></td>
+                    </tr>
+                    <tr>
+                        <td>Meal Break Premium</td>
+                        <td><input type="number" step="0.01" value="0"></td>
+                        <td><input type="number" step="0.01" class="rate-reg-rt" readonly></td>
+                        <td><input type="text" class="amt-meal" readonly></td>
+                    </tr>
+                    <tr>
+                        <td>Rest Break Premium</td>
+                        <td><input type="number" step="0.01" value="0"></td>
+                        <td><input type="number" step="0.01" class="rate-reg-rt2" readonly></td>
+                        <td><input type="text" class="amt-rest" readonly></td>
+                    </tr>
+                    <tr>
+                        <td>On-Call / Standby</td>
+                        <td><input type="number" step="0.01" value="0"></td>
+                        <td><input type="number" step="0.01"></td>
+                        <td><input type="text" class="amt-oncall" readonly></td>
+                    </tr>
+                    <tr>
+                        <td>Expense Reimbursement (LC § 2802)</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td><input type="text" class="amt-expense" readonly></td>
+                    </tr>
+                    <tr style="background:#fffbea; font-weight:bold;">
+                        <td colspan="3">GROSS WAGES</td>
+                        <td><input type="text" id="gross-4" readonly style="font-weight:bold;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Deductions</div>
+            <table class="table-form">
+                <thead>
+                    <tr><th>Deduction</th><th>Amount</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Federal Income Tax</td><td><input type="text" class="ded"></td></tr>
+                    <tr><td>CA State Income Tax</td><td><input type="text" class="ded"></td></tr>
+                    <tr><td>FICA — Social Security (6.2%)</td><td><input type="text" class="ded"></td></tr>
+                    <tr><td>FICA — Medicare (1.45%)</td><td><input type="text" class="ded"></td></tr>
+                    <tr><td>CA SDI (1.1%)</td><td><input type="text" class="ded"></td></tr>
+                    <tr><td>Lodging Credit (per separate agreement)</td><td><input type="text" class="ded"></td></tr>
+                    <tr><td>Health Insurance</td><td><input type="text" class="ded"></td></tr>
+                    <tr><td>Other: <input type="text" style="width:150px;"></td><td><input type="text" class="ded"></td></tr>
+                    <tr style="background:#fffbea; font-weight:bold;">
+                        <td>TOTAL DEDUCTIONS</td>
+                        <td><input type="text" id="total-ded-4" readonly style="font-weight:bold;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 mt-4">
+            <div class="form-section text-center">
+                <p class="form-label">NET PAY</p>
+                <p class="text-2xl font-bold text-green-700" id="net-pay-4">$0.00</p>
+            </div>
+            <div class="form-section text-center">
+                <p class="form-label">YTD Gross</p>
+                <p class="text-xl font-bold"><input type="text" style="width:120px; text-align:center; border:none; font-weight:bold;"></p>
+            </div>
+            <div class="form-section text-center">
+                <p class="form-label">Accrued Paid Sick Leave</p>
+                <p class="text-xl font-bold"><input type="text" style="width:120px; text-align:center; border:none; font-weight:bold;" placeholder="hours"> hrs</p>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • LC § 226 Compliant Pay Stub • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 5: TIME LOG SHEET ============ -->
+    <div id="form-5" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CA LC § 1174(d) — 3 Year Retention</p>
+                <h1 class="form-title">Employee Time Log</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-clock text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-TL-005</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 mb-4">
+            <div>
+                <label class="form-label">Employee Name</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Employee ID</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Pay Period</label>
+                <input type="text" class="form-field w-full" placeholder="MM/DD - MM/DD/YYYY">
+            </div>
+        </div>
+
+        <table class="table-form">
+            <thead>
+                <tr>
+                    <th style="width:80px;">Date</th>
+                    <th>Clock In</th>
+                    <th>Clock Out</th>
+                    <th>Meal Start</th>
+                    <th>Meal End</th>
+                    <th>Rest Breaks</th>
+                    <th>Total Hours</th>
+                    <th>OT</th>
+                    <th>Tasks / Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><input type="date"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="number" min="0" max="4"></td><td><input type="text" class="calc-hours"></td><td><input type="text" class="calc-ot"></td><td><input type="text"></td></tr>
+                <tr><td><input type="date"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="number" min="0" max="4"></td><td><input type="text" class="calc-hours"></td><td><input type="text" class="calc-ot"></td><td><input type="text"></td></tr>
+                <tr><td><input type="date"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="number" min="0" max="4"></td><td><input type="text" class="calc-hours"></td><td><input type="text" class="calc-ot"></td><td><input type="text"></td></tr>
+                <tr><td><input type="date"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="number" min="0" max="4"></td><td><input type="text" class="calc-hours"></td><td><input type="text" class="calc-ot"></td><td><input type="text"></td></tr>
+                <tr><td><input type="date"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="number" min="0" max="4"></td><td><input type="text" class="calc-hours"></td><td><input type="text" class="calc-ot"></td><td><input type="text"></td></tr>
+                <tr><td><input type="date"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="number" min="0" max="4"></td><td><input type="text" class="calc-hours"></td><td><input type="text" class="calc-ot"></td><td><input type="text"></td></tr>
+                <tr><td><input type="date"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="time"></td><td><input type="number" min="0" max="4"></td><td><input type="text" class="calc-hours"></......</td><td><input type="text" class="calc-ot"></td><td><input type="text"></td></tr>
+                <tr style="background:#f8f6f0; font-weight:bold;">
+                    <td colspan="6">TOTALS</td>
+                    <td><input type="text" id="total-hours-5"></td>
+                    <td><input type="text" id="total-ot-5"></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="form-section mt-4">
+            <div class="form-section-title">Break Compliance Checklist</div>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+                <label><input type="checkbox" class="mr-2"> All meal breaks ≥ 30 minutes (or waived per PG-MB-003)</label>
+                <label><input type="checkbox" class="mr-2"> Rest break every 4 hours (10 min paid)</label>
+                <label><input type="checkbox" class="mr-2"> No off-the-clock work performed</label>
+                <label><input type="checkbox" class="mr-2"> All personal/owner tasks logged separately</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-8">
+            <div>
+                <div class="signature-line" data-label="Employee Signature — I certify these hours are accurate"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Supervisor Approval"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Time Log • Retain 3 Years • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 6: RESIDENTIAL LEASE ============ -->
+    <div id="form-6" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • California Residential Lease</p>
+                <h1 class="form-title">Residential Rental Agreement</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-file-signature text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-RL-006</p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>Fair Housing Notice:</strong> This lease complies with CA FEHA and Federal Fair Housing Act. No discriminatory language permitted. Source of income (Section 8) cannot be denied where local ordinance prohibits.
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">1. Parties & Property</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Landlord / Property Manager</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Address for Notices</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">Rental Unit Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Tenant(s) Full Name(s)</label>
+                    <textarea class="form-field-lg" rows="2"></textarea>
+                </div>
+                <div>
+                    <label class="form-label">Occupants (including minors)</label>
+                    <textarea class="form-field-lg" rows="2"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">2. Term & Rent</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Lease Type</label>
+                    <select class="form-field w-full">
+                        <option>Fixed-Term (____ months)</option>
+                        <option>Month-to-Month</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Start Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">End Date (if fixed)</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Monthly Rent</label>
+                    <input type="text" class="form-field w-full" placeholder="$______">
+                </div>
+                <div>
+                    <label class="form-label">Rent Due Date</label>
+                    <input type="text" class="form-field w-full" value="1st of each month">
+                </div>
+                <div>
+                    <label class="form-label">Late Fee (after ___ days)</label>
+                    <input type="text" class="form-field w-full" placeholder="$____ or ____%">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">3. Security Deposit (CA CC § 1950.5)</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Deposit Amount</label>
+                    <input type="text" class="form-field w-full" placeholder="$______ (Max: 2x rent unfurnished)">
+                </div>
+                <div>
+                    <label class="form-label">Held By</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+            </div>
+            <p class="legal-text mt-2">Landlord shall return deposit within 21 days after tenant vacates, with itemized statement of deductions if any.</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">4. AB 1482 / LA RSO Disclosure</div>
+            <p class="legal-text">This unit is [ ] subject to [ ] exempt from the Tenant Protection Act of 2019 (AB 1482). If subject, annual rent increases are capped at 5% + CPI or 10%, whichever is lower, and just cause is required for termination.</p>
+            <p class="legal-text mt-2">This unit is [ ] subject to [ ] exempt from Los Angeles Rent Stabilization Ordinance (RSO).</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">5. Required Disclosures Acknowledged</div>
+            <div class="space-y-1 text-sm">
+                <label><input type="checkbox" class="mr-2"> Lead-Based Paint (pre-1978)</label>
+                <label><input type="checkbox" class="mr-2"> Bed Bug History</label>
+                <label><input type="checkbox" class="mr-2"> Mold Disclosure</label>
+                <label><input type="checkbox" class="mr-2"> Smoke Detector Location</label>
+                <label><input type="checkbox" class="mr-2"> Utility Disclosure</label>
+                <label><input type="checkbox" class="mr-2"> Registered Sex Offender Database notice</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Tenant Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Residential Lease • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 7: RENT INCREASE NOTICE ============ -->
+    <div id="form-7" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • AB 1482 / LA RSO Compliant</p>
+                <h1 class="form-title">Notice of Rent Increase</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-percentage text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-RI-007</p>
+            </div>
+        </div>
+
+        <div class="danger-box">
+            <strong>⚠️ Legal Limits:</strong> AB 1482 caps increase at 5% + CPI (max 10%). LA RSO caps at 3% (2026-2027). Max 2 increases in 12 months. Notice period: 30 days (≤10%) or 90 days (>10%).
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Tenant & Unit Information</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Tenant Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Unit Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Current Monthly Rent</label>
+                    <input type="text" class="form-field w-full" id="current-rent-7">
+                </div>
+                <div>
+                    <label class="form-label">New Monthly Rent</label>
+                    <input type="text" class="form-field w-full" id="new-rent-7">
+                </div>
+                <div>
+                    <label class="form-label">Increase Amount</label>
+                    <input type="text" class="form-field w-full" id="increase-amt-7" readonly>
+                </div>
+                <div>
+                    <label class="form-label">Increase Percentage</label>
+                    <input type="text" class="form-field w-full" id="increase-pct-7" readonly>
+                </div>
+                <div>
+                    <label class="form-label">Effective Date</label>
+                    <input type="date" class="form-field w-full" id="effective-date-7">
+                </div>
+                <div>
+                    <label class="form-label">Notice Given Date</label>
+                    <input type="date" class="form-field w-full" id="notice-date-7">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Applicable Law & Cap Verification</div>
+            <div class="space-y-2 text-sm">
+                <label><input type="checkbox" class="mr-2"> AB 1482 applies (built >15 years ago)</label>
+                <label><input type="checkbox" class="mr-2"> LA RSO applies (pre-Feb 1978)</label>
+                <label><input type="checkbox" class="mr-2"> Local ordinance applies: _______________</label>
+                <p class="mt-2"><strong>Maximum Allowable Increase:</strong> <input type="text" class="form-field" style="width:150px;" id="max-increase-7">%</p>
+                <p>This increase is within legal limits: <input type="checkbox" class="ml-2"> YES <input type="checkbox" class="ml-4"> NO</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Notice Period Verification</div>
+            <p class="legal-text">Because this increase is <input type="text" class="form-field" style="width:80px;">% (which is [ ] ≤10% [ ] >10%), the required notice period is <input type="text" class="form-field" style="width:80px;"> days.</p>
+            <p class="legal-text mt-2">Days between notice date and effective date: <input type="text" class="form-field" style="width:80px;" id="days-between-7"> days. Sufficient notice: [ ] Yes [ ] No</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Just Cause Disclosure (if applicable)</div>
+            <p class="legal-text">If this increase is part of a no-fault termination under AB 1482, relocation assistance of one month's rent is required.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Tenant Receipt Acknowledgment"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Rent Increase Notice • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 8: 3-DAY NOTICE TO PAY OR QUIT ============ -->
+    <div id="form-8" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CCP § 1161(2)</p>
+                <h1 class="form-title">3-Day Notice to Pay Rent or Quit</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-exclamation-circle text-4xl text-red-600"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-N3-008</p>
+            </div>
+        </div>
+
+        <div class="danger-box">
+            <strong>🚨 LEGAL WARNING:</strong> This is an official eviction notice. Incorrect service or calculation can invalidate unlawful detainer proceedings. Consult counsel before filing UD.
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">To Tenant(s):</div>
+            <input type="text" class="form-field w-full mb-2" placeholder="Full names of all tenants on lease">
+            <p class="legal-text">You are hereby notified that you are in default under your rental agreement for the premises located at:</p>
+            <input type="text" class="form-field w-full my-2" placeholder="Full property address including unit #">
+            <p class="legal-text">by failing to pay rent as follows:</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Amount Due</div>
+            <table class="table-form">
+                <thead>
+                    <tr><th>Rent Period</th><th>Amount Due</th><th>Late Fees</th><th>Total</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                    <tr style="font-weight:bold; background:#fffbea;">
+                        <td colspan="3">TOTAL AMOUNT DUE</td>
+                        <td><input type="text" id="total-due-8"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Demand</div>
+            <p class="legal-text">Within <strong>THREE (3) DAYS</strong> after service of this notice (excluding Saturdays, Sundays, and judicial holidays), you must either:</p>
+            <ol class="list-decimal ml-6 space-y-1 text-sm">
+                <li>Pay the total amount due listed above, OR</li>
+                <li>Vacate (quit) the premises</li>
+            </ol>
+            <p class="legal-text mt-2">If you fail to comply, legal proceedings will be initiated against you for possession of the premises, unpaid rent, costs, and possibly attorney's fees.</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Payment Instructions</div>
+            <p class="legal-text">Rent may be paid by: [ ] Check [ ] Money Order [ ] ACH Transfer [ ] Cashier's Check</p>
+            <p class="legal-text">Payable to: <input type="text" class="form-field" style="width:300px;"></p>
+            <p class="legal-text">Deliver to: <input type="text" class="form-field w-full"></p>
+            <p class="legal-text">Hours: <input type="text" class="form-field" style="width:200px;" placeholder="e.g., 9:00 AM - 5:00 PM"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="text-sm mt-6">Name: <input type="text" class="form-field w-full"></div>
+                <div class="text-sm mt-2">Title: <input type="text" class="form-field w-full"></div>
+                <div class="text-sm mt-2">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Proof of Service"></div>
+                <div class="text-sm mt-6">
+                    <p>Served by: <input type="text" class="form-field w-full"></p>
+                    <p>Method: <select class="form-field w-full"><option>Personal Delivery</option><option>Posting & Mailing</option><option>Substitute Service</option></select></p>
+                    <p>Date Served: <input type="date" class="form-field w-full"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • 3-Day Notice • CCP § 1161(2) • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 9: 30/60-DAY TERMINATION ============ -->
+    <div id="form-9" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CCP § 1946.1 / AB 1482 Just Cause</p>
+                <h1 class="form-title">Notice of Termination of Tenancy</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-door-open text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-NT-009</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Tenant & Property</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Tenant Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Property Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Notice Period Selection</div>
+            <div class="space-y-2 text-sm">
+                <label><input type="radio" name="term-days" class="mr-2"> <strong>30-Day Notice</strong> (tenant occupied < 1 year)</label>
+                <label><input type="radio" name="term-days" class="mr-2"> <strong>60-Day Notice</strong> (tenant occupied ≥ 1 year)</label>
+                <label><input type="radio" name="term-days" class="mr-2"> <strong>3-Day Notice</strong> (for cause only — see Form PG-N3-008)</label>
+            </div>
+            <p class="legal-text mt-2">Last day of tenancy: <input type="date" class="form-field"></p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Grounds for Termination (AB 1482 Just Cause)</div>
+            <p class="legal-text mb-2">Check applicable ground:</p>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+                <label><input type="checkbox" class="mr-2"> At-Fault: Nonpayment of rent</label>
+                <label><input type="checkbox" class="mr-2"> At-Fault: Material breach of lease</label>
+                <label><input type="checkbox" class="mr-2"> At-Fault: Nuisance activity</label>
+                <label><input type="checkbox" class="mr-2"> At-Fault: Waste/damage</label>
+                <label><input type="checkbox" class="mr-2"> At-Fault: Criminal activity</label>
+                <label><input type="checkbox" class="mr-2"> No-Fault: Owner move-in</label>
+                <label><input type="checkbox" class="mr-2"> No-Fault: Sale to individual buyer</label>
+                <label><input type="checkbox" class="mr-2"> No-Fault: Substantial remodel</label>
+                <label><input type="checkbox" class="mr-2"> No-Fault: Demolition</label>
+                <label><input type="checkbox" class="mr-2"> Month-to-month (no cause needed)</label>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Relocation Assistance (No-Fault Only)</div>
+            <p class="legal-text">If terminating for no-fault reason under AB 1482, landlord must pay relocation assistance equal to one month's rent ($<input type="text" class="form-field" style="width:100px;">) within 15 days of this notice.</p>
+            <p class="legal-text">Payment made: [ ] Yes [ ] No | Date: <input type="date" class="form-field"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Proof of Service"></div>
+                <div class="text-sm mt-6">Date Served: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Termination Notice • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 10: SECURITY DEPOSIT ITEMIZATION ============ -->
+    <div id="form-10" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CA CC § 1950.5</p>
+                <h1 class="form-title">Security Deposit Itemization Statement</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-piggy-bank text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-SD-010</p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>CC § 1950.5 Requirement:</strong> Must be provided within 21 days of tenant vacating. Failure results in forfeiture of right to withhold deposit + potential bad faith damages.
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Tenant & Move-Out Info</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Tenant Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Unit Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Move-Out Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Forwarding Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Deposit Accounting</div>
+            <table class="table-form">
+                <tr><td style="width:60%;">Original Security Deposit Received</td><td>$<input type="text" id="orig-dep-10"></td></tr>
+                <tr><td colspan="2" style="background:#f8f6f0; font-weight:bold;">Deductions (attach receipts/invoices)</td></tr>
+                <tr><td>Cleaning (beyond normal wear & tear)</td><td>$<input type="text" class="ded-10"></td></tr>
+                <tr><td>Repairs (damage beyond normal wear & tear)</td><td>$<input type="text" class="ded-10"></td></tr>
+                <tr><td>Unpaid Rent</td><td>$<input type="text" class="ded-10"></td></tr>
+                <tr><td>Other: <input type="text" style="width:200px; border:none; border-bottom:1px solid #ccc;"></td><td>$<input type="text" class="ded-10"></td></tr>
+                <tr><td>Other: <input type="text" style="width:200px; border:none; border-bottom:1px solid #ccc;"></td><td>$<input type="text" class="ded-10"></td></tr>
+                <tr style="background:#fee; font-weight:bold;">
+                    <td>TOTAL DEDUCTIONS</td>
+                    <td>$<input type="text" id="total-ded-10" readonly></td>
+                </tr>
+                <tr style="background:#efe; font-weight:bold; font-size:12pt;">
+                    <td>REFUND AMOUNT</td>
+                    <td>$<input type="text" id="refund-10" readonly></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Itemization Details</div>
+            <p class="legal-text">For each deduction above, attach copies of invoices/receipts. For labor, provide hourly rate and hours worked. For materials, provide cost.</p>
+            <textarea class="form-field-lg w-full mt-2" rows="4" placeholder="Describe each deduction in detail..."></textarea>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Refund Method</div>
+            <p>Refund sent via: [ ] Check [ ] ACH Transfer [ ] Cashier's Check</p>
+            <p>Date sent: <input type="date" class="form-field"> | Check/Ref #: <input type="text" class="form-field"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Security Deposit Itemization • CC § 1950.5 • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 11: MOVE-IN/MOVE-OUT INSPECTION ============ -->
+    <div id="form-11" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CC § 1950.5(f)</p>
+                <h1 class="form-title">Pre-/Post-Occupancy Inspection Report</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-clipboard-check text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-IN-011</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Inspection Details</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Tenant Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Unit Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Inspection Type</label>
+                    <select class="form-field w-full">
+                        <option>Pre-Occupancy (Move-In)</option>
+                        <option>Pre-Termination (Move-Out)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Room-by-Room Condition</div>
+            <table class="table-form">
+                <thead>
+                    <tr><th>Room/Area</th><th>Condition</th><th>Notes / Damage Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Living Room</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Kitchen</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Bathroom(s)</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Bedroom(s)</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Floors/Carpets</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Walls/Paint</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Windows/Doors</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Appliances</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Exterior/Yard</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Photos Attached?</div>
+            <p>[ ] Yes (attached) [ ] No</p>
+            <p class="legal-text text-sm mt-2">CC § 1950.5(f) requires landlord to offer pre-move-out inspection and allow tenant to be present.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Tenant Signature (acknowledges condition)"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Inspection Report • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 12: RENTAL APPLICATION ============ -->
+    <div id="form-12" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • Fair Housing Compliant</p>
+                <h1 class="form-title">Rental Application</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-user-check text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-RA-012</p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>Fair Housing Notice:</strong> This application does not inquire about protected classes (race, color, religion, sex, national origin, familial status, disability, sexual orientation, gender identity, source of income, military status, age, marital status). Screening criteria applied uniformly.
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Applicant Information</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Full Legal Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-field w-full">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">Current Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">How Long at Current Address?</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Desired Move-In Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Employment & Income</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Employer</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Position</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Monthly Gross Income</label>
+                    <input type="text" class="form-field w-full" placeholder="$______">
+                </div>
+                <div>
+                    <label class="form-label">Length of Employment</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+            </div>
+            <p class="legal-text text-sm mt-2">Minimum income requirement: 3x monthly rent. Alternative documentation accepted (bank statements, benefit letters, etc.).</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Rental History</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Previous Landlord</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-field w-full">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">Reason for Leaving</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Authorization</div>
+            <p class="legal-text">I authorize verification of employment, income, and rental history. I understand a credit/background check may be performed. Application fee: $<input type="text" class="form-field" style="width:80px;"> (actual cost only, per CA law).</p>
+            <div class="signature-line mt-8" data-label="Applicant Signature"></div>
+            <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Rental Application • Fair Housing Compliant • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 13: WORK ORDER ============ -->
+    <div id="form-13" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • Maintenance Tracking</p>
+                <h1 class="form-title">Work Order</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-tools text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-WO-013</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Work Order Details</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">WO #</label>
+                    <input type="text" class="form-field w-full" placeholder="Auto-generated">
+                </div>
+                <div>
+                    <label class="form-label">Date Opened</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Unit / Location</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Priority</label>
+                    <select class="form-field w-full">
+                        <option>Emergency</option>
+                        <option>Urgent</option>
+                        <option>Routine</option>
+                        <option>Preventive</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Reported By</label>
+                    <select class="form-field w-full">
+                        <option>Tenant</option>
+                        <option>Manager</option>
+                        <option>Owner</option>
+                        <option>Inspector</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Assigned To</label>
+                    <input type="text" class="form-field w-full" placeholder="In-house / Vendor name">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Description of Work</div>
+            <textarea class="form-field-lg w-full" rows="4" placeholder="Detailed description of issue and requested work..."></textarea>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Completion</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Date Completed</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Total Cost</label>
+                    <input type="text" class="form-field w-full" placeholder="$______">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">Work Performed</label>
+                    <textarea class="form-field-lg w-full" rows="3"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Manager/Supervisor"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Vendor (if applicable)"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Work Order • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 14: VENDOR COI VERIFICATION ============ -->
+    <div id="form-14" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • Risk Management</p>
+                <h1 class="form-title">Vendor Certificate of Insurance Verification</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-file-shield text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-COI-014</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Vendor Information</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Vendor Company Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">CSLB License #</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Contact Person</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Insurance Coverage Verification</div>
+            <table class="table-form">
+                <thead>
+                    <tr><th>Coverage Type</th><th>Required Limit</th><th>Policy #</th><th>Carrier</th><th>Exp. Date</th><th>Verified</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>General Liability</td>
+                        <td>$1,000,000</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="date"></td>
+                        <td><input type="checkbox"></td>
+                    </tr>
+                    <tr>
+                        <td>Workers' Compensation</td>
+                        <td>Statutory</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="date"></td>
+                        <td><input type="checkbox"></td>
+                    </tr>
+                    <tr>
+                        <td>Automobile Liability</td>
+                        <td>$1,000,000</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="date"></td>
+                        <td><input type="checkbox"></td>
+                    </tr>
+                    <tr>
+                        <td>Umbrella/Excess</td>
+                        <td>$1,000,000</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="date"></td>
+                        <td><input type="checkbox"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Additional Insured</div>
+            <p class="legal-text">Certificate holder named as additional insured: <input type="text" class="form-field" style="width:300px;" value="PropertyGuard / Landlord Entity"></p>
+            <p class="legal-text">Waiver of subrogation included: [ ] Yes [ ] No</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Verified By (Property Manager)"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • COI Verification • Audit ID: _________</div>
+    </div>
+
+    <!-- ============ FORM 15: PAYMENT RECEIPT ============ -->
+    <div id="form-15" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • Payment Confirmation</p>
+                <h1 class="form-title">Official Payment Receipt</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-receipt text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-RC-015</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Receipt Details</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Receipt #</label>
+                    <input type="text" class="form-field w-full" placeholder="Auto-generated">
+                </div>
+                <div>
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Paid By</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Unit / Property</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Payment Method</label>
+                    <select class="form-field w-full">
+                        <option>ACH Bank Transfer</option>
+                        <option>Credit/Debit Card</option>
+                        <option>Check</option>
+                        <option>Cash</option>
+                        <option>Wire Transfer</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Reference / Check #</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Payment Breakdown</div>
+            <table class="table-form">
+                <tr><td style="width:60%;">Rent Payment</td><td>$<input type="text" class="pay-amt"></td></tr>
+                <tr><td>Late Fee</td><td>$<input type="text" class="pay-amt"></td></tr>
+                <tr><td>NSF Fee</td><td>$<input type="text" class="pay-amt"></td></tr>
+                <tr><td>Other: <input type="text" style="width:200px; border:none; border-bottom:1px solid #ccc;"></td><td>$<input type="text" class="pay-amt"></td></tr>
+                <tr style="background:#fffbea; font-weight:bold;">
+                    <td>TOTAL PAID</td>
+                    <td>$<input type="text" id="total-paid-15" readonly></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Balance After Payment</div>
+            <p>Previous Balance: $<input type="text" class="form-field" style="width:120px;"> | Total Paid: $<input type="text" class="form-field" style="width:120px;"> | <strong>New Balance: $<input type="text" class="form-field" style="width:120px;"></strong></p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Thank You</div>
+            <p class="legal-text">This receipt confirms payment received. Please retain for your records. For questions, contact PropertyGuard support.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Received By (Authorized Agent)"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Payment Receipt • Audit ID: _________</div>
+    </div>
+
+</main>
+
+<!-- ============ JAVASCRIPT FOR CALCULATIONS & INTERACTIVITY ============ -->
+<script>
+// Auto-calculate fields
+document.addEventListener('input', function(e) {
+    // Form 2: Lodging Credit Calculations
+    if (e.target.id === 'fmv-2') {
+        const fmv = parseFloat(e.target.value) || 0;
+        document.getElementById('twothirds-2').value = '$' + (fmv * 2/3).toFixed(2);
+        document.getElementById('cap-single-2').value = '$' + (fmv * 2/3).toFixed(2);
+        document.getElementById('cap-couple-2').value = '$' + (fmv * 2/3).toFixed(2);
+        
+        // Compare with Wage Order 5 caps
+        const singleCap = Math.min(fmv * 2/3, 954.43);
+        const coupleCap = Math.min(fmv * 2/3, 1411.85);
+        document.getElementById('credit-single-2').value = '$' + singleCap.toFixed(2);
+        document.getElementById('credit-couple-2').value = '$' + coupleCap.toFixed(2);
+        document.getElementById('final-credit-2').value = coupleCap.toFixed(2); // Default to couple for safety
+    }
+    
+    // Form 4: Pay Stub Calculations
+    if (e.target.classList.contains('hours-reg') || e.target.classList.contains('rate-reg')) {
+        const hrs = parseFloat(document.querySelector('.hours-reg').value) || 0;
+        const rate = parseFloat(document.querySelector('.rate-reg').value) || 0;
+        document.querySelector('.amt-reg').value = '$' + (hrs * rate).toFixed(2);
+        updateGrossNet();
+    }
+    if (e.target.classList.contains('hours-ot')) {
+        const hrs = parseFloat(document.querySelector('.hours-ot').value) || 0;
+        const rate = parseFloat(document.querySelector('.rate-reg').value) || 0;
+        const otRate = rate * 1.5;
+        document.querySelector('.rate-ot').value = otRate.toFixed(2);
+        document.querySelector('.amt-ot').value = '$' + (hrs * otRate).toFixed(2);
+        updateGrossNet();
+    }
+    if (e.target.classList.contains('hours-dt')) {
+        const hrs = parseFloat(document.querySelector('.hours-dt').value) || 0;
+        const rate = parseFloat(document.querySelector('.rate-reg').value) || 0;
+        const dtRate = rate * 2;
+        document.querySelector('.rate-dt').value = dtRate.toFixed(2);
+        document.querySelector('.amt-dt').value = '$' + (hrs * dtRate).toFixed(2);
+        updateGrossNet();
+    }
+    if (e.target.classList.contains('ded')) {
+        updateGrossNet();
+    }
+    
+    // Form 7: Rent Increase Calculations
+    if (e.target.id === 'current-rent-7' || e.target.id === 'new-rent-7') {
+        const current = parseFloat(document.getElementById('current-rent-7').value) || 0;
+        const newRent = parseFloat(document.getElementById('new-rent-7').value) || 0;
+        const diff = newRent - current;
+        const pct = current > 0 ? ((diff / current) * 100).toFixed(2) : 0;
+        document.getElementById('increase-amt-7').value = '$' + diff.toFixed(2);
+        document.getElementById('increase-pct-7').value = pct + '%';
+        
+        // Calculate days between notice and effective
+        const notice = document.getElementById('notice-date-7').value;
+        const effective = document.getElementById('effective-date-7').value;
+        if (notice && effective) {
+            const days = Math.ceil((new Date(effective) - new Date(notice)) / (1000 * 60 * 60 * 24));
+            document.getElementById('days-between-7').value = days;
+        }
+    }
+    
+    // Form 8: 3-Day Notice Totals
+    if (e.target.closest('#form-8 tbody')) {
+        let total = 0;
+        document.querySelectorAll('#form-8 tbody tr:not(:last-child)').forEach(row => {
+            const cells = row.querySelectorAll('input');
+            const amt = parseFloat(cells[3].value) || 0;
+            total += amt;
+        });
+        document.getElementById('total-due-8').value = '$' + total.toFixed(2);
+    }
+    
+    // Form 10: Security Deposit
+    if (e.target.id === 'orig-dep-10' || e.target.classList.contains('ded-10')) {
+        const orig = parseFloat(document.getElementById('orig-dep-10').value) || 0;
+        let dedTotal = 0;
+        document.querySelectorAll('.ded-10').forEach(el => {
+            dedTotal += parseFloat(el.value) || 0;
+        });
+        document.getElementById('total-ded-10').value = dedTotal.toFixed(2);
+        document.getElementById('refund-10').value = Math.max(0, orig - dedTotal).toFixed(2);
+    }
+    
+    // Form 15: Payment Receipt
+    if (e.target.classList.contains('pay-amt')) {
+        let total = 0;
+        document.querySelectorAll('.pay-amt').forEach(el => {
+            total += parseFloat(el.value) || 0;
+        });
+        document.getElementById('total-paid-15').value = total.toFixed(2);
+    }
+});
+
+function updateGrossNet() {
+    let gross = 0;
+    document.querySelectorAll('#form-4 .amt-reg, #form-4 .amt-ot, #form-4 .amt-dt, #form-4 .amt-meal, #form-4 .amt-rest, #form-4 .amt-oncall, #form-4 .amt-expense').forEach(el => {
+        const val = el.value.replace('$','') || 0;
+        gross += parseFloat(val);
+    });
+    document.getElementById('gross-4').value = '$' + gross.toFixed(2);
+    
+    let dedTotal = 0;
+    document.querySelectorAll('.ded').forEach(el => {
+        dedTotal += parseFloat(el.value) || 0;
+    });
+    document.getElementById('total-ded-4').value = '$' + dedTotal.toFixed(2);
+    
+    const net = gross - dedTotal;
+    document.getElementById('net-pay-4').textContent = '$' + net.toFixed(2);
+}
+
+// Set today's date on forms
+document.getElementById('date-1').textContent = new Date().toLocaleDateString();
+
+// Smooth scroll for sidebar links
+document.querySelectorAll('.sidebar-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>

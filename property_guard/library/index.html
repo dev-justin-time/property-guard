@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropertyGuard — California Property Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark': {
+                            900: '#0a0a0a',
+                            800: '#1a1a1a',
+                            700: '#2a2a2a',
+                            600: '#3a3a3a',
+                        },
+                        'gold': {
+                            light: '#f4e4c1',
+                            DEFAULT: '#d4af37',
+                            dark: '#b8941f',
+                            metallic: 'linear-gradient(135deg, #f4e4c1 0%, #d4af37 50%, #b8941f 100%)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #f4e4c1 0%, #d4af37 50%, #b8941f 100%);
+        }
+        
+        .gold-text {
+            background: linear-gradient(135deg, #f4e4c1 0%, #d4af37 50%, #b8941f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gold-border {
+            border: 2px solid transparent;
+            background: linear-gradient(#1a1a1a, #1a1a1a) padding-box,
+                        linear-gradient(135deg, #f4e4c1 0%, #d4af37 50%, #b8941f 100%) border-box;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+        
+        .sidebar-item {
+            transition: all 0.2s ease;
+        }
+        
+        .sidebar-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 3px solid #d4af37;
+        }
+        
+        .sidebar-item.active {
+            background: rgba(212, 175, 55, 0.15);
+            border-left: 3px solid #d4af37;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .bottom-nav-item {
+            transition: all 0.2s ease;
+        }
+        
+        .bottom-nav-item.active {
+            color: #d4af37;
+        }
+        
+        .pulse-gold {
+            animation: pulseGold 2s infinite;
+        }
+        
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+        }
+        
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+        
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #d4af37;
+        }
+        
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #d4af37;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-white">
+    
+    <!-- ==================== LANDING PAGE ==================== -->
+    <div id="landing-page" class="page active">
+        <!-- Hero Section -->
+        <div class="min-h-screen bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900">
+            <!-- Navigation -->
+            <nav class="fixed top-0 w-full bg-dark-900/95 backdrop-blur-sm z-50 border-b border-gold/20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center h-16">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-shield-alt text-2xl gold-text"></i>
+                            <span class="text-xl font-bold gold-text">PropertyGuard</span>
+                        </div>
+                        <div class="hidden md:flex space-x-8">
+                            <a href="#features" class="text-gray-300 hover:text-gold transition">Features</a>
+                            <a href="#pricing" class="text-gray-300 hover:text-gold transition">Pricing</a>
+                            <a href="#compliance" class="text-gray-300 hover:text-gold transition">CA Compliance</a>
+                        </div>
+                        <div class="flex space-x-4">
+                            <button onclick="showLoginModal('owner')" class="px-4 py-2 text-gold hover:text-gold-light transition">Sign In</button>
+                            <button onclick="showOnboarding()" class="px-6 py-2 gold-gradient text-dark-900 font-semibold rounded-lg hover:opacity-90 transition">Start Free Trial</button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Content -->
+            <div class="pt-32 pb-20 px-4">
+                <div class="max-w-7xl mx-auto text-center">
+                    <div class="inline-block px-4 py-2 gold-border rounded-full mb-6">
+                        <span class="text-gold text-sm font-medium">🏆 #1 California Property Compliance Platform</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                        <span class="gold-text">Property Management</span><br>
+                        <span class="text-white">Built for California</span>
+                    </h1>
+                    <p class="text-xl text-gray-400 mb-8 max-w-3xl mx-auto">
+                        The only platform that automates AB 1482, LA RSO, Wage Order 5, and CA Labor Code compliance for small landlords managing 10–300 units with on-site resident managers.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                        <button onclick="showOnboarding()" class="px-8 py-4 gold-gradient text-dark-900 font-bold rounded-lg text-lg hover:opacity-90 transition pulse-gold">
+                            Start 30-Day Free Trial
+                        </button>
+                        <button onclick="showDemoModal()" class="px-8 py-4 gold-border text-gold font-bold rounded-lg text-lg hover:bg-gold/10 transition">
+                            <i class="fas fa-play-circle mr-2"></i>Watch Demo
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                        <div>
+                            <div class="text-4xl font-bold gold-text">100%</div>
+                            <div class="text-gray-400 text-sm">CA Compliant</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold gold-text">$0</div>
+                            <div class="text-gray-400 text-sm">Wage Claims</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold gold-text">24/7</div>
+                            <div class="text-gray-400 text-sm">Audit Trail</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold gold-text">3-Click</div>
+                            <div class="text-gray-400 text-sm">Payroll</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div id="features" class="py-20 px-4 bg-dark-800">
+                <div class="max-w-7xl mx-auto">
+                    <h2 class="text-4xl font-bold text-center mb-4">
+                        <span class="gold-text">Everything You Need</span>
+                    </h2>
+                    <p class="text-center text-gray-400 mb-12">Built specifically for California small landlords</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Feature 1 -->
+                        <div class="bg-dark-700 p-6 rounded-xl gold-border card-hover">
+                            <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-file-contract text-dark-900 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Resident Manager Module</h3>
+                            <p class="text-gray-400">Complete lodging credit compliance, time tracking, and wage calculation per Wage Order 5. Auto-validates Von Nothdurft requirements.</p>
+                        </div>
+                        
+                        <!-- Feature 2 -->
+                        <div class="bg-dark-700 p-6 rounded-xl gold-border card-hover">
+                            <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-balance-scale text-dark-900 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">AB 1482 & LA RSO Engine</h3>
+                            <p class="text-gray-400">Auto-calculates rent caps, enforces just cause, tracks exemption dates, and blocks illegal increases before they happen.</p>
+                        </div>
+                        
+                        <!-- Feature 3 -->
+                        <div class="bg-dark-700 p-6 rounded-xl gold-border card-hover">
+                            <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-clock text-dark-900 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">CA Labor Code Compliance</h3>
+                            <p class="text-gray-400">Meal/rest break tracking, OT calculation, pay stub generation (LC § 226), and auto-remediation of violations.</p>
+                        </div>
+                        
+                        <!-- Feature 4 -->
+                        <div class="bg-dark-700 p-6 rounded-xl gold-border card-hover">
+                            <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-dollar-sign text-dark-900 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">ACH & Wire Payments</h3>
+                            <p class="text-gray-400">Rent collection, payroll, vendor payments, supply ordering, and tax payments. All with RENT SEC code for lower fees.</p>
+                        </div>
+                        
+                        <!-- Feature 5 -->
+                        <div class="bg-dark-700 p-6 rounded-xl gold-border card-hover">
+                            <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-shield-alt text-dark-900 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Immutable Audit Trail</h3>
+                            <p class="text-gray-400">Every action hash-chained and timestamped. Export court-ready evidence bundles for DLSE hearings or lawsuits.</p>
+                        </div>
+                        
+                        <!-- Feature 6 -->
+                        <div class="bg-dark-700 p-6 rounded-xl gold-border card-hover">
+                            <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-home text-dark-900 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Fair Housing Guard</h3>
+                            <p class="text-gray-400">NLP scanning for discriminatory language, disparate impact detection, and protected class tracking.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Section -->
+            <div id="pricing" class="py-20 px-4">
+                <div class="max-w-7xl mx-auto">
+                    <h2 class="text-4xl font-bold text-center mb-4">
+                        <span class="gold-text">Simple, Transparent Pricing</span>
+                    </h2>
+                    <p class="text-center text-gray-400 mb-12">No hidden fees. Cancel anytime.</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                        <!-- Starter Plan -->
+                        <div class="bg-dark-700 p-8 rounded-xl gold-border card-hover">
+                            <h3 class="text-2xl font-bold mb-2">Starter</h3>
+                            <p class="text-gray-400 mb-6">For small landlords</p>
+                            <div class="mb-6">
+                                <span class="text-5xl font-bold gold-text">$49</span>
+                                <span class="text-gray-400">/month</span>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>Up to 10 units</li>
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>1 on-site manager</li>
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>Rent collection (ACH)</li>
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>Basic compliance</li>
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>Email support</li>
+                            </ul>
+                            <button onclick="selectPlan('starter')" class="w-full py-3 gold-border text-gold font-semibold rounded-lg hover:bg-gold/10 transition">
+                                Start Free Trial
+                            </button>
+                        </div>
+                        
+                        <!-- Professional Plan -->
+                        <div class="bg-dark-700 p-8 rounded-xl gold-gradient relative card-hover">
+                            <div class="absolute top-0 right-0 bg-dark-900 text-gold px-4 py-1 rounded-bl-lg rounded-tr-xl text-sm font-bold">
+                                MOST POPULAR
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-dark-900">Professional</h3>
+                            <p class="text-dark-900/70 mb-6">For growing portfolios</p>
+                            <div class="mb-6">
+                                <span class="text-5xl font-bold text-dark-900">$149</span>
+                                <span class="text-dark-900/70">/month</span>
+                            </div>
+                            <ul class="space-y-3 mb-8 text-dark-900">
+                                <li class="flex items-center"><i class="fas fa-check mr-2"></i>Up to 50 units</li>
+                                <li class="flex items-center"><i class="fas fa-check mr-2"></i>3 on-site managers</li>
+                                <li class="flex items-center"><i class="fas fa-check mr-2"></i>Full compliance engine</li>
+                                <li class="flex items-center"><i class="fas fa-check mr-2"></i>ACH + Card payments</li>
+                                <li class="flex items-center"><i class="fas fa-check mr-2"></i>Vendor management</li>
+                                <li class="flex items-center"><i class="fas fa-check mr-2"></i>Priority support</li>
+                            </ul>
+                            <button onclick="selectPlan('professional')" class="w-full py-3 bg-dark-900 text-gold font-semibold rounded-lg hover:bg-dark-800 transition">
+                                Start Free Trial
+                            </button>
+                        </div>
+                        
+                        <!-- Enterprise Plan -->
+                        <div class="bg-dark-700 p-8 rounded-xl gold-border card-hover">
+                            <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                            <p class="text-gray-400 mb-6">For large portfolios</p>
+                            <div class="mb-6">
+                                <span class="text-5xl font-bold gold-text">$399</span>
+                                <span class="text-gray-400">/month</span>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>Up to 300 units</li>
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>Unlimited managers</li>
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>Advanced analytics</li>
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>Multi-property</li>
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>API access</li>
+                                <li class="flex items-center"><i class="fas fa-check text-gold mr-2"></i>Dedicated support</li>
+                            </ul>
+                            <button onclick="selectPlan('enterprise')" class="w-full py-3 gold-border text-gold font-semibold rounded-lg hover:bg-gold/10 transition">
+                                Contact Sales
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-12">
+                        <p class="text-gray-400">All plans include 30-day free trial. No credit card required.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="bg-dark-800 py-12 px-4 border-t border-gold/20">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid md:grid-cols-4 gap-8">
+                        <div>
+                            <div class="flex items-center space-x-2 mb-4">
+                                <i class="fas fa-shield-alt text-2xl gold-text"></i>
+                                <span class="text-xl font-bold gold-text">PropertyGuard</span>
+                            </div>
+                            <p class="text-gray-400 text-sm">California property compliance, automated.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-4">Product</h4>
+                            <ul class="space-y-2 text-gray-400 text-sm">
+                                <li><a href="#" class="hover:text-gold transition">Features</a></li>
+                                <li><a href="#" class="hover:text-gold transition">Pricing</a></li>
+                                <li><a href="#" class="hover:text-gold transition">Security</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-4">Company</h4>
+                            <ul class="space-y-2 text-gray-400 text-sm">
+                                <li><a href="#" class="hover:text-gold transition">About</a></li>
+                                <li><a href="#" class="hover:text-gold transition">Blog</a></li>
+                                <li><a href="#" class="hover:text-gold transition">Careers</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-4">Legal</h4>
+                            <ul class="space-y-2 text-gray-400 text-sm">
+                                <li><a href="#" class="hover:text-gold transition">Privacy</a></li>
+                                <li><a href="#" class="hover:text-gold transition">Terms</a></li>
+                                <li><a href="#" class="hover:text-gold transition">CCPA</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="border-t border-gold/20 mt-8 pt-8 text-center text-gray-400 text-sm">
+                        <p>&copy; 2026 PropertyGuard. All rights reserved. SOC 2 Type II Certified.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ==================== OWNER DASHBOARD ==================== -->
+    <div id="owner-dashboard" class="page">
+        <div class="flex h-screen">
+            <!-- Sidebar -->
+            <aside class="w-64 bg-dark-800 border-r border-gold/20 flex flex-col">
+                <!-- Logo -->
+                <div class="p-6 border-b border-gold/20">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-shield-alt text-2xl gold-text"></i>
+                        <span class="text-xl font-bold gold-text">PropertyGuard</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-1">Owner Dashboard</p>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="flex-1 overflow-y-auto scrollbar-hide">
+                    <div class="p-4">
+                        <div class="space-y-1">
+                            <a href="#" onclick="showOwnerSection('dashboard')" class="sidebar-item active flex items-center space-x-3 px-4 py-3 rounded-lg text-white">
+                                <i class="fas fa-home w-5"></i>
+                                <span>Dashboard</span>
+                            </a>
+                            <a href="#" onclick="showOwnerSection('properties')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white">
+                                <i class="fas fa-building w-5"></i>
+                                <span>Properties</span>
+                            </a>
+                            <a href="#" onclick="showOwnerSection('managers')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white">
+                                <i class="fas fa-users w-5"></i>
+                                <span>Managers</span>
+                            </a>
+                            <a href="#" onclick="showOwnerSection('tenants')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white">
+                                <i class="fas fa-user-friends w-5"></i>
+                                <span>Tenants</span>
+                            </a>
+                            <a href="#" onclick="showOwnerSection('payments')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white">
+                                <i class="fas fa-dollar-sign w-5"></i>
+                                <span>Payments</span>
+                            </a>
+                            <a href="#" onclick="showOwnerSection('payroll')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white">
+                                <i class="fas fa-money-check w-5"></i>
+                                <span>Payroll</span>
+                            </a>
+                            <a href="#" onclick="showOwnerSection('compliance')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white">
+                                <i class="fas fa-balance-scale w-5"></i>
+                                <span>Compliance</span>
+                            </a>
+                            <a href="#" onclick="showOwnerSection('vendors')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white">
+                                <i class="fas fa-tools w-5"></i>
+                                <span>Vendors</span>
+                            </a>
+                            <a href="#" onclick="showOwnerSection('reports')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white">
+                                <i class="fas fa-chart-line w-5"></i>
+                                <span>Reports</span>
+                            </a>
+                            <a href="#" onclick="showOwnerSection('settings')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white">
+                                <i class="fas fa-cog w-5"></i>
+                                <span>Settings</span>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+                
+                <!-- User Profile -->
+                <div class="p-4 border-t border-gold/20">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 gold-gradient rounded-full flex items-center justify-center">
+                            <span class="text-dark-900 font-bold">JS</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium">John Smith</p>
+                            <p class="text-xs text-gray-400">Owner</p>
+                        </div>
+                        <button onclick="logout()" class="text-gray-400 hover:text-gold">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto bg-dark-900">
+                <!-- Dashboard Section -->
+                <div id="owner-dashboard-section" class="owner-section">
+                    <!-- Header -->
+                    <header class="bg-dark-800 border-b border-gold/20 px-8 py-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h1 class="text-2xl font-bold">Dashboard</h1>
+                                <p class="text-gray-400 text-sm">Welcome back, John</p>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <button class="relative p-2 text-gray-400 hover:text-gold">
+                                    <i class="fas fa-bell text-xl"></i>
+                                    <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+                                </button>
+                                <button onclick="showAddPropertyModal()" class="px-4 py-2 gold-gradient text-dark-900 font-semibold rounded-lg hover:opacity-90 transition">
+                                    <i class="fas fa-plus mr-2"></i>Add Property
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+                    
+                    <!-- Content -->
+                    <div class="p-8">
+                        <!-- Stats Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-gray-400 text-sm">Total Units</span>
+                                    <i class="fas fa-building text-gold"></i>
+                                </div>
+                                <div class="text-3xl font-bold">47</div>
+                                <div class="text-sm text-green-500 mt-2">
+                                    <i class="fas fa-arrow-up"></i> 4 units this month
+                                </div>
+                            </div>
+                            
+                            <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-gray-400 text-sm">Monthly Revenue</span>
+                                    <i class="fas fa-dollar-sign text-gold"></i>
+                                </div>
+                                <div class="text-3xl font-bold">$98,400</div>
+                                <div class="text-sm text-green-500 mt-2">
+                                    <i class="fas fa-arrow-up"></i> 4.2% vs last month
+                                </div>
+                            </div>
+                            
+                            <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-gray-400 text-sm">Occupancy Rate</span>
+                                    <i class="fas fa-percentage text-gold"></i>
+                                </div>
+                                <div class="text-3xl font-bold">93.6%</div>
+                                <div class="text-sm text-gray-400 mt-2">44 of 47 occupied</div>
+                            </div>
+                            
+                            <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-gray-400 text-sm">Compliance Score</span>
+                                    <i class="fas fa-shield-alt text-gold"></i>
+                                </div>
+                                <div class="text-3xl font-bold">87<span class="text-lg text-gray-400">/100</span></div>
+                                <div class="text-sm text-amber-500 mt-2">
+                                    <i class="fas fa-exclamation-triangle"></i> 2 critical items
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Critical Alerts -->
+                        <div class="bg-dark-800 rounded-xl gold-border p-6 mb-8">
+                            <h2 class="text-xl font-bold mb-4 flex items-center">
+                                <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                                Critical Alerts
+                            </h2>
+                            <div class="space-y-3">
+                                <div class="bg-red-500/10 border border-red-500/30 rounded-lg p-4 flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-file-contract text-red-500 text-xl"></i>
+                                        <div>
+                                            <p class="font-semibold">Lodging Credit Void</p>
+                                            <p class="text-sm text-gray-400">Rose Robles has no signed agreement. Liability: $1,411.85/month</p>
+                                        </div>
+                                    </div>
+                                    <button class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+                                        Fix Now
+                                    </button>
+                                </div>
+                                
+                                <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4 flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-user-tie text-amber-500 text-xl"></i>
+                                        <div>
+                                            <p class="font-semibold">Exempt Classification Invalid</p>
+                                            <p class="text-sm text-gray-400">Carlos Mendez salary $68,000 < $70,304 threshold</p>
+                                        </div>
+                                    </div>
+                                    <button class="px-4 py-2 bg-amber-500 text-dark-900 rounded-lg hover:bg-amber-600 transition">
+                                        Reclassify
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Manager Status -->
+                        <div class="bg-dark-800 rounded-xl gold-border p-6 mb-8">
+                            <h2 class="text-xl font-bold mb-4">On-Site Managers</h2>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-4 bg-dark-700 rounded-lg hover:bg-dark-600 transition cursor-pointer">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center">
+                                            <span class="text-dark-900 font-bold">RR</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold">Rose Robles</p>
+                                            <p class="text-sm text-gray-400">Sunset Apartments • 24 units</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-6">
+                                        <div class="text-right">
+                                            <p class="text-sm text-gray-400">Today</p>
+                                            <p class="font-semibold">6.5 hrs</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-sm text-gray-400">This Week</p>
+                                            <p class="font-semibold">38 hrs</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-green-500/20 text-green-500 rounded-full text-sm">Active</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-dark-700 rounded-lg hover:bg-dark-600 transition cursor-pointer">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center">
+                                            <span class="text-dark-900 font-bold">CM</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold">Carlos Mendez</p>
+                                            <p class="text-sm text-gray-400">Wilshire Commercial • 8 units</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-6">
+                                        <div class="text-right">
+                                            <p class="text-sm text-gray-400">Today</p>
+                                            <p class="font-semibold">7.2 hrs</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-sm text-gray-400">This Week</p>
+                                            <p class="font-semibold">42 hrs</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-amber-500/20 text-amber-500 rounded-full text-sm">On-Call</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="bg-dark-800 rounded-xl gold-border p-6">
+                            <h2 class="text-xl font-bold mb-4">Recent Activity</h2>
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-3 p-3 hover:bg-dark-700 rounded-lg transition">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm"><span class="font-semibold">Rose Robles</span> clocked in</p>
+                                        <p class="text-xs text-gray-400">2 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3 p-3 hover:bg-dark-700 rounded-lg transition">
+                                    <div class="w-2 h-2 bg-gold rounded-full mt-2"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm">Rent payment received: <span class="font-semibold">Unit B-204</span> $2,400</p>
+                                        <p class="text-xs text-gray-400">4 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3 p-3 hover:bg-dark-700 rounded-lg transition">
+                                    <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm">Work order <span class="font-semibold">#4471</span> completed</p>
+                                        <p class="text-xs text-gray-400">6 hours ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Properties Section -->
+                <div id="owner-properties-section" class="owner-section hidden">
+                    <header class="bg-dark-800 border-b border-gold/20 px-8 py-4">
+                        <h1 class="text-2xl font-bold">Properties</h1>
+                    </header>
+                    <div class="p-8">
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Property Card 1 -->
+                            <div class="bg-dark-800 rounded-xl gold-border overflow-hidden card-hover">
+                                <div class="h-48 bg-gradient-to-br from-gold/20 to-gold/5 flex items-center justify-center">
+                                    <i class="fas fa-building text-6xl text-gold/30"></i>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2">Sunset Apartments</h3>
+                                    <p class="text-gray-400 text-sm mb-4">1234 Sunset Blvd, Los Angeles</p>
+                                    <div class="grid grid-cols-2 gap-4 mb-4">
+                                        <div>
+                                            <p class="text-xs text-gray-400">Units</p>
+                                            <p class="font-semibold">24 total</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-400">Occupied</p>
+                                            <p class="font-semibold">22 (91.7%)</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between pt-4 border-t border-gold/20">
+                                        <div>
+                                            <p class="text-xs text-gray-400">Manager</p>
+                                            <p class="font-semibold text-sm">Rose Robles</p>
+                                        </div>
+                                        <button class="px-4 py-2 gold-gradient text-dark-900 font-semibold rounded-lg text-sm">
+                                            View Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Property Card 2 -->
+                            <div class="bg-dark-800 rounded-xl gold-border overflow-hidden card-hover">
+                                <div class="h-48 bg-gradient-to-br from-gold/20 to-gold/5 flex items-center justify-center">
+                                    <i class="fas fa-store text-6xl text-gold/30"></i>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2">Wilshire Commercial</h3>
+                                    <p class="text-gray-400 text-sm mb-4">5678 Wilshire Blvd, Los Angeles</p>
+                                    <div class="grid grid-cols-2 gap-4 mb-4">
+                                        <div>
+                                            <p class="text-xs text-gray-400">Units</p>
+                                            <p class="font-semibold">8 total</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-400">Occupied</p>
+                                            <p class="font-semibold">7 (87.5%)</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between pt-4 border-t border-gold/20">
+                                        <div>
+                                            <p class="text-xs text-gray-400">Manager</p>
+                                            <p class="font-semibold text-sm">Carlos Mendez</p>
+                                        </div>
+                                        <button class="px-4 py-2 gold-gradient text-dark-900 font-semibold rounded-lg text-sm">
+                                            View Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payments Section -->
+                <div id="owner-payments-section" class="owner-section hidden">
+                    <header class="bg-dark-800 border-b border-gold/20 px-8 py-4">
+                        <h1 class="text-2xl font-bold">Payments</h1>
+                    </header>
+                    <div class="p-8">
+                        <!-- Payment Stats -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-gray-400 text-sm">Rent Collected (MTD)</span>
+                                    <i class="fas fa-home text-gold"></i>
+                                </div>
+                                <div class="text-3xl font-bold">$89,200</div>
+                                <div class="text-sm text-green-500 mt-2">92% collection rate</div>
+                            </div>
+                            
+                            <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-gray-400 text-sm">Pending Payments</span>
+                                    <i class="fas fa-clock text-gold"></i>
+                                </div>
+                                <div class="text-3xl font-bold">$9,200</div>
+                                <div class="text-sm text-amber-500 mt-2">4 tenants</div>
+                            </div>
+                            
+                            <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-gray-400 text-sm">Vendor Payments</span>
+                                    <i class="fas fa-tools text-gold"></i>
+                                </div>
+                                <div class="text-3xl font-bold">$12,400</div>
+                                <div class="text-sm text-gray-400 mt-2">This month</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Methods -->
+                        <div class="bg-dark-800 rounded-xl gold-border p-6 mb-8">
+                            <h2 class="text-xl font-bold mb-4">Payment Methods</h2>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-dark-700 p-4 rounded-lg flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-university text-2xl text-gold"></i>
+                                        <div>
+                                            <p class="font-semibold">Bank Account ••4521</p>
+                                            <p class="text-sm text-gray-400">Primary • ACH</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-500/20 text-green-500 rounded-full text-sm">Active</span>
+                                </div>
+                                
+                                <div class="bg-dark-700 p-4 rounded-lg flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-credit-card text-2xl text-gold"></i>
+                                        <div>
+                                            <p class="font-semibold">Visa ••8842</p>
+                                            <p class="text-sm text-gray-400">Backup • Card</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-500/20 text-green-500 rounded-full text-sm">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Transactions -->
+                        <div class="bg-dark-800 rounded-xl gold-border p-6">
+                            <h2 class="text-xl font-bold mb-4">Recent Transactions</h2>
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b border-gold/20">
+                                            <th class="text-left py-3 px-4 text-gray-400 text-sm font-medium">Date</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 text-sm font-medium">Description</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 text-sm font-medium">Type</th>
+                                            <th class="text-right py-3 px-4 text-gray-400 text-sm font-medium">Amount</th>
+                                            <th class="text-right py-3 px-4 text-gray-400 text-sm font-medium">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gold/10 hover:bg-dark-700 transition">
+                                            <td class="py-4 px-4">Dec 26, 2026</td>
+                                            <td class="py-4 px-4">Unit B-204 Rent - John Doe</td>
+                                            <td class="py-4 px-4"><span class="px-2 py-1 bg-blue-500/20 text-blue-500 rounded text-xs">ACH</span></td>
+                                            <td class="py-4 px-4 text-right font-semibold text-green-500">+$2,400.00</td>
+                                            <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-green-500/20 text-green-500 rounded text-xs">Completed</span></td>
+                                        </tr>
+                                        <tr class="border-b border-gold/10 hover:bg-dark-700 transition">
+                                            <td class="py-4 px-4">Dec 25, 2026</td>
+                                            <td class="py-4 px-4">Mike's Plumbing - Work Order #4471</td>
+                                            <td class="py-4 px-4"><span class="px-2 py-1 bg-purple-500/20 text-purple-500 rounded text-xs">Wire</span></td>
+                                            <td class="py-4 px-4 text-right font-semibold text-red-500">-$450.00</td>
+                                            <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-green-500/20 text-green-500 rounded text-xs">Completed</span></td>
+                                        </tr>
+                                        <tr class="border-b border-gold/10 hover:bg-dark-700 transition">
+                                            <td class="py-4 px-4">Dec 24, 2026</td>
+                                            <td class="py-4 px-4">Unit A-102 Rent - Maria Lopez</td>
+                                            <td class="py-4 px-4"><span class="px-2 py-1 bg-gold/20 text-gold rounded text-xs">Card</span></td>
+                                            <td class="py-4 px-4 text-right font-semibold text-green-500">+$1,800.00</td>
+                                            <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-green-500/20 text-green-500 rounded text-xs">Completed</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payroll Section -->
+                <div id="owner-payroll-section" class="owner-section hidden">
+                    <header class="bg-dark-800 border-b border-gold/20 px-8 py-4">
+                        <h1 class="text-2xl font-bold">Payroll</h1>
+                    </header>
+                    <div class="p-8">
+                        <!-- Payroll Stats -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-gray-400 text-sm">Next Payroll</span>
+                                    <i class="fas fa-calendar text-gold"></i>
+                                </div>
+                                <div class="text-2xl font-bold">Dec 31, 2026</div>
+                                <div class="text-sm text-amber-500 mt-2">2 pending approvals</div>
+                            </div>
+                            
+                            <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-gray-400 text-sm">Total Payroll (MTD)</span>
+                                    <i class="fas fa-money-check text-gold"></i>
+                                </div>
+                                <div class="text-2xl font-bold">$12,400</div>
+                                <div class="text-sm text-gray-400 mt-2">2 managers</div>
+                            </div>
+                            
+                            <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-gray-400 text-sm">OT Liability</span>
+                                    <i class="fas fa-exclamation-triangle text-gold"></i>
+                                </div>
+                                <div class="text-2xl font-bold">$412</div>
+                                <div class="text-sm text-amber-500 mt-2">Unpaid overtime</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pending Approvals -->
+                        <div class="bg-dark-800 rounded-xl gold-border p-6">
+                            <h2 class="text-xl font-bold mb-4">Pending Approvals</h2>
+                            <div class="space-y-4">
+                                <!-- Payroll Card 1 -->
+                                <div class="bg-dark-700 rounded-lg p-6">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center">
+                                                <span class="text-dark-900 font-bold">RR</span>
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold">Rose Robles</p>
+                                                <p class="text-sm text-gray-400">Dec 15-31, 2026</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-2xl font-bold gold-text">$1,147.78</p>
+                                            <p class="text-sm text-gray-400">Net Pay</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-2 gap-4 mb-4 text-sm">
+                                        <div>
+                                            <p class="text-gray-400">Regular Hours</p>
+                                            <p class="font-semibold">72 hrs × $18.50</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-400">Overtime Hours</p>
+                                            <p class="font-semibold">8.5 hrs × $27.75</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-400">Lodging Credit</p>
+                                            <p class="font-semibold text-red-500">-$1,411.85</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-400">Gross Pay</p>
+                                            <p class="font-semibold">$1,567.88</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2 mb-4">
+                                        <i class="fas fa-check-circle text-green-500"></i>
+                                        <span class="text-sm text-green-500">All compliance checks passed</span>
+                                    </div>
+                                    
+                                    <div class="flex space-x-3">
+                                        <button class="flex-1 px-4 py-2 gold-border text-gold font-semibold rounded-lg hover:bg-gold/10 transition">
+                                            View Details
+                                        </button>
+                                        <button class="flex-1 px-4 py-2 gold-gradient text-dark-900 font-semibold rounded-lg hover:opacity-90 transition">
+                                            Approve & Pay
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Compliance Section -->
+                <div id="owner-compliance-section" class="owner-section hidden">
+                    <header class="bg-dark-800 border-b border-gold/20 px-8 py-4">
+                        <h1 class="text-2xl font-bold">Compliance Center</h1>
+                    </header>
+                    <div class="p-8">
+                        <!-- Compliance Score -->
+                        <div class="bg-dark-800 rounded-xl gold-border p-8 mb-8 text-center">
+                            <div class="inline-block relative">
+                                <svg class="w-48 h-48">
+                                    <circle cx="96" cy="96" r="88" stroke="rgba(212, 175, 55, 0.2)" stroke-width="16" fill="none"/>
+                                    <circle cx="96" cy="96" r="88" stroke="url(#goldGradient)" stroke-width="16" fill="none" 
+                                            stroke-dasharray="553" stroke-dashoffset="72" transform="rotate(-90 96 96)"/>
+                                    <defs>
+                                        <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#f4e4c1"/>
+                                            <stop offset="50%" style="stop-color:#d4af37"/>
+                                            <stop offset="100%" style="stop-color:#b8941f"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div>
+                                        <div class="text-5xl font-bold gold-text">87</div>
+                                        <div class="text-gray-400">/100</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h2 class="text-2xl font-bold mt-4">Portfolio Compliance Score</h2>
+                            <p class="text-gray-400 mt-2">14 items • 2 critical • 3 warnings</p>
+                        </div>
+                        
+                        <!-- Compliance Items -->
+                        <div class="bg-dark-800 rounded-xl gold-border p-6">
+                            <h2 class="text-xl font-bold mb-4">Compliance Items</h2>
+                            <div class="space-y-3">
+                                <!-- Critical Item -->
+                                <div class="bg-red-500/10 border-l-4 border-red-500 rounded-lg p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-exclamation-circle text-red-500 text-xl"></i>
+                                            <div>
+                                                <p class="font-semibold">Lodging Credit Void — Rose Robles</p>
+                                                <p class="text-sm text-gray-400">No signed agreement on file</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-sm text-red-500">Immediate</p>
+                                            <button class="px-3 py-1 bg-red-500 text-white rounded text-sm mt-1">Fix Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Warning Item -->
+                                <div class="bg-amber-500/10 border-l-4 border-amber-500 rounded-lg p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-exclamation-triangle text-amber-500 text-xl"></i>
+                                            <div>
+                                                <p class="font-semibold">AB 1482 CPI Update</p>
+                                                <p class="text-sm text-gray-400">New rate effective Jul 1, 2027</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-sm text-amber-500">6 months</p>
+                                            <button class="px-3 py-1 bg-amber-500 text-dark-900 rounded text-sm mt-1">Review</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Compliant Item -->
+                                <div class="bg-green-500/10 border-l-4 border-green-500 rounded-lg p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                                            <div>
+                                                <p class="font-semibold">Workers' Comp Insurance</p>
+                                                <p class="text-sm text-gray-400">Active through Dec 31, 2027</p>
+                                            </div>
+                                        </div>
+                                        <span class="px-3 py-1 bg-green-500/20 text-green-500 rounded-full text-sm">Compliant</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== MANAGER PORTAL ==================== -->
+    <div id="manager-portal" class="page">
+        <div class="min-h-screen bg-dark-900 pb-20">
+            <!-- Header -->
+            <header class="bg-dark-800 border-b border-gold/20 px-4 py-4 sticky top-0 z-40">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-xl font-bold">Good morning, Rose 👋</h1>
+                        <p class="text-sm text-gray-400">Thursday, Dec 26, 2026</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button class="relative p-2 text-gray-400 hover:text-gold">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <div class="p-4">
+                <!-- Today's Status -->
+                <div class="gold-gradient rounded-xl p-6 mb-6 text-dark-900">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-sm font-medium opacity-75">Clocked In Since</p>
+                            <p class="text-2xl font-bold">8:02 AM</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-medium opacity-75">Hours Today</p>
+                            <p class="text-2xl font-bold">6:32:15</p>
+                        </div>
+                    </div>
+                    <div class="bg-dark-900/20 rounded-lg p-3 mb-4">
+                        <div class="flex items-center justify-between text-sm mb-2">
+                            <span>Progress</span>
+                            <span>6.5 / 8.0 hrs</span>
+                        </div>
+                        <div class="w-full bg-dark-900/30 rounded-full h-2">
+                            <div class="bg-dark-900 h-2 rounded-full" style="width: 81%"></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button class="bg-dark-900/20 rounded-lg py-3 text-sm font-semibold hover:bg-dark-900/30 transition">
+                            <i class="fas fa-utensils mr-1"></i> Meal Break
+                        </button>
+                        <button class="bg-dark-900/20 rounded-lg py-3 text-sm font-semibold hover:bg-dark-900/30 transition">
+                            <i class="fas fa-coffee mr-1"></i> Rest Break
+                        </button>
+                        <button class="bg-dark-900 rounded-lg py-3 text-sm font-semibold text-red-500 hover:bg-dark-900/80 transition">
+                            <i class="fas fa-sign-out-alt mr-1"></i> Clock Out
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Break Compliance -->
+                <div class="bg-dark-800 rounded-xl gold-border p-4 mb-6">
+                    <h2 class="text-lg font-bold mb-3">Break Compliance</h2>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span class="text-sm">Meal Break</span>
+                            </div>
+                            <span class="text-sm text-gray-400">11:30 AM - 12:05 PM</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span class="text-sm">Rest Breaks</span>
+                            </div>
+                            <span class="text-sm text-gray-400">2 of 2 taken</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Today's Tasks -->
+                <div class="bg-dark-800 rounded-xl gold-border p-4 mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-lg font-bold">Tasks Today</h2>
+                        <button class="text-gold text-sm"><i class="fas fa-plus mr-1"></i>Add</button>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="bg-dark-700 rounded-lg p-3 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <div>
+                                    <p class="text-sm font-semibold">Fix water leak — Unit B-204</p>
+                                    <p class="text-xs text-gray-400">Maintenance • 45 min</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-dark-700 rounded-lg p-3 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <i class="far fa-circle text-gray-500"></i>
+                                <div>
+                                    <p class="text-sm font-semibold">Show unit — 2:00 PM</p>
+                                    <p class="text-xs text-gray-400">Tenant Relations • 30 min</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Work Orders -->
+                <div class="bg-dark-800 rounded-xl gold-border p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-lg font-bold">Active Work Orders</h2>
+                        <button class="text-gold text-sm">View All</button>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="bg-dark-700 rounded-lg p-3 border-l-4 border-red-500">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-semibold text-red-500">#4472 • EMERGENCY</span>
+                                <span class="text-xs text-gray-400">2h ago</span>
+                            </div>
+                            <p class="text-sm font-semibold">HVAC noise — Unit A-301</p>
+                        </div>
+                        <div class="bg-dark-700 rounded-lg p-3 border-l-4 border-amber-500">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-semibold text-amber-500">#4473 • URGENT</span>
+                                <span class="text-xs text-gray-400">5h ago</span>
+                            </div>
+                            <p class="text-sm font-semibold">Light bulb — Common area</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Navigation -->
+            <nav class="fixed bottom-0 left-0 right-0 bg-dark-800 border-t border-gold/20 px-4 py-2">
+                <div class="flex items-center justify-around">
+                    <button class="bottom-nav-item active flex flex-col items-center py-2">
+                        <i class="fas fa-home text-xl mb-1"></i>
+                        <span class="text-xs">My Day</span>
+                    </button>
+                    <button class="bottom-nav-item flex flex-col items-center py-2 text-gray-400">
+                        <i class="fas fa-clock text-xl mb-1"></i>
+                        <span class="text-xs">Time</span>
+                    </button>
+                    <button class="bottom-nav-item flex flex-col items-center py-2 text-gray-400">
+                        <i class="fas fa-wrench text-xl mb-1"></i>
+                        <span class="text-xs">Work</span>
+                    </button>
+                    <button class="bottom-nav-item flex flex-col items-center py-2 text-gray-400">
+                        <i class="fas fa-building text-xl mb-1"></i>
+                        <span class="text-xs">Units</span>
+                    </button>
+                    <button class="bottom-nav-item flex flex-col items-center py-2 text-gray-400">
+                        <i class="fas fa-user text-xl mb-1"></i>
+                        <span class="text-xs">Me</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ==================== TENANT PORTAL ==================== -->
+    <div id="tenant-portal" class="page">
+        <div class="min-h-screen bg-dark-900 pb-20">
+            <!-- Header -->
+            <header class="bg-dark-800 border-b border-gold/20 px-4 py-4 sticky top-0 z-40">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-xl font-bold">Welcome, John 👋</h1>
+                        <p class="text-sm text-gray-400">Unit B-204 • Sunset Apartments</p>
+                    </div>
+                    <button class="relative p-2 text-gray-400 hover:text-gold">
+                        <i class="fas fa-bell text-xl"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <div class="p-4">
+                <!-- Rent Status -->
+                <div class="gold-gradient rounded-xl p-6 mb-6 text-dark-900">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-sm font-medium opacity-75">Monthly Rent</p>
+                            <p class="text-3xl font-bold">$2,400</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-medium opacity-75">Due Date</p>
+                            <p class="text-xl font-bold">Jan 1, 2027</p>
+                        </div>
+                    </div>
+                    <div class="bg-dark-900/20 rounded-lg p-3 mb-4">
+                        <div class="flex items-center justify-between text-sm mb-2">
+                            <span>Status</span>
+                            <span class="font-semibold">Paid ✅</span>
+                        </div>
+                        <p class="text-xs opacity-75">Last payment: Dec 1, 2026 • ACH ••4521</p>
+                    </div>
+                    <button class="w-full bg-dark-900 rounded-lg py-3 font-semibold hover:bg-dark-900/80 transition">
+                        <i class="fas fa-credit-card mr-2"></i>Make a Payment
+                    </button>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <button class="bg-dark-800 rounded-xl gold-border p-4 card-hover">
+                        <i class="fas fa-tools text-2xl text-gold mb-2"></i>
+                        <p class="font-semibold">Request Repair</p>
+                    </button>
+                    <button class="bg-dark-800 rounded-xl gold-border p-4 card-hover">
+                        <i class="fas fa-file-contract text-2xl text-gold mb-2"></i>
+                        <p class="font-semibold">My Lease</p>
+                    </button>
+                    <button class="bg-dark-800 rounded-xl gold-border p-4 card-hover">
+                        <i class="fas fa-comments text-2xl text-gold mb-2"></i>
+                        <p class="font-semibold">Message Manager</p>
+                    </button>
+                    <button class="bg-dark-800 rounded-xl gold-border p-4 card-hover">
+                        <i class="fas fa-receipt text-2xl text-gold mb-2"></i>
+                        <p class="font-semibold">Payment History</p>
+                    </button>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="bg-dark-800 rounded-xl gold-border p-4">
+                    <h2 class="text-lg font-bold mb-3">Recent Activity</h2>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                            <div class="flex-1">
+                                <p class="text-sm">Rent payment received</p>
+                                <p class="text-xs text-gray-400">Dec 1, 2026 • $2,400</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                            <div class="flex-1">
+                                <p class="text-sm">Work order #4471 completed</p>
+                                <p class="text-xs text-gray-400">Dec 20, 2026 • Water leak fixed</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-gold rounded-full mt-2"></div>
+                            <div class="flex-1">
+                                <p class="text-sm">Lease renewal reminder</p>
+                                <p class="text-xs text-gray-400">Dec 15, 2026 • 60 days notice</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Navigation -->
+            <nav class="fixed bottom-0 left-0 right-0 bg-dark-800 border-t border-gold/20 px-4 py-2">
+                <div class="flex items-center justify-around">
+                    <button class="bottom-nav-item active flex flex-col items-center py-2">
+                        <i class="fas fa-home text-xl mb-1"></i>
+                        <span class="text-xs">Home</span>
+                    </button>
+                    <button class="bottom-nav-item flex flex-col items-center py-2 text-gray-400">
+                        <i class="fas fa-money-bill text-xl mb-1"></i>
+                        <span class="text-xs">Pay</span>
+                    </button>
+                    <button class="bottom-nav-item flex flex-col items-center py-2 text-gray-400">
+                        <i class="fas fa-wrench text-xl mb-1"></i>
+                        <span class="text-xs">Repairs</span>
+                    </button>
+                    <button class="bottom-nav-item flex flex-col items-center py-2 text-gray-400">
+                        <i class="fas fa-file-alt text-xl mb-1"></i>
+                        <span class="text-xs">Lease</span>
+                    </button>
+                    <button class="bottom-nav-item flex flex-col items-center py-2 text-gray-400">
+                        <i class="fas fa-user text-xl mb-1"></i>
+                        <span class="text-xs">Profile</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ==================== ONBOARDING PAGE ==================== -->
+    <div id="onboarding-page" class="page">
+        <div class="min-h-screen bg-dark-900">
+            <!-- Progress Bar -->
+            <div class="bg-dark-800 border-b border-gold/20 px-4 py-4">
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm text-gray-400">Step <span id="onboarding-step-num">1</span> of 5</span>
+                        <button onclick="showLanding()" class="text-gray-400 hover:text-gold text-sm">Cancel</button>
+                    </div>
+                    <div class="w-full bg-dark-700 rounded-full h-2">
+                        <div id="onboarding-progress" class="gold-gradient h-2 rounded-full transition-all" style="width: 20%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: Account Type -->
+            <div id="onboard-step-1" class="onboarding-step max-w-3xl mx-auto px-4 py-12">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold mb-2"><span class="gold-text">Welcome to PropertyGuard</span></h1>
+                    <p class="text-gray-400">Let's set up your account in just a few minutes</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <button onclick="selectAccountType('owner')" class="bg-dark-800 rounded-xl gold-border p-8 text-left card-hover">
+                        <div class="w-16 h-16 gold-gradient rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-building text-dark-900 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Property Owner</h3>
+                        <p class="text-gray-400 text-sm mb-4">I own or manage residential/commercial properties in California</p>
+                        <ul class="space-y-2 text-sm text-gray-300">
+                            <li><i class="fas fa-check text-gold mr-2"></i>Manage 10-300 units</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Hire on-site managers</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Collect rent & pay vendors</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Full compliance automation</li>
+                        </ul>
+                    </button>
+                    
+                    <button onclick="selectAccountType('manager')" class="bg-dark-800 rounded-xl gold-border p-8 text-left card-hover">
+                        <div class="w-16 h-16 gold-gradient rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-user-tie text-dark-900 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">On-Site Manager</h3>
+                        <p class="text-gray-400 text-sm mb-4">I've been invited by a property owner to manage their property</p>
+                        <ul class="space-y-2 text-sm text-gray-300">
+                            <li><i class="fas fa-check text-gold mr-2"></i>Track time & breaks</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Log work orders</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Communicate with tenants</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Access pay stubs & docs</li>
+                        </ul>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Company Info -->
+            <div id="onboard-step-2" class="onboarding-step hidden max-w-3xl mx-auto px-4 py-12">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold mb-2"><span class="gold-text">Your Business</span></h1>
+                    <p class="text-gray-400">Tell us about your property business</p>
+                </div>
+                
+                <div class="bg-dark-800 rounded-xl gold-border p-8">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Business / Entity Name *</label>
+                            <input type="text" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-4 py-3 focus:border-gold focus:outline-none" placeholder="Smith Properties LLC">
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">FEIN / EIN *</label>
+                                <input type="text" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-4 py-3 focus:border-gold focus:outline-none" placeholder="12-3456789">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">CA Secretary of State #</label>
+                                <input type="text" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-4 py-3 focus:border-gold focus:outline-none" placeholder="Optional">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Business Address *</label>
+                            <input type="text" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-4 py-3 focus:border-gold focus:outline-none" placeholder="123 Main St, Los Angeles, CA 90001">
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Number of Units *</label>
+                                <select class="w-full bg-dark-700 border border-gold/20 rounded-lg px-4 py-3 focus:border-gold focus:outline-none">
+                                    <option>1-10 units</option>
+                                    <option>11-25 units</option>
+                                    <option>26-50 units</option>
+                                    <option>51-100 units</option>
+                                    <option>101-300 units</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Property Type *</label>
+                                <select class="w-full bg-dark-700 border border-gold/20 rounded-lg px-4 py-3 focus:border-gold focus:outline-none">
+                                    <option>Residential</option>
+                                    <option>Commercial</option>
+                                    <option>Mixed-Use</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Cities Where Properties Are Located *</label>
+                            <input type="text" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-4 py-3 focus:border-gold focus:outline-none" placeholder="Los Angeles, Santa Monica, Pasadena">
+                            <p class="text-xs text-gray-400 mt-1">Used to determine RSO, AB 1482, and local ordinance coverage</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button onclick="prevOnboardingStep()" class="px-6 py-3 gold-border text-gold font-semibold rounded-lg hover:bg-gold/10 transition">
+                            <i class="fas fa-arrow-left mr-2"></i>Back
+                        </button>
+                        <button onclick="nextOnboardingStep()" class="px-6 py-3 gold-gradient text-dark-900 font-semibold rounded-lg hover:opacity-90 transition">
+                            Continue<i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Subscription Plan -->
+            <div id="onboard-step-3" class="onboarding-step hidden max-w-5xl mx-auto px-4 py-12">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold mb-2"><span class="gold-text">Choose Your Plan</span></h1>
+                    <p class="text-gray-400">Start with 30 days free. No credit card required.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Starter -->
+                    <div class="bg-dark-800 rounded-xl gold-border p-6 card-hover">
+                        <h3 class="text-xl font-bold mb-1">Starter</h3>
+                        <p class="text-gray-400 text-sm mb-4">For small landlords</p>
+                        <div class="mb-4">
+                            <span class="text-4xl font-bold gold-text">$49</span>
+                            <span class="text-gray-400">/mo</span>
+                        </div>
+                        <ul class="space-y-2 text-sm mb-6">
+                            <li><i class="fas fa-check text-gold mr-2"></i>Up to 10 units</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>1 on-site manager</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>ACH rent collection</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Basic compliance</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Email support</li>
+                        </ul>
+                        <button onclick="selectPlan('starter')" class="w-full py-3 gold-border text-gold font-semibold rounded-lg hover:bg-gold/10 transition">
+                            Select Plan
+                        </button>
+                    </div>
+                    
+                    <!-- Professional -->
+                    <div class="bg-dark-800 rounded-xl gold-gradient p-6 relative card-hover">
+                        <div class="absolute -top-3 right-4 bg-dark-900 text-gold px-3 py-1 rounded-full text-xs font-bold">
+                            MOST POPULAR
+                        </div>
+                        <h3 class="text-xl font-bold mb-1 text-dark-900">Professional</h3>
+                        <p class="text-dark-900/70 text-sm mb-4">For growing portfolios</p>
+                        <div class="mb-4">
+                            <span class="text-4xl font-bold text-dark-900">$149</span>
+                            <span class="text-dark-900/70">/mo</span>
+                        </div>
+                        <ul class="space-y-2 text-sm mb-6 text-dark-900">
+                            <li><i class="fas fa-check mr-2"></i>Up to 50 units</li>
+                            <li><i class="fas fa-check mr-2"></i>3 on-site managers</li>
+                            <li><i class="fas fa-check mr-2"></i>Full compliance engine</li>
+                            <li><i class="fas fa-check mr-2"></i>ACH + Card payments</li>
+                            <li><i class="fas fa-check mr-2"></i>Vendor management</li>
+                            <li><i class="fas fa-check mr-2"></i>Priority support</li>
+                        </ul>
+                        <button onclick="selectPlan('professional')" class="w-full py-3 bg-dark-900 text-gold font-semibold rounded-lg hover:bg-dark-800 transition">
+                            Select Plan
+                        </button>
+                    </div>
+                    
+                    <!-- Enterprise -->
+                    <div class="bg-dark-800 rounded-xl gold-border p-6 card-hover">
+                        <h3 class="text-xl font-bold mb-1">Enterprise</h3>
+                        <p class="text-gray-400 text-sm mb-4">For large portfolios</p>
+                        <div class="mb-4">
+                            <span class="text-4xl font-bold gold-text">$399</span>
+                            <span class="text-gray-400">/mo</span>
+                        </div>
+                        <ul class="space-y-2 text-sm mb-6">
+                            <li><i class="fas fa-check text-gold mr-2"></i>Up to 300 units</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Unlimited managers</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Advanced analytics</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Multi-property</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>API access</li>
+                            <li><i class="fas fa-check text-gold mr-2"></i>Dedicated support</li>
+                        </ul>
+                        <button onclick="selectPlan('enterprise')" class="w-full py-3 gold-border text-gold font-semibold rounded-lg hover:bg-gold/10 transition">
+                            Select Plan
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-dark-800 rounded-xl gold-border p-6">
+                    <h3 class="font-bold mb-3"><i class="fas fa-gift text-gold mr-2"></i>All plans include:</h3>
+                    <div class="grid md:grid-cols-3 gap-4 text-sm text-gray-300">
+                        <div><i class="fas fa-check text-gold mr-2"></i>30-day free trial</div>
+                        <div><i class="fas fa-check text-gold mr-2"></i>SOC 2 Type II security</div>
+                        <div><i class="fas fa-check text-gold mr-2"></i>CA data residency</div>
+                        <div><i class="fas fa-check text-gold mr-2"></i>Immutable audit trail</div>
+                        <div><i class="fas fa-check text-gold mr-2"></i>Cancel anytime</div>
+                        <div><i class="fas fa-check text-gold mr-2"></i>Free data migration</div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between mt-8">
+                    <button onclick="prevOnboardingStep()" class="px-6 py-3 gold-border text-gold font-semibold rounded-lg hover:bg-gold/10 transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Back
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Payment Setup -->
+            <div id="onboard-step-4" class="onboarding-step hidden max-w-3xl mx-auto px-4 py-12">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold mb-2"><span class="gold-text">Payment Setup</span></h1>
+                    <p class="text-gray-400">Connect your bank to collect rent and pay vendors via ACH/Wire</p>
+                </div>
+                
+                <div class="bg-dark-800 rounded-xl gold-border p-8">
+                    <div class="space-y-6">
+                        <!-- ACH Setup -->
+                        <div class="bg-dark-700 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-university text-dark-900 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold">ACH Bank Account</h3>
+                                        <p class="text-xs text-gray-400">For rent collection & vendor payments</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 bg-green-500/20 text-green-500 rounded-full text-xs">Recommended</span>
+                            </div>
+                            
+                            <button onclick="showPlaidLink()" class="w-full py-3 gold-gradient text-dark-900 font-semibold rounded-lg hover:opacity-90 transition mb-3">
+                                <i class="fas fa-link mr-2"></i>Connect Bank via Plaid
+                            </button>
+                            
+                            <div class="text-center text-xs text-gray-400">
+                                <i class="fas fa-lock mr-1"></i>256-bit encryption • 12,000+ institutions • Instant verification
+                            </div>
+                            
+                            <div class="mt-4 pt-4 border-t border-gold/10">
+                                <p class="text-xs text-gray-400 mb-2">Or enter manually:</p>
+                                <div class="grid md:grid-cols-2 gap-3">
+                                    <input type="text" class="bg-dark-800 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none" placeholder="Routing Number">
+                                    <input type="text" class="bg-dark-800 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none" placeholder="Account Number">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Wire Setup -->
+                        <div class="bg-dark-700 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-wifi text-dark-900 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold">Wire Transfer</h3>
+                                        <p class="text-xs text-gray-400">For large transactions & same-day settlement</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 bg-gold/20 text-gold rounded-full text-xs">Optional</span>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-3">
+                                <input type="text" class="bg-dark-800 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none" placeholder="Bank Name">
+                                <input type="text" class="bg-dark-800 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none" placeholder="ABA/Wire Routing">
+                                <input type="text" class="bg-dark-800 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none" placeholder="Account Number">
+                                <input type="text" class="bg-dark-800 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none" placeholder="SWIFT Code (international)">
+                            </div>
+                        </div>
+                        
+                        <!-- Card Setup -->
+                        <div class="bg-dark-700 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-credit-card text-dark-900 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold">Credit/Debit Card</h3>
+                                        <p class="text-xs text-gray-400">For tenant card payments (2.9% + $0.30)</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 bg-gold/20 text-gold rounded-full text-xs">Optional</span>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <input type="text" class="w-full bg-dark-800 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none" placeholder="Card Number">
+                                <div class="grid grid-cols-3 gap-3">
+                                    <input type="text" class="bg-dark-800 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none" placeholder="MM/YY">
+                                    <input type="text" class="bg-dark-800 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none" placeholder="CVC">
+                                    <input type="text" class="bg-dark-800 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none" placeholder="ZIP">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Compliance Notice -->
+                        <div class="bg-gold/10 border border-gold/30 rounded-lg p-4">
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-info-circle text-gold mt-1"></i>
+                                <div class="text-sm">
+                                    <p class="font-semibold mb-1">California Compliance Notice</p>
+                                    <p class="text-gray-300 text-xs">ACH rent payments use RENT SEC code for lower return rates. Card surcharges capped at 3% per CA Civ. Code § 1748.1. All transactions are PCI DSS compliant.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button onclick="prevOnboardingStep()" class="px-6 py-3 gold-border text-gold font-semibold rounded-lg hover:bg-gold/10 transition">
+                            <i class="fas fa-arrow-left mr-2"></i>Back
+                        </button>
+                        <button onclick="nextOnboardingStep()" class="px-6 py-3 gold-gradient text-dark-900 font-semibold rounded-lg hover:opacity-90 transition">
+                            Continue<i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Complete -->
+            <div id="onboard-step-5" class="onboarding-step hidden max-w-3xl mx-auto px-4 py-12 text-center">
+                <div class="bg-dark-800 rounded-xl gold-border p-12">
+                    <div class="w-24 h-24 gold-gradient rounded-full flex items-center justify-center mx-auto mb-6 pulse-gold">
+                        <i class="fas fa-check text-dark-900 text-4xl"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold mb-2"><span class="gold-text">You're All Set!</span></h1>
+                    <p class="text-gray-400 mb-8">Your PropertyGuard account is ready. Let's add your first property.</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-4 mb-8 text-left">
+                        <div class="bg-dark-700 rounded-lg p-4">
+                            <i class="fas fa-building text-gold text-2xl mb-2"></i>
+                            <h4 class="font-semibold mb-1">Add Properties</h4>
+                            <p class="text-xs text-gray-400">Import your portfolio details</p>
+                        </div>
+                        <div class="bg-dark-700 rounded-lg p-4">
+                            <i class="fas fa-users text-gold text-2xl mb-2"></i>
+                            <h4 class="font-semibold mb-1">Invite Managers</h4>
+                            <p class="text-xs text-gray-400">Set up on-site staff</p>
+                        </div>
+                        <div class="bg-dark-700 rounded-lg p-4">
+                            <i class="fas fa-user-friends text-gold text-2xl mb-2"></i>
+                            <h4 class="font-semibold mb-1">Add Tenants</h4>
+                            <p class="text-xs text-gray-400">Import leases & collect rent</p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="showPortal('owner')" class="px-8 py-4 gold-gradient text-dark-900 font-bold rounded-lg text-lg hover:opacity-90 transition">
+                        <i class="fas fa-rocket mr-2"></i>Go to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== OWNER: VENDORS SECTION ==================== -->
+    <div id="owner-vendors-section" class="owner-section hidden">
+        <header class="bg-dark-800 border-b border-gold/20 px-8 py-4">
+            <div class="flex items-center justify-between">
+                <h1 class="text-2xl font-bold">Vendors & Supply Ordering</h1>
+                <button class="px-4 py-2 gold-gradient text-dark-900 font-semibold rounded-lg">
+                    <i class="fas fa-plus mr-2"></i>Add Vendor
+                </button>
+            </div>
+        </header>
+        <div class="p-8">
+            <!-- Vendor Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-gray-400 text-sm">Active Vendors</span>
+                        <i class="fas fa-tools text-gold"></i>
+                    </div>
+                    <div class="text-3xl font-bold">14</div>
+                    <div class="text-sm text-gray-400 mt-2">Across 3 properties</div>
+                </div>
+                
+                <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-gray-400 text-sm">Pending Payments</span>
+                        <i class="fas fa-clock text-gold"></i>
+                    </div>
+                    <div class="text-3xl font-bold">$4,280</div>
+                    <div class="text-sm text-amber-500 mt-2">5 invoices</div>
+                </div>
+                
+                <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-gray-400 text-sm">Supply Orders</span>
+                        <i class="fas fa-box text-gold"></i>
+                    </div>
+                    <div class="text-3xl font-bold">3</div>
+                    <div class="text-sm text-gray-400 mt-2">In transit</div>
+                </div>
+                
+                <div class="bg-dark-800 p-6 rounded-xl gold-border">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-gray-400 text-sm">COI Expiring</span>
+                        <i class="fas fa-exclamation-triangle text-gold"></i>
+                    </div>
+                    <div class="text-3xl font-bold">2</div>
+                    <div class="text-sm text-amber-500 mt-2">Within 30 days</div>
+                </div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="flex space-x-2 mb-6 border-b border-gold/20">
+                <button class="px-4 py-3 text-gold border-b-2 border-gold font-semibold">Vendors</button>
+                <button class="px-4 py-3 text-gray-400 hover:text-white">Pending Payments</button>
+                <button class="px-4 py-3 text-gray-400 hover:text-white">Supply Orders</button>
+                <button class="px-4 py-3 text-gray-400 hover:text-white">Tax Payments</button>
+            </div>
+            
+            <!-- Vendor List -->
+            <div class="bg-dark-800 rounded-xl gold-border overflow-hidden">
+                <table class="w-full">
+                    <thead class="bg-dark-700">
+                        <tr>
+                            <th class="text-left py-3 px-4 text-gray-400 text-sm font-medium">Vendor</th>
+                            <th class="text-left py-3 px-4 text-gray-400 text-sm font-medium">Trade</th>
+                            <th class="text-left py-3 px-4 text-gray-400 text-sm font-medium">License</th>
+                            <th class="text-left py-3 px-4 text-gray-400 text-sm font-medium">COI</th>
+                            <th class="text-right py-3 px-4 text-gray-400 text-sm font-medium">YTD Paid</th>
+                            <th class="text-right py-3 px-4 text-gray-400 text-sm font-medium">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gold/10 hover:bg-dark-700 transition">
+                            <td class="py-4 px-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 gold-gradient rounded-full flex items-center justify-center">
+                                        <span class="text-dark-900 font-bold text-sm">MP</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">Mike's Plumbing</p>
+                                        <p class="text-xs text-gray-400">(555) 123-4567</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4"><span class="px-2 py-1 bg-blue-500/20 text-blue-500 rounded text-xs">Plumbing</span></td>
+                            <td class="py-4 px-4">
+                                <span class="text-green-500 text-sm"><i class="fas fa-check-circle mr-1"></i>1048273</span>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span class="text-green-500 text-sm"><i class="fas fa-check-circle mr-1"></i>Valid</span>
+                                <p class="text-xs text-gray-400">Exp: Jun 2027</p>
+                            </td>
+                            <td class="py-4 px-4 text-right font-semibold">$8,420</td>
+                            <td class="py-4 px-4 text-right">
+                                <button class="px-3 py-1 gold-border text-gold rounded text-sm mr-1">Pay</button>
+                                <button class="px-3 py-1 bg-dark-700 text-gray-300 rounded text-sm">Order</button>
+                            </td>
+                        </tr>
+                        
+                        <tr class="border-b border-gold/10 hover:bg-dark-700 transition">
+                            <td class="py-4 px-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 gold-gradient rounded-full flex items-center justify-center">
+                                        <span class="text-dark-900 font-bold text-sm">JH</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">Johnson HVAC</p>
+                                        <p class="text-xs text-gray-400">(555) 234-5678</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4"><span class="px-2 py-1 bg-purple-500/20 text-purple-500 rounded text-xs">HVAC</span></td>
+                            <td class="py-4 px-4">
+                                <span class="text-green-500 text-sm"><i class="fas fa-check-circle mr-1"></i>987654</span>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span class="text-amber-500 text-sm"><i class="fas fa-exclamation-circle mr-1"></i>28 days</span>
+                            </td>
+                            <td class="py-4 px-4 text-right font-semibold">$12,180</td>
+                            <td class="py-4 px-4 text-right">
+                                <button class="px-3 py-1 gold-border text-gold rounded text-sm mr-1">Pay</button>
+                                <button class="px-3 py-1 bg-dark-700 text-gray-300 rounded text-sm">Order</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Tax Payments Section -->
+            <div class="mt-8 bg-dark-800 rounded-xl gold-border p-6">
+                <h2 class="text-xl font-bold mb-4">Tax Payments & Filings</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-dark-700 rounded-lg p-4 flex items-center justify-between">
+                        <div>
+                            <p class="font-semibold">Federal 941 — Q4 2026</p>
+                            <p class="text-sm text-gray-400">Due: Jan 31, 2027</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold gold-text">$3,420</p>
+                            <button class="text-xs text-gold">Pay Now</button>
+                        </div>
+                    </div>
+                    <div class="bg-dark-700 rounded-lg p-4 flex items-center justify-between">
+                        <div>
+                            <p class="font-semibold">CA DE 9 — Q4 2026</p>
+                            <p class="text-sm text-gray-400">Due: Jan 31, 2027</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold gold-text">$1,840</p>
+                            <button class="text-xs text-gold">Pay Now</button>
+                        </div>
+                    </div>
+                    <div class="bg-dark-700 rounded-lg p-4 flex items-center justify-between">
+                        <div>
+                            <p class="font-semibold">Property Tax — Secured</p>
+                            <p class="text-sm text-gray-400">Due: Dec 10, 2026</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-green-500">Paid ✓</p>
+                            <p class="text-xs text-gray-400">$14,200</p>
+                        </div>
+                    </div>
+                    <div class="bg-dark-700 rounded-lg p-4 flex items-center justify-between">
+                        <div>
+                            <p class="font-semibold">W-2 / 1099 Filing</p>
+                            <p class="text-sm text-gray-400">Due: Jan 31, 2027</p>
+                        </div>
+                        <div class="text-right">
+                            <button class="px-3 py-1 gold-gradient text-dark-900 rounded text-xs font-semibold">Generate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="bg-dark-800 rounded-2xl gold-border p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold gold-text">Sign In</h2>
+                <button onclick="closeModal('login-modal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="flex space-x-2 mb-6">
+                <button id="login-owner-tab" onclick="switchLoginTab('owner')" class="flex-1 py-2 gold-gradient text-dark-900 font-semibold rounded-lg">Owner</button>
+                <button id="login-manager-tab" onclick="switchLoginTab('manager')" class="flex-1 py-2 bg-dark-700 text-gray-300 font-semibold rounded-lg">Manager</button>
+                <button id="login-tenant-tab" onclick="switchLoginTab('tenant')" class="flex-1 py-2 bg-dark-700 text-gray-300 font-semibold rounded-lg">Tenant</button>
+            </div>
+            
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Email / Employee ID</label>
+                    <input type="text" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-4 py-3 focus:border-gold focus:outline-none" placeholder="you@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Password</label>
+                    <input type="password" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-4 py-3 focus:border-gold focus:outline-none" placeholder="••••••••">
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2">
+                        <span class="text-gray-400">Remember me</span>
+                    </label>
+                    <a href="#" class="text-gold hover:text-gold-light">Forgot password?</a>
+                </div>
+                <button type="button" onclick="handleLogin()" class="w-full py-3 gold-gradient text-dark-900 font-bold rounded-lg hover:opacity-90 transition">
+                    Sign In
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center text-sm text-gray-400">
+                Don't have an account? <a href="#" onclick="showOnboarding()" class="text-gold hover:text-gold-light">Start free trial</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Modal -->
+    <div id="demo-modal" class="modal">
+        <div class="bg-dark-800 rounded-2xl gold-border p-8 max-w-2xl w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold gold-text">Product Demo</h2>
+                <button onclick="closeModal('demo-modal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="aspect-video bg-dark-900 rounded-lg flex items-center justify-center mb-4">
+                <i class="fas fa-play-circle text-6xl text-gold"></i>
+            </div>
+            <p class="text-gray-400 text-sm text-center">See how PropertyGuard automates CA compliance for small landlords</p>
+        </div>
+    </div>
+
+    <!-- Plaid Link Modal -->
+    <div id="plaid-modal" class="modal">
+        <div class="bg-dark-800 rounded-2xl gold-border p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold gold-text">Connect Your Bank</h2>
+                <button onclick="closeModal('plaid-modal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 gold-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-university text-dark-900 text-3xl"></i>
+                </div>
+                <p class="text-gray-400">Select your bank to securely link your account via Plaid</p>
+            </div>
+            
+            <input type="text" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-4 py-3 mb-4 focus:border-gold focus:outline-none" placeholder="Search banks (e.g., Chase, Wells Fargo)">
+            
+            <div class="space-y-2 max-h-64 overflow-y-auto scrollbar-hide">
+                <button class="w-full bg-dark-700 hover:bg-dark-600 rounded-lg p-3 flex items-center space-x-3 transition">
+                    <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-white font-bold">C</div>
+                    <span>Chase</span>
+                </button>
+                <button class="w-full bg-dark-700 hover:bg-dark-600 rounded-lg p-3 flex items-center space-x-3 transition">
+                    <div class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center text-white font-bold">WF</div>
+                    <span>Wells Fargo</span>
+                </button>
+                <button class="w-full bg-dark-700 hover:bg-dark-600 rounded-lg p-3 flex items-center space-x-3 transition">
+                    <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center text-white font-bold">BOA</div>
+                    <span>Bank of America</span>
+                </button>
+                <button class="w-full bg-dark-700 hover:bg-dark-600 rounded-lg p-3 flex items-center space-x-3 transition">
+                    <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center text-white font-bold">USB</div>
+                    <span>US Bank</span>
+                </button>
+                <button class="w-full bg-dark-700 hover:bg-dark-600 rounded-lg p-3 flex items-center space-x-3 transition">
+                    <div class="w-10 h-10 bg-dark-900 rounded-lg flex items-center justify-center text-gold font-bold">+12K</div>
+                    <span>12,000+ other institutions</span>
+                </button>
+            </div>
+            
+            <div class="mt-6 pt-6 border-t border-gold/20 text-xs text-gray-400 text-center">
+                <i class="fas fa-lock mr-1"></i>Your credentials are encrypted and never shared with PropertyGuard
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Navigation between pages
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+        
+        function showLanding() { showPage('landing-page'); }
+        function showOnboarding() { 
+            showPage('onboarding-page'); 
+            resetOnboarding();
+        }
+        function showPortal(type) {
+            if (type === 'owner') showPage('owner-dashboard');
+            else if (type === 'manager') showPage('manager-portal');
+            else if (type === 'tenant') showPage('tenant-portal');
+        }
+        
+        // Owner dashboard sections
+        function showOwnerSection(section) {
+            document.querySelectorAll('.owner-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('owner-' + section + '-section').classList.remove('hidden');
+            
+            document.querySelectorAll('.sidebar-item').forEach(i => {
+                i.classList.remove('active');
+                i.classList.remove('text-white');
+                i.classList.add('text-gray-400');
+            });
+            event.currentTarget.classList.add('active');
+            event.currentTarget.classList.remove('text-gray-400');
+            event.currentTarget.classList.add('text-white');
+        }
+        
+        // Login modal
+        function showLoginModal(type) {
+            document.getElementById('login-modal').classList.add('active');
+            switchLoginTab(type);
+        }
+        
+        function switchLoginTab(type) {
+            ['owner', 'manager', 'tenant'].forEach(t => {
+                const tab = document.getElementById('login-' + t + '-tab');
+                if (t === type) {
+                    tab.classList.add('gold-gradient', 'text-dark-900');
+                    tab.classList.remove('bg-dark-700', 'text-gray-300');
+                } else {
+                    tab.classList.remove('gold-gradient', 'text-dark-900');
+                    tab.classList.add('bg-dark-700', 'text-gray-300');
+                }
+            });
+        }
+        
+        function handleLogin() {
+            const activeTab = document.querySelector('[id^="login-"][id$="-tab"].gold-gradient');
+            const type = activeTab.id.replace('login-', '').replace('-tab', '');
+            closeModal('login-modal');
+            showPortal(type);
+        }
+        
+        // Modals
+        function showDemoModal() { document.getElementById('demo-modal').classList.add('active'); }
+        function showPlaidLink() { document.getElementById('plaid-modal').classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        
+        // Close modal on backdrop click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+        });
+        
+        // Onboarding flow
+        let onboardingStep = 1;
+        
+        function resetOnboarding() {
+            onboardingStep = 1;
+            updateOnboardingUI();
+        }
+        
+        function nextOnboardingStep() {
+            if (onboardingStep < 5) {
+                onboardingStep++;
+                updateOnboardingUI();
+            }
+        }
+        
+        function prevOnboardingStep() {
+            if (onboardingStep > 1) {
+                onboardingStep--;
+                updateOnboardingUI();
+            }
+        }
+        
+        function updateOnboardingUI() {
+            document.querySelectorAll('.onboarding-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById('onboard-step-' + onboardingStep).classList.remove('hidden');
+            document.getElementById('onboarding-step-num').textContent = onboardingStep;
+            document.getElementById('onboarding-progress').style.width = (onboardingStep * 20) + '%';
+        }
+        
+        function selectAccountType(type) {
+            nextOnboardingStep();
+        }
+        
+        function selectPlan(plan) {
+            if (onboardingStep === 3) {
+                nextOnboardingStep();
+            } else {
+                showOnboarding();
+                onboardingStep = 3;
+                updateOnboardingUI();
+            }
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to sign out?')) {
+                showLanding();
+            }
+        }
+        
+        // Live clock for manager portal
+        function updateManagerClock() {
+            const clockEl = document.querySelector('#manager-portal .text-2xl.font-bold');
+            if (clockEl && document.getElementById('manager-portal').classList.contains('active')) {
+                const now = new Date();
+                const start = new Date();
+                start.setHours(8, 2, 0);
+                const diff = now - start;
+                const hrs = Math.floor(diff / 3600000);
+                const mins = Math.floor((diff % 3600000) / 60000);
+                const secs = Math.floor((diff % 60000) / 1000);
+                clockEl.textContent = `${hrs}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+            }
+        }
+        setInterval(updateManagerClock, 1000);
+        
+        // Initialize
+        showLanding();
+    </script>
+</body>
+</html>
