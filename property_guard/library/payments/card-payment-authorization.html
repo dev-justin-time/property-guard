@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Card Payment Authorization</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-18" class="form-page">
+    <div class="form-header">
+        <div>
+            <p class="form-subtitle">PropertyGuard • Card Payment Authorization</p>
+            <h1 class="form-title">Card Payment Authorization</h1>
+        </div>
+        <div class="text-right">
+            <i class="fas fa-credit-card text-4xl"></i>
+            <p class="text-xs text-gray-500 mt-1">Form PG-CP-018</p>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <strong>Card Payments:</strong> Subject to CA Civ. Code § 1748.1 surcharge caps. Surcharge may not exceed actual processing cost.
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Payer Information</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Cardholder Name</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Unit / Property</label>
+                <input type="text" class="form-field w-full">
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Card Details</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div class="col-span-2">
+                <label class="form-label">Card Number</label>
+                <input type="text" class="form-field w-full" placeholder="XXXX XXXX XXXX XXXX">
+            </div>
+            <div>
+                <label class="form-label">Expiration (MM/YY)</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">CVV</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Card Type</label>
+                <select class="form-field w-full">
+                    <option>Visa</option>
+                    <option>Mastercard</option>
+                    <option>Amex</option>
+                    <option>Discover</option>
+                </select>
+            </div>
+            <div>
+                <label class="form-label">Billing ZIP</label>
+                <input type="text" class="form-field w-full">
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Payment Details</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Payment Amount</label>
+                <input type="text" class="form-field w-full" placeholder="$______">
+            </div>
+            <div>
+                <label class="form-label">Surcharge (if any)</label>
+                <input type="text" class="form-field w-full" placeholder="$______">
+            </div>
+            <div class="col-span-2">
+                <label class="form-label">Purpose</label>
+                <input type="text" class="form-field w-full">
+            </div>
+        </div>
+    </div>
+
+    <div class="space-y-2 mt-3 text-sm">
+        <label class="flex items-start"><input type="checkbox" class="mr-2 mt-1"> I authorize this card charge.</label>
+        <label class="flex items-start"><input type="checkbox" class="mr-2 mt-1"> I acknowledge any applicable surcharge disclosed.</label>
+    </div>
+
+    <div class="grid grid-cols-2 gap-8 mt-12">
+        <div>
+            <div class="signature-line" data-label="Cardholder Signature"></div>
+            <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                <div>Print Name: <input type="text" class="form-field w-full"></div>
+                <div>Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-watermark">PropertyGuard™ • Card Payment Authorization • Audit ID: _________</div>
+</div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

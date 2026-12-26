@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Security Deposit Itemization Statement</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-10" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CA CC § 1950.5</p>
+                <h1 class="form-title">Security Deposit Itemization Statement</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-piggy-bank text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-SD-010</p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>CC § 1950.5 Requirement:</strong> Must be provided within 21 days of tenant vacating. Failure results in forfeiture of right to withhold deposit + potential bad faith damages.
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Tenant & Move-Out Info</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Tenant Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Unit Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Move-Out Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Forwarding Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Deposit Accounting</div>
+            <table class="table-form">
+                <tr><td style="width:60%;">Original Security Deposit Received</td><td>$<input type="text" id="orig-dep-10"></td></tr>
+                <tr><td colspan="2" style="background:#f8f6f0; font-weight:bold;">Deductions (attach receipts/invoices)</td></tr>
+                <tr><td>Cleaning (beyond normal wear & tear)</td><td>$<input type="text" class="ded-10"></td></tr>
+                <tr><td>Repairs (damage beyond normal wear & tear)</td><td>$<input type="text" class="ded-10"></td></tr>
+                <tr><td>Unpaid Rent</td><td>$<input type="text" class="ded-10"></td></tr>
+                <tr><td>Other: <input type="text" style="width:200px; border:none; border-bottom:1px solid #ccc;"></td><td>$<input type="text" class="ded-10"></td></tr>
+                <tr><td>Other: <input type="text" style="width:200px; border:none; border-bottom:1px solid #ccc;"></td><td>$<input type="text" class="ded-10"></td></tr>
+                <tr style="background:#fee; font-weight:bold;">
+                    <td>TOTAL DEDUCTIONS</td>
+                    <td>$<input type="text" id="total-ded-10" readonly></td>
+                </tr>
+                <tr style="background:#efe; font-weight:bold; font-size:12pt;">
+                    <td>REFUND AMOUNT</td>
+                    <td>$<input type="text" id="refund-10" readonly></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Itemization Details</div>
+            <p class="legal-text">For each deduction above, attach copies of invoices/receipts. For labor, provide hourly rate and hours worked. For materials, provide cost.</p>
+            <textarea class="form-field-lg w-full mt-2" rows="4" placeholder="Describe each deduction in detail..."></textarea>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Refund Method</div>
+            <p>Refund sent via: [ ] Check [ ] ACH Transfer [ ] Cashier's Check</p>
+            <p>Date sent: <input type="date" class="form-field"> | Check/Ref #: <input type="text" class="form-field"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Security Deposit Itemization • CC § 1950.5 • Audit ID: _________</div>
+    </div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

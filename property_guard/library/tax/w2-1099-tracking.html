@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — W-2 / 1099 Tracking</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-23" class="form-page">
+    <div class="form-header">
+        <div>
+            <p class="form-subtitle">PropertyGuard • W-2 / 1099 Tracking</p>
+            <h1 class="form-title">W-2 & 1099 Reporting Tracker</h1>
+        </div>
+        <div class="text-right">
+            <i class="fas fa-file-alt text-4xl"></i>
+            <p class="text-xs text-gray-500 mt-1">Form PG-W2-023</p>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Employer / Payer</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Business Name</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">EIN</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Tax Year</label>
+                <input type="text" class="form-field w-full">
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Recipient Tracking</div>
+        <table class="table-form">
+            <thead>
+                <tr><th>Recipient Name</th><th>SSN/TIN</th><th>Form Type</th><th>Total Amount</th><th>Issued</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><select class="form-field"><option>W-2</option><option>1099-NEC</option><option>1099-MISC</option></select></td>
+                    <td><input type="text" class="w2amt"></td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><select class="form-field"><option>W-2</option><option>1099-NEC</option><option>1099-MISC</option></select></td>
+                    <td><input type="text" class="w2amt"></td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><select class="form-field"><option>W-2</option><option>1099-NEC</option><option>1099-MISC</option></select></td>
+                    <td><input type="text" class="w2amt"></td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr style="background:#fffbea; font-weight:bold;">
+                    <td colspan="3">TOTAL</td>
+                    <td><input type="text" id="total-w2" readonly></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Filing Status</div>
+        <div class="space-y-1 text-sm">
+            <label><input type="checkbox" class="mr-2"> W-2s filed with SSA by Jan 31</label>
+            <label><input type="checkbox" class="mr-2"> 1099s filed with IRS by Jan 31</label>
+            <label><input type="checkbox" class="mr-2"> Recipients furnished copies</label>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-8 mt-12">
+        <div>
+            <div class="signature-line" data-label="Prepared By"></div>
+            <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                <div>Print Name: <input type="text" class="form-field w-full"></div>
+                <div>Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-watermark">PropertyGuard™ • W-2/1099 Tracking • Audit ID: _________</div>
+</div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

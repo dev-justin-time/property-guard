@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Owner Monthly Statement</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-35" class="form-page">
+    <div class="form-header">
+        <div>
+            <p class="form-subtitle">PropertyGuard • Owner Monthly Statement</p>
+            <h1 class="form-title">Owner Monthly Statement</h1>
+        </div>
+        <div class="text-right">
+            <i class="fas fa-chart-line text-4xl"></i>
+            <p class="text-xs text-gray-500 mt-1">Form PG-OMS-035</p>
+        </div>
+    </div>
+    <div class="form-section">
+        <div class="form-section-title">Property & Period</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="form-label">Property Name</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Owner Name</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Month / Year</label><input type="text" class="form-field w-full"></div>
+        </div>
+    </div>
+    <div class="form-section">
+        <div class="form-section-title">Income</div>
+        <table class="table-form">
+            <thead><tr><th>Description</th><th>Amount</th></tr></thead>
+            <tbody>
+                <tr><td>Rent Collected</td><td><input type="text" class="oms"></td></tr>
+                <tr><td>Late Fees</td><td><input type="text" class="oms"></td></tr>
+                <tr><td>Other Income</td><td><input type="text" class="oms"></td></tr>
+                <tr style="background:#fffbea; font-weight:bold;"><td>TOTAL INCOME</td><td><input type="text" id="total-oms-income" readonly></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="form-section">
+        <div class="form-section-title">Expenses</div>
+        <table class="table-form">
+            <thead><tr><th>Description</th><th>Amount</th></tr></thead>
+            <tbody>
+                <tr><td>Maintenance</td><td><input type="text" class="oms-exp"></td></tr>
+                <tr><td>Utilities</td><td><input type="text" class="oms-exp"></td></tr>
+                <tr><td>Management Fee</td><td><input type="text" class="oms-exp"></td></tr>
+                <tr><td>Other Expenses</td><td><input type="text" class="oms-exp"></td></tr>
+                <tr style="background:#fee; font-weight:bold;"><td>TOTAL EXPENSES</td><td><input type="text" id="total-oms-exp" readonly></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="form-section text-center">
+        <p class="form-label">NET TO OWNER</p>
+        <p class="text-2xl font-bold" id="net-oms">$0.00</p>
+    </div>
+    <div class="grid grid-cols-2 gap-8 mt-12">
+        <div>
+            <div class="signature-line" data-label="Prepared By"></div>
+            <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                <div>Print Name: <input type="text" class="form-field w-full"></div>
+                <div>Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+    </div>
+    <div class="form-watermark">PropertyGuard™ • Owner Monthly Statement • Audit ID: _________</div>
+</div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

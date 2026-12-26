@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tenant Portal: Dashboard (Desktop) — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tenant/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/propertyguard.css" />
+  <script src="../css/style-engine.js"></script>
+</head>
+
+<body class="min-h-[1024px] bg-dark-900 font-body text-white antialiased flex"
+  data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- LEFT SIDEBAR -->
+  <aside aria-label="Tenant Portal Sidebar"
+    class="w-64 shrink-0 min-h-[1024px] bg-dark-800 text-white flex flex-col justify-between p-gutter-md"
+    data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-2.5 px-2 pt-1">
+        <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0"
+          aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px]"
+            style="font-variation-settings: 'FILL' 1;">verified_user</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md">PropertyGuard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-gray-400">Resident
+            Portal</span>
+        </div>
+      </div>
+
+      <nav aria-label="Tenant navigation" class="flex flex-col gap-1">
+        <a href="#home" aria-current="page"
+          class="px-3 py-2.5 rounded-lg bg-white/10 text-white font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;"
+            aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg">Home &amp; Rent</span>
+        </a>
+        <a href="../tenant-portal-work-orders/TenantWorkOrders.html"
+          class="px-3 py-2.5 rounded-lg text-white/80 hover:bg-dark-800/10 font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">build</span>
+          <span data-design-text-token="label-lg">Work Orders</span>
+        </a>
+        <a href="../tenant-portal-messages/TenantMessages.html"
+          class="px-3 py-2.5 rounded-lg text-white/80 hover:bg-dark-800/10 font-label text-label-lg flex items-center justify-between gap-2">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Messages</span>
+          </span>
+          <span
+            class="px-2 py-0.5 rounded-full bg-red-500 text-white font-label text-label-sm tabular-nums">1</span>
+        </a>
+        <a href="../tenant-portal-vault/TenantDocumentsVault.html"
+          class="px-3 py-2.5 rounded-lg text-white/80 hover:bg-dark-800/10 font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+          <span data-design-text-token="label-lg">Lease &amp; Docs</span>
+        </a>
+        <a href="../tenant-portal-inspection/TenantMoveInInspection.html"
+          class="px-3 py-2.5 rounded-lg text-white/80 hover:bg-dark-800/10 font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-lg">Move-In Photos</span>
+        </a>
+        <a href="../common-area-cameras/RingCameraFeeds.html"
+          class="px-3 py-2.5 rounded-lg text-white/80 hover:bg-dark-800/10 font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+          <span data-design-text-token="label-lg">Access Cameras</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-3 rounded-xl bg-dark-800/10 flex items-center gap-3">
+      <div
+        class="w-9 h-9 rounded-full bg-dark-800 text-gold font-label text-label-md flex items-center justify-center shrink-0">
+        ML
+      </div>
+      <div class="min-w-0 flex flex-col">
+        <span data-design-text-token="label-md" class="font-label text-label-md truncate">Maria Lopez</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-gray-400 truncate">Unit
+          A-301 • Sunset Apts</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header
+      class="sticky top-0 z-20 bg-dark-800 border-b border-gold/20 px-gutter-lg py-3">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-white">
+            Unit A-301 Resident Dashboard
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-gray-400 tabular-nums">
+            Sunset Apartments • Lease Mar 1, 2026 – Feb 28, 2027
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="../tenant-portal-work-orders/TenantWorkOrders.html"
+            class="min-h-[40px] px-4 rounded-xl border border-gold/20 bg-dark-800 text-white font-label text-label-md inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">build</span>
+            <span>Request Repair</span>
+          </a>
+          <a href="../tenant-portal-home/TenantHomePayRent.html" data-component-id="button-success"
+            class="min-h-[40px] px-4 rounded-xl bg-green-500 text-white font-label text-label-md inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span>Pay $2,450.00 Rent</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- TOP 3 SUMMARY CARDS -->
+      <section aria-label="Resident summary" class="grid grid-cols-3 gap-gutter-md items-stretch">
+        <article
+          class="h-full p-gutter-md rounded-2xl bg-gradient-to-br from-dark-800 to-dark-900 text-white shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-white/80">January 2027
+            Rent</span>
+          <span data-design-text-token="headline-lg" class="font-mono text-headline-lg tabular-nums">$2,450.00</span>
+          <span data-design-text-token="body-sm"
+            class="font-body text-body-sm text-white/80 tabular-nums">Due Jan 1 • Chase ••4821</span>
+        </article>
+        <article
+          class="h-full p-gutter-md rounded-2xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-gray-400">Active
+            Work Orders</span>
+          <span data-design-text-token="headline-lg"
+            class="font-headline text-headline-lg text-white tabular-nums">1 Open</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-amber-500">WO #4472 • Tech today
+            2:00 PM</span>
+        </article>
+        <article
+          class="h-full p-gutter-md rounded-2xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md"
+            class="font-label text-label-md text-gray-400">Compliance &amp; Policies</span>
+          <span data-design-text-token="headline-lg"
+            class="font-headline text-headline-lg text-green-500 tabular-nums">3 Verified</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-gray-400">Renters
+            Ins, Auto Reg &amp; Auto Policy</span>
+        </article>
+      </section>
+
+      <!-- 12-COLUMN SPLIT -->
+      <div class="grid grid-cols-12 gap-gutter-lg items-start">
+        <!-- LEFT 7 COLS: LEASE, POLICIES & DOCUSIGN PRE-MOVE-IN -->
+        <div class="col-span-7 flex flex-col gap-gutter-lg">
+          <section aria-labelledby="vault-table-title" class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 id="vault-table-title" data-design-text-token="title-md"
+                class="font-headline text-title-md text-white">
+                Lease, Insurance &amp; Vehicle Records
+              </h2>
+              <a href="../tenant-portal-vault/TenantDocumentsVault.html"
+                class="font-label text-label-md text-gold hover:underline">Open Document Vault</a>
+            </div>
+            <div
+              class="rounded-xl bg-dark-800 border border-gold/20 shadow-sm overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-dark-700 border-b border-gold/20">
+                  <tr>
+                    <th class="px-4 py-3 font-label text-label-sm text-gray-400">
+                      Record
+                    </th>
+                    <th class="px-4 py-3 font-label text-label-sm text-gray-400">
+                      Details
+                    </th>
+                    <th class="px-4 py-3 font-label text-label-sm text-gray-400">
+                      Status
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gold/20">
+                  <tr>
+                    <td class="px-4 py-3 font-label text-label-md text-white">
+                      12-Month CA Lease
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-sm text-gray-400 tabular-nums">
+                      Envelope #DS-88412 • $2,400/mo
+                    </td>
+                    <td class="px-4 py-3">
+                      <span
+                        class="px-2 py-0.5 rounded-full bg-green-500/20 text-green-500 font-label text-label-sm">Signed</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-label text-label-md text-white">
+                      Renters Insurance
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-sm text-gray-400 tabular-nums">
+                      Lemonade #LEM-992841 • Exp Jan 30
+                    </td>
+                    <td class="px-4 py-3">
+                      <span
+                        class="px-2 py-0.5 rounded-full bg-green-500/20 text-green-500 font-label text-label-sm">Active</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-label text-label-md text-white">
+                      Auto Registration
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-sm text-gray-400 tabular-nums">
+                      2023 Honda Civic • 8XYZ412
+                    </td>
+                    <td class="px-4 py-3">
+                      <span
+                        class="px-2 py-0.5 rounded-full bg-green-500/20 text-green-500 font-label text-label-sm">Verified</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-label text-label-md text-white">
+                      Auto Insurance Policy
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-sm text-gray-400 tabular-nums">
+                      GEICO #GEI-441029 • Exp Jun 15
+                    </td>
+                    <td class="px-4 py-3">
+                      <span
+                        class="px-2 py-0.5 rounded-full bg-green-500/20 text-green-500 font-label text-label-sm">Active</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Pre-Move-In DocuSign Photos Strip -->
+          <section aria-labelledby="photos-heading" class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 id="photos-heading" data-design-text-token="title-md"
+                class="font-headline text-title-md text-white">
+                DocuSign Pre-Move-In Condition (Mar 1, 2026)
+              </h2>
+              <a href="../tenant-portal-inspection/TenantMoveInInspection.html"
+                class="font-label text-label-md text-gold hover:underline">View All Rooms</a>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <a href="../tenant-portal-inspection/TenantMoveInInspection.html"
+                class="rounded-xl bg-dark-800 border border-gold/20 overflow-hidden shadow-sm">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrA4GGCrAVLbs3m_5HHY0ImDB15r0f3gJ60XKZU-zrzWFn51QM94kt9-nJc2BZkdLmZDXjDBwrVrPKamNDeqkBDhj8AzAVKSKJIaRv6wLoARq3UOPWPj5F-uQdNeIVoKMZ4_4NU13tBQ_cf9EN9F5av6qGJv1-up487ZVzLkZHRBo08CzZWmbChPKjYek_0aiLaSoh3qolPCjYHZXl1QoXXDUnvKTDDMwcfFVa2RHXulw0g5-g2fW2SkAi3M"
+                  alt="Living room pre-move-in" class="w-full h-24 object-cover"
+                  data-stitch-original-src="faf4e985a0ec7c44===../../uploads/16043vw1-e54460.jpg" />
+                <div class="p-2.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-white">Living
+                    Room &amp; Walls</span>
+                </div>
+              </a>
+              <a href="../tenant-portal-inspection/TenantMoveInInspection.html"
+                class="rounded-xl bg-dark-800 border border-gold/20 overflow-hidden shadow-sm">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrCHiWmx_hE1Cu2nM0o_H6N-GG-5J_4yMy1VgLGmeWFvTAlOHQ8jNDH4v4WJ0_MXUbEFfoSrReZ5CLC8F0XhUQXQnjUkwqIajvFfvSIs1n0RQrQW1mpOwe4enPnzXe0gTw9DxtzCgQCq8YNH22Oys9ClQ5gHkfleDH0wJyNm7ZfbEiRZp8vSkXxHEvu4yfBmSGT0JqnownZdn8muwur_BwILbARslf4IQuYSiIfJuSB3z_WzMzv3TNKhf70"
+                  alt="Kitchen pre-move-in" class="w-full h-24 object-cover"
+                  data-stitch-original-src="dfe1ceeb05fff7ae===../../uploads/16043pl1-5626a8.jpg" />
+                <div class="p-2.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-white">Kitchen
+                    &amp; Counters</span>
+                </div>
+              </a>
+              <a href="../tenant-portal-inspection/TenantMoveInInspection.html"
+                class="rounded-xl bg-dark-800 border border-gold/20 overflow-hidden shadow-sm">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrD23Ws1IApgyU_xUEcQ84VMwo5HJJPMxyiTdNGf9379UbKu33MkucAmCbe_rlrJtZhFmjwENTmutgexT0XR8T6sma4RdkJfZ_R4zkw8AED3eECKop7rqSKFHmzfxL7KJx5R2m6gR7egIsSHCyd0OH7lw1mFaOeCywhJoc_h-KTf0ZoQbUymO-EATrrQkabFHxorOL_e5IjzZ7v-oNY3v1ipWqBWf8a7ORIKeVeLB6uw7WZOiDXPBEtxAcQ"
+                  alt="Patio pre-move-in" class="w-full h-24 object-cover"
+                  data-stitch-original-src="3f150268d7c1d5fa===../../uploads/16043pat1-a81132.jpg" />
+                <div class="p-2.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-white">Patio
+                    &amp; Exterior</span>
+                </div>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT 5 COLS: MESSAGES & PAYMENT HISTORY -->
+        <div class="col-span-5 flex flex-col gap-gutter-lg">
+          <section aria-labelledby="msg-heading"
+            class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 id="msg-heading" data-design-text-token="title-md"
+                class="font-headline text-title-md text-white">
+                Recent Messages
+              </h2>
+              <a href="../tenant-portal-messages/TenantMessages.html"
+                class="font-label text-label-md text-gold hover:underline">Open Inbox</a>
+            </div>
+            <div class="p-3 rounded-xl bg-dark-700 flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-white">Rose
+                  Robles (Manager)</span>
+                <span data-design-text-token="label-sm"
+                  class="font-label text-label-sm text-gold tabular-nums">10:15 AM</span>
+              </div>
+              <p data-design-text-token="body-sm"
+                class="font-body text-body-sm text-gray-400 text-balance">
+                HVAC technician confirmed for 2:00 PM today for Unit A-301.
+              </p>
+            </div>
+          </section>
+
+          <section aria-labelledby="pay-hist-heading"
+            class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+            <h2 id="pay-hist-heading" data-design-text-token="title-md"
+              class="font-headline text-title-md text-white">
+              Payment History
+            </h2>
+            <div class="divide-y divide-gold/20 tabular-nums">
+              <div class="py-2 flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-white">Dec 1, 2026
+                  • Chase ••4821</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-green-500">$2,450.00
+                  Paid</span>
+              </div>
+              <div class="pt-2 flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-white">Nov 1, 2026
+                  • Chase ••4821</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-green-500">$2,450.00
+                  Paid</span>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="forms-heading"
+            class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 id="forms-heading" data-design-text-token="title-md"
+                class="font-headline text-title-md text-white">
+                Documents & Forms
+              </h2>
+              <a href="../library/form.html" class="font-label text-label-md text-gold hover:underline">Open
+                Library</a>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <a href="../library/tenant-lease/residential-lease.html"
+                class="font-label text-label-md text-white hover:text-gold">Residential Lease</a>
+              <a href="../library/payments/payment-receipt.html"
+                class="font-label text-label-md text-white hover:text-gold">Payment Receipt</a>
+              <a href="../library/operations/work-order.html"
+                class="font-label text-label-md text-white hover:text-gold">Work Order</a>
+              <a href="../library/tenant-lease/move-in-out-inspection.html"
+                class="font-label text-label-md text-white hover:text-gold">Move-In/Out
+                Inspection</a>
+              <a href="../library/tenant-lease/rent-increase-notice.html"
+                class="font-label text-label-md text-white hover:text-gold">Rent Increase
+                Notice</a>
+              <a href="../library/tenant-lease/late-rent-notice.html"
+                class="font-label text-label-md text-white hover:text-gold">Late Rent Notice</a>
+              <a href="../library/tenant-lease/notice-to-vacate.html"
+                class="font-label text-label-md text-white hover:text-gold">Notice to Vacate</a>
+              <a href="../library/tenant-lease/pet-addendum.html"
+                class="font-label text-label-md text-white hover:text-gold">Pet Addendum</a>
+              <a href="../library/tenant-lease/lease-renewal.html"
+                class="font-label text-label-md text-white hover:text-gold">Lease Renewal</a>
+              <a href="../library/compliance/notice-of-entry.html"
+                class="font-label text-label-md text-white hover:text-gold">Notice of Entry</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>

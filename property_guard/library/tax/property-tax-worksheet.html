@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Property Tax Worksheet</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-22" class="form-page">
+    <div class="form-header">
+        <div>
+            <p class="form-subtitle">PropertyGuard • Property Tax Worksheet</p>
+            <h1 class="form-title">Property Tax Payment Worksheet</h1>
+        </div>
+        <div class="text-right">
+            <i class="fas fa-home text-4xl"></i>
+            <p class="text-xs text-gray-500 mt-1">Form PG-PT-022</p>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Property Information</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Property Address</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">APN (Parcel Number)</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">County</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Tax Year</label>
+                <input type="text" class="form-field w-full">
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Tax Installments</div>
+        <table class="table-form">
+            <thead>
+                <tr><th>Installment</th><th>Due Date</th><th>Amount</th><th>Paid</th><th>Date Paid</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1st Installment</td>
+                    <td><input type="date"></td>
+                    <td><input type="text" class="pt"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="date"></td>
+                </tr>
+                <tr>
+                    <td>2nd Installment</td>
+                    <td><input type="date"></td>
+                    <td><input type="text" class="pt"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="date"></td>
+                </tr>
+                <tr style="background:#fffbea; font-weight:bold;">
+                    <td colspan="2">TOTAL TAX DUE</td>
+                    <td><input type="text" id="total-pt" readonly></td>
+                    <td colspan="2"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Notes</div>
+        <textarea class="form-field-lg w-full" rows="3"></textarea>
+    </div>
+
+    <div class="grid grid-cols-2 gap-8 mt-12">
+        <div>
+            <div class="signature-line" data-label="Prepared By"></div>
+            <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                <div>Print Name: <input type="text" class="form-field w-full"></div>
+                <div>Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-watermark">PropertyGuard™ • Property Tax Worksheet • Audit ID: _________</div>
+</div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

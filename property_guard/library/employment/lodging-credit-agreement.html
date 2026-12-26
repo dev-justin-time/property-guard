@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Lodging Credit Agreement</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-2" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • Wage Order 5 Compliant</p>
+                <h1 class="form-title">Lodging Credit Agreement</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-home text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-LC-002</p>
+            </div>
+        </div>
+
+        <div class="danger-box">
+            <strong>🚨 CRITICAL LEGAL REQUIREMENTS:</strong>
+            <ul class="list-disc ml-5 mt-1 text-xs">
+                <li>This agreement MUST reference "minimum wage" (Von Nothdurft v. Camp, 2018)</li>
+                <li>Lodging credit cannot reduce wages below CA minimum wage ($17.00/hr in 2026)</li>
+                <li>Credit is limited to ⅔ of Fair Market Value OR the Wage Order 5 cap (whichever is LOWER)</li>
+                <li>Agreement must be voluntary — not a condition of employment</li>
+            </ul>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">1. Parties & Unit</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Employer</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Employee</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">Manager's Unit Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Unit Type & Size</label>
+                    <input type="text" class="form-field w-full" placeholder="e.g., 2BR/1BA, 950 sq ft">
+                </div>
+                <div>
+                    <label class="form-label">Occupancy</label>
+                    <select class="form-field w-full">
+                        <option>Single Occupant</option>
+                        <option>Employee + Spouse/Partner</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">2. Fair Market Value Documentation</div>
+            <p class="legal-text mb-2">FMV must be supported by comparable rental listings in the same neighborhood:</p>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Documented FMV (Monthly)</label>
+                    <input type="text" class="form-field w-full" placeholder="$______" id="fmv-2">
+                </div>
+                <div>
+                    <label class="form-label">⅔ of FMV (Max Basis)</label>
+                    <input type="text" class="form-field w-full" id="twothirds-2" readonly style="background:#f0f0f0;">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">FMV Basis / Comparable Listings</label>
+                    <textarea class="form-field-lg" placeholder="e.g., 'Comparable 2BR listings in [neighborhood] range from $2,400–$2,800 per Zillow, Realtor.com, and local MLS data from [date].'"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">3. Wage Order 5 Cap Calculation</div>
+            <table class="table-form">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Single Occupant (2026)</th>
+                        <th>Couple (2026)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Wage Order 5 Monthly Cap</td>
+                        <td>$954.43</td>
+                        <td>$1,411.85</td>
+                    </tr>
+                    <tr>
+                        <td>⅔ of FMV (from above)</td>
+                        <td><input type="text" id="cap-single-2"></td>
+                        <td><input type="text" id="cap-couple-2"></td>
+                    </tr>
+                    <tr style="background:#fffbea;">
+                        <td><strong>ALLOWABLE CREDIT (lower of two)</strong></td>
+                        <td><input type="text" id="credit-single-2" readonly style="font-weight:bold;"></td>
+                        <td><input type="text" id="credit-couple-2" readonly style="font-weight:bold;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">4. Agreement Terms</div>
+            <p class="legal-text">Employee voluntarily agrees to the following lodging credit arrangement, understanding that:</p>
+            <div class="space-y-2 mt-2 text-sm">
+                <label class="flex items-start">
+                    <input type="checkbox" class="mr-2 mt-1">
+                    <span>This agreement <strong>references minimum wage</strong> and the lodging credit will NOT reduce Employee's effective hourly rate below the applicable CA minimum wage of <input type="text" class="form-field" style="width:80px;" value="$17.00">/hour.</span>
+                </label>
+                <label class="flex items-start">
+                    <input type="checkbox" class="mr-2 mt-1">
+                    <span>This arrangement is <strong>voluntary</strong> and is NOT a condition of employment.</span>
+                </label>
+                <label class="flex items-start">
+                    <input type="checkbox" class="mr-2 mt-1">
+                    <span>Employee may revoke this agreement at any time with 30 days written notice.</span>
+                </label>
+                <label class="flex items-start">
+                    <input type="checkbox" class="mr-2 mt-1">
+                    <span>The monthly lodging credit of <strong>$<input type="text" class="form-field" style="width:100px;" id="final-credit-2"></strong> will be applied as a credit against wages owed each pay period.</span>
+                </label>
+                <label class="flex items-start">
+                    <input type="checkbox" class="mr-2 mt-1">
+                    <span>Employee understands that if employment ends, the lodging credit ceases immediately and Employee must vacate the unit per separate rental agreement.</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">5. Annual Review</div>
+            <p class="legal-text">This agreement shall be reviewed annually on <input type="text" class="form-field" style="width:150px;" placeholder="e.g., July 1"> of each year, or whenever FMV changes by more than 10%, to ensure the credit remains within legal limits.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Employer Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Employee Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Lodging Credit Form • Audit ID: _________</div>
+    </div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

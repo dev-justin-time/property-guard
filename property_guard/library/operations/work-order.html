@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Work Order</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-13" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • Maintenance Tracking</p>
+                <h1 class="form-title">Work Order</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-tools text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-WO-013</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Work Order Details</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">WO #</label>
+                    <input type="text" class="form-field w-full" placeholder="Auto-generated">
+                </div>
+                <div>
+                    <label class="form-label">Date Opened</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Unit / Location</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Priority</label>
+                    <select class="form-field w-full">
+                        <option>Emergency</option>
+                        <option>Urgent</option>
+                        <option>Routine</option>
+                        <option>Preventive</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Reported By</label>
+                    <select class="form-field w-full">
+                        <option>Tenant</option>
+                        <option>Manager</option>
+                        <option>Owner</option>
+                        <option>Inspector</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Assigned To</label>
+                    <input type="text" class="form-field w-full" placeholder="In-house / Vendor name">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Description of Work</div>
+            <textarea class="form-field-lg w-full" rows="4" placeholder="Detailed description of issue and requested work..."></textarea>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Completion</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Date Completed</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Total Cost</label>
+                    <input type="text" class="form-field w-full" placeholder="$______">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">Work Performed</label>
+                    <textarea class="form-field-lg w-full" rows="3"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Manager/Supervisor"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Vendor (if applicable)"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Work Order • Audit ID: _________</div>
+    </div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

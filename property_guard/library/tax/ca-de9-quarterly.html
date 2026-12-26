@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — CA DE 9 Quarterly</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-21" class="form-page">
+    <div class="form-header">
+        <div>
+            <p class="form-subtitle">PropertyGuard • California DE 9</p>
+            <h1 class="form-title">Quarterly Contribution Return and Report of Wages (DE 9)</h1>
+        </div>
+        <div class="text-right">
+            <i class="fas fa-landmark text-4xl"></i>
+            <p class="text-xs text-gray-500 mt-1">Form PG-DE9-021</p>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Employer Information</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Employer Name</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">EDD Account Number</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div class="col-span-2">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Quarter</label>
+                <select class="form-field w-full">
+                    <option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option>
+                </select>
+            </div>
+            <div>
+                <label class="form-label">Year</label>
+                <input type="text" class="form-field w-full">
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Wage and Contribution Details</div>
+        <table class="table-form">
+            <thead>
+                <tr><th>Description</th><th>Amount</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Total wages paid this quarter</td><td><input type="text" class="de9"></td></tr>
+                <tr><td>Unemployment Insurance (UI) taxable wages</td><td><input type="text" class="de9"></td></tr>
+                <tr><td>Employment Training Tax (ETT)</td><td><input type="text" class="de9"></td></tr>
+                <tr><td>State Disability Insurance (SDI) wages</td><td><input type="text" class="de9"></td></tr>
+                <tr><td>SDI tax withheld</td><td><input type="text" class="de9"></td></tr>
+                <tr style="background:#fffbea; font-weight:bold;">
+                    <td>Total contributions due</td><td><input type="text" id="total-de9" readonly></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid grid-cols-2 gap-8 mt-12">
+        <div>
+            <div class="signature-line" data-label="Authorized Signature"></div>
+            <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                <div>Print Name: <input type="text" class="form-field w-full"></div>
+                <div>Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-watermark">PropertyGuard™ • CA DE 9 • Audit ID: _________</div>
+</div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
-* {
+body {
     font-family: 'Inter', sans-serif;
 }
 
@@ -78,9 +78,7 @@
     scrollbar-width: none;
 }
 
-input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(1);
-}
+/* calendar-picker icon color is handled per page theme */
 
 .toggle-checkbox:checked {
     right: 0;
@@ -107,3 +105,18 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     align-items: center;
     justify-content: center;
 }
+
+/* Icon utilities (centralised from tenant portal) */
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+[hidden] { display: none !important; }

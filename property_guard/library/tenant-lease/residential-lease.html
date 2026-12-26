@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Residential Rental Agreement</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-6" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • California Residential Lease</p>
+                <h1 class="form-title">Residential Rental Agreement</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-file-signature text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-RL-006</p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>Fair Housing Notice:</strong> This lease complies with CA FEHA and Federal Fair Housing Act. No discriminatory language permitted. Source of income (Section 8) cannot be denied where local ordinance prohibits.
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">1. Parties & Property</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Landlord / Property Manager</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Address for Notices</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div class="col-span-2">
+                    <label class="form-label">Rental Unit Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Tenant(s) Full Name(s)</label>
+                    <textarea class="form-field-lg" rows="2"></textarea>
+                </div>
+                <div>
+                    <label class="form-label">Occupants (including minors)</label>
+                    <textarea class="form-field-lg" rows="2"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">2. Term & Rent</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Lease Type</label>
+                    <select class="form-field w-full">
+                        <option>Fixed-Term (____ months)</option>
+                        <option>Month-to-Month</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Start Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">End Date (if fixed)</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Monthly Rent</label>
+                    <input type="text" class="form-field w-full" placeholder="$______">
+                </div>
+                <div>
+                    <label class="form-label">Rent Due Date</label>
+                    <input type="text" class="form-field w-full" value="1st of each month">
+                </div>
+                <div>
+                    <label class="form-label">Late Fee (after ___ days)</label>
+                    <input type="text" class="form-field w-full" placeholder="$____ or ____%">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">3. Security Deposit (CA CC § 1950.5)</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Deposit Amount</label>
+                    <input type="text" class="form-field w-full" placeholder="$______ (Max: 2x rent unfurnished)">
+                </div>
+                <div>
+                    <label class="form-label">Held By</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+            </div>
+            <p class="legal-text mt-2">Landlord shall return deposit within 21 days after tenant vacates, with itemized statement of deductions if any.</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">4. AB 1482 / LA RSO Disclosure</div>
+            <p class="legal-text">This unit is [ ] subject to [ ] exempt from the Tenant Protection Act of 2019 (AB 1482). If subject, annual rent increases are capped at 5% + CPI or 10%, whichever is lower, and just cause is required for termination.</p>
+            <p class="legal-text mt-2">This unit is [ ] subject to [ ] exempt from Los Angeles Rent Stabilization Ordinance (RSO).</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">5. Required Disclosures Acknowledged</div>
+            <div class="space-y-1 text-sm">
+                <label><input type="checkbox" class="mr-2"> Lead-Based Paint (pre-1978)</label>
+                <label><input type="checkbox" class="mr-2"> Bed Bug History</label>
+                <label><input type="checkbox" class="mr-2"> Mold Disclosure</label>
+                <label><input type="checkbox" class="mr-2"> Smoke Detector Location</label>
+                <label><input type="checkbox" class="mr-2"> Utility Disclosure</label>
+                <label><input type="checkbox" class="mr-2"> Registered Sex Offender Database notice</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Tenant Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Residential Lease • Audit ID: _________</div>
+    </div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

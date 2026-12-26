@@ -104,8 +104,51 @@
         byId('total-paid-15').value = total.toFixed(2);
     }
 
+    function calc941() {
+        var total = 0;
+        document.querySelectorAll('.q941').forEach(function (el) { total += num(el.value); });
+        if (byId('total-941')) byId('total-941').value = total.toFixed(2);
+    }
+
+    function calcDE9() {
+        var total = 0;
+        document.querySelectorAll('.de9').forEach(function (el) { total += num(el.value); });
+        if (byId('total-de9')) byId('total-de9').value = total.toFixed(2);
+    }
+
+    function calcPropertyTax() {
+        var total = 0;
+        document.querySelectorAll('.pt').forEach(function (el) { total += num(el.value); });
+        if (byId('total-pt')) byId('total-pt').value = total.toFixed(2);
+    }
+
+    function calcW2Total() {
+        var total = 0;
+        document.querySelectorAll('.w2amt').forEach(function (el) { total += num(el.value); });
+        if (byId('total-w2')) byId('total-w2').value = total.toFixed(2);
+    }
+
+    function calcOwnerStatement() {
+        var inc = 0, exp = 0;
+        document.querySelectorAll('.oms').forEach(function (el) { inc += num(el.value); });
+        document.querySelectorAll('.oms-exp').forEach(function (el) { exp += num(el.value); });
+        if (byId('total-oms-income')) byId('total-oms-income').value = inc.toFixed(2);
+        if (byId('total-oms-exp')) byId('total-oms-exp').value = exp.toFixed(2);
+        if (byId('net-oms')) byId('net-oms').textContent = money(inc - exp);
+    }
+
+    function calcPaymentPlan() {
+        var total = 0;
+        document.querySelectorAll('.ppa').forEach(function (el) { total += num(el.value); });
+        if (byId('total-ppa')) byId('total-ppa').value = total.toFixed(2);
+    }
+
     PG.forms = {
-        updateGrossNet: updateGrossNet
+        updateGrossNet: updateGrossNet,
+        calc941: calc941,
+        calcDE9: calcDE9,
+        calcPropertyTax: calcPropertyTax,
+        calcW2Total: calcW2Total
     };
 
     window.updateGrossNet = updateGrossNet;
@@ -124,6 +167,18 @@
         if ((id === 'orig-dep-10' || e.target.classList.contains('ded-10')) && byId('total-ded-10')) calcDeposit();
         // Form 15: Payment Receipt
         if (e.target.classList.contains('pay-amt') && byId('total-paid-15')) calcReceiptTotal();
+        // Form 20: 941
+        if (e.target.classList.contains('q941') && byId('total-941')) calc941();
+        // Form 21: DE 9
+        if (e.target.classList.contains('de9') && byId('total-de9')) calcDE9();
+        // Form 22: Property Tax
+        if (e.target.classList.contains('pt') && byId('total-pt')) calcPropertyTax();
+        // Form 23: W-2/1099
+        if (e.target.classList.contains('w2amt') && byId('total-w2')) calcW2Total();
+        // Owner Monthly Statement
+        if ((e.target.classList.contains('oms') || e.target.classList.contains('oms-exp')) && byId('net-oms')) calcOwnerStatement();
+        // Payment Plan
+        if (e.target.classList.contains('ppa') && byId('total-ppa')) calcPaymentPlan();
     });
 
     document.addEventListener('DOMContentLoaded', function () {

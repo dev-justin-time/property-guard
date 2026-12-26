@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — ACH Payment Authorization</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-16" class="form-page">
+    <div class="form-header">
+        <div>
+            <p class="form-subtitle">PropertyGuard • ACH Payment Authorization</p>
+            <h1 class="form-title">ACH Payment Authorization</h1>
+        </div>
+        <div class="text-right">
+            <i class="fas fa-university text-4xl"></i>
+            <p class="text-xs text-gray-500 mt-1">Form PG-ACH-016</p>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <strong>ACH Authorization:</strong> By signing, tenant authorizes PropertyGuard to debit the account below for rent and other charges under NACHA rules. ACH RENT SEC code applies for recurring rent payments.
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Payer Information</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Tenant / Payer Full Name</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Unit / Property</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div class="col-span-2">
+                <label class="form-label">Mailing Address</label>
+                <input type="text" class="form-field w-full">
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Bank Account Details</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Financial Institution</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Routing Number (ABA)</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Account Number</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Account Type</label>
+                <select class="form-field w-full">
+                    <option>Checking</option>
+                    <option>Savings</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Payment Terms</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Recurring Amount</label>
+                <input type="text" class="form-field w-full" placeholder="$______">
+            </div>
+            <div>
+                <label class="form-label">Frequency</label>
+                <select class="form-field w-full">
+                    <option>Monthly (Rent)</option>
+                    <option>One-Time</option>
+                    <option>Bi-Weekly</option>
+                </select>
+            </div>
+            <div>
+                <label class="form-label">SEC Code</label>
+                <input type="text" class="form-field w-full" value="PPD / RENT">
+            </div>
+            <div>
+                <label class="form-label">Start Date</label>
+                <input type="date" class="form-field w-full">
+            </div>
+        </div>
+        <div class="space-y-2 mt-3 text-sm">
+            <label class="flex items-start"><input type="checkbox" class="mr-2 mt-1"> I authorize recurring ACH debits for rent.</label>
+            <label class="flex items-start"><input type="checkbox" class="mr-2 mt-1"> I understand I may revoke with 3 business days notice.</label>
+            <label class="flex items-start"><input type="checkbox" class="mr-2 mt-1"> I confirm account details are accurate.</label>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-8 mt-12">
+        <div>
+            <div class="signature-line" data-label="Payer Signature"></div>
+            <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                <div>Print Name: <input type="text" class="form-field w-full"></div>
+                <div>Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+        <div>
+            <div class="signature-line" data-label="Authorized Agent"></div>
+            <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                <div>Print Name: <input type="text" class="form-field w-full"></div>
+                <div>Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-watermark">PropertyGuard™ • ACH Payment Authorization • Audit ID: _________</div>
+</div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

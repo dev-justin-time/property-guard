@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Vendor ACH Payout</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-19" class="form-page">
+    <div class="form-header">
+        <div>
+            <p class="form-subtitle">PropertyGuard • Vendor ACH Payout</p>
+            <h1 class="form-title">Vendor ACH Payout Authorization</h1>
+        </div>
+        <div class="text-right">
+            <i class="fas fa-money-bill-wave text-4xl"></i>
+            <p class="text-xs text-gray-500 mt-1">Form PG-VP-019</p>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Vendor Information</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Vendor Company Name</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">CSLB License #</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div class="col-span-2">
+                <label class="form-label">Vendor Address</label>
+                <input type="text" class="form-field w-full">
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Bank Details for Payout</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Financial Institution</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Routing Number</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Account Number</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Account Type</label>
+                <select class="form-field w-full">
+                    <option>Checking</option>
+                    <option>Savings</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Payout Details</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Invoice / WO #</label>
+                <input type="text" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Payout Amount</label>
+                <input type="text" class="form-field w-full" placeholder="$______">
+            </div>
+            <div>
+                <label class="form-label">Payment Date</label>
+                <input type="date" class="form-field w-full">
+            </div>
+            <div>
+                <label class="form-label">Description</label>
+                <input type="text" class="form-field w-full">
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-8 mt-12">
+        <div>
+            <div class="signature-line" data-label="Vendor Signature"></div>
+            <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                <div>Print Name: <input type="text" class="form-field w-full"></div>
+                <div>Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+        <div>
+            <div class="signature-line" data-label="Authorized Approver"></div>
+            <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                <div>Print Name: <input type="text" class="form-field w-full"></div>
+                <div>Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-watermark">PropertyGuard™ • Vendor ACH Payout • Audit ID: _________</div>
+</div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

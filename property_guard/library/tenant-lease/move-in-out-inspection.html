@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Pre-/Post-Occupancy Inspection Report</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-11" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CC § 1950.5(f)</p>
+                <h1 class="form-title">Pre-/Post-Occupancy Inspection Report</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-clipboard-check text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-IN-011</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Inspection Details</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Tenant Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Unit Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Inspection Type</label>
+                    <select class="form-field w-full">
+                        <option>Pre-Occupancy (Move-In)</option>
+                        <option>Pre-Termination (Move-Out)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Room-by-Room Condition</div>
+            <table class="table-form">
+                <thead>
+                    <tr><th>Room/Area</th><th>Condition</th><th>Notes / Damage Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Living Room</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Kitchen</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Bathroom(s)</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Bedroom(s)</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Floors/Carpets</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Walls/Paint</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Windows/Doors</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Appliances</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                    <tr><td>Exterior/Yard</td><td><select class="form-field"><option>Good</option><option>Fair</option><option>Poor</option><option>Damaged</option></select></td><td><input type="text"></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Photos Attached?</div>
+            <p>[ ] Yes (attached) [ ] No</p>
+            <p class="legal-text text-sm mt-2">CC § 1950.5(f) requires landlord to offer pre-move-out inspection and allow tenant to be present.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Tenant Signature (acknowledges condition)"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Inspection Report • Audit ID: _________</div>
+    </div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

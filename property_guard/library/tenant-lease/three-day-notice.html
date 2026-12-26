@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — 3-Day Notice to Pay Rent or Quit</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-8" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CCP § 1161(2)</p>
+                <h1 class="form-title">3-Day Notice to Pay Rent or Quit</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-exclamation-circle text-4xl text-red-600"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-N3-008</p>
+            </div>
+        </div>
+
+        <div class="danger-box">
+            <strong>🚨 LEGAL WARNING:</strong> This is an official eviction notice. Incorrect service or calculation can invalidate unlawful detainer proceedings. Consult counsel before filing UD.
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">To Tenant(s):</div>
+            <input type="text" class="form-field w-full mb-2" placeholder="Full names of all tenants on lease">
+            <p class="legal-text">You are hereby notified that you are in default under your rental agreement for the premises located at:</p>
+            <input type="text" class="form-field w-full my-2" placeholder="Full property address including unit #">
+            <p class="legal-text">by failing to pay rent as follows:</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Amount Due</div>
+            <table class="table-form">
+                <thead>
+                    <tr><th>Rent Period</th><th>Amount Due</th><th>Late Fees</th><th>Total</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                    <tr style="font-weight:bold; background:#fffbea;">
+                        <td colspan="3">TOTAL AMOUNT DUE</td>
+                        <td><input type="text" id="total-due-8"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Demand</div>
+            <p class="legal-text">Within <strong>THREE (3) DAYS</strong> after service of this notice (excluding Saturdays, Sundays, and judicial holidays), you must either:</p>
+            <ol class="list-decimal ml-6 space-y-1 text-sm">
+                <li>Pay the total amount due listed above, OR</li>
+                <li>Vacate (quit) the premises</li>
+            </ol>
+            <p class="legal-text mt-2">If you fail to comply, legal proceedings will be initiated against you for possession of the premises, unpaid rent, costs, and possibly attorney's fees.</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Payment Instructions</div>
+            <p class="legal-text">Rent may be paid by: [ ] Check [ ] Money Order [ ] ACH Transfer [ ] Cashier's Check</p>
+            <p class="legal-text">Payable to: <input type="text" class="form-field" style="width:300px;"></p>
+            <p class="legal-text">Deliver to: <input type="text" class="form-field w-full"></p>
+            <p class="legal-text">Hours: <input type="text" class="form-field" style="width:200px;" placeholder="e.g., 9:00 AM - 5:00 PM"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="text-sm mt-6">Name: <input type="text" class="form-field w-full"></div>
+                <div class="text-sm mt-2">Title: <input type="text" class="form-field w-full"></div>
+                <div class="text-sm mt-2">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Proof of Service"></div>
+                <div class="text-sm mt-6">
+                    <p>Served by: <input type="text" class="form-field w-full"></p>
+                    <p>Method: <select class="form-field w-full"><option>Personal Delivery</option><option>Posting & Mailing</option><option>Substitute Service</option></select></p>
+                    <p>Date Served: <input type="date" class="form-field w-full"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • 3-Day Notice • CCP § 1161(2) • Audit ID: _________</div>
+    </div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

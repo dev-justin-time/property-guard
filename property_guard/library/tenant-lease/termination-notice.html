@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Notice of Termination of Tenancy</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-9" class="form-page">
+        <div class="form-header">
+            <div>
+                <p class="form-subtitle">PropertyGuard • CCP § 1946.1 / AB 1482 Just Cause</p>
+                <h1 class="form-title">Notice of Termination of Tenancy</h1>
+            </div>
+            <div class="text-right">
+                <i class="fas fa-door-open text-4xl text-gold"></i>
+                <p class="text-xs text-gray-500 mt-1">Form PG-NT-009</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Tenant & Property</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Tenant Name</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+                <div>
+                    <label class="form-label">Property Address</label>
+                    <input type="text" class="form-field w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Notice Period Selection</div>
+            <div class="space-y-2 text-sm">
+                <label><input type="radio" name="term-days" class="mr-2"> <strong>30-Day Notice</strong> (tenant occupied < 1 year)</label>
+                <label><input type="radio" name="term-days" class="mr-2"> <strong>60-Day Notice</strong> (tenant occupied ≥ 1 year)</label>
+                <label><input type="radio" name="term-days" class="mr-2"> <strong>3-Day Notice</strong> (for cause only — see Form PG-N3-008)</label>
+            </div>
+            <p class="legal-text mt-2">Last day of tenancy: <input type="date" class="form-field"></p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Grounds for Termination (AB 1482 Just Cause)</div>
+            <p class="legal-text mb-2">Check applicable ground:</p>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+                <label><input type="checkbox" class="mr-2"> At-Fault: Nonpayment of rent</label>
+                <label><input type="checkbox" class="mr-2"> At-Fault: Material breach of lease</label>
+                <label><input type="checkbox" class="mr-2"> At-Fault: Nuisance activity</label>
+                <label><input type="checkbox" class="mr-2"> At-Fault: Waste/damage</label>
+                <label><input type="checkbox" class="mr-2"> At-Fault: Criminal activity</label>
+                <label><input type="checkbox" class="mr-2"> No-Fault: Owner move-in</label>
+                <label><input type="checkbox" class="mr-2"> No-Fault: Sale to individual buyer</label>
+                <label><input type="checkbox" class="mr-2"> No-Fault: Substantial remodel</label>
+                <label><input type="checkbox" class="mr-2"> No-Fault: Demolition</label>
+                <label><input type="checkbox" class="mr-2"> Month-to-month (no cause needed)</label>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">Relocation Assistance (No-Fault Only)</div>
+            <p class="legal-text">If terminating for no-fault reason under AB 1482, landlord must pay relocation assistance equal to one month's rent ($<input type="text" class="form-field" style="width:100px;">) within 15 days of this notice.</p>
+            <p class="legal-text">Payment made: [ ] Yes [ ] No | Date: <input type="date" class="form-field"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12">
+            <div>
+                <div class="signature-line" data-label="Landlord/Agent Signature"></div>
+                <div class="text-sm mt-6">Date: <input type="date" class="form-field w-full"></div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Proof of Service"></div>
+                <div class="text-sm mt-6">Date Served: <input type="date" class="form-field w-full"></div>
+            </div>
+        </div>
+
+        <div class="form-watermark">PropertyGuard™ • Termination Notice • Audit ID: _________</div>
+    </div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>
