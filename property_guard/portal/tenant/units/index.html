@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit Folders — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../../js/tenant/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../css/propertyguard.css" />
+  <script src="../../../css/style-engine.js"></script>
+  <script src="../../../js/tenant/units-data.js"></script>
+  <script src="../../../js/portal/portal-core.js"></script>
+  <script src="../../../js/portal/portal.js"></script>
+</head>
+<body class="min-h-[1024px] bg-dark-900 font-body text-white antialiased flex">
+  <aside class="w-64 shrink-0 min-h-[1024px] bg-dark-800 text-white flex flex-col justify-between p-gutter-md">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-2.5 px-2 pt-1">
+        <div class="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px] text-gold" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-gold">PropertyGuard</span>
+          <span class="font-label text-label-sm text-gold">Resident Portal</span>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-1">
+        <a href="../Tenant_Portal.html" class="px-3 py-2.5 rounded-lg text-white/80 hover:bg-dark-800/10 font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Home &amp; Rent</span>
+        </a>
+        <a href="#" aria-current="page" class="px-3 py-2.5 rounded-lg bg-white/10 text-white font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">inventory_2</span>
+          <span>Unit Folders</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="sticky top-0 z-20 bg-dark-800 border-b border-gold/20 px-gutter-lg py-3">
+      <h1 class="font-headline text-headline-sm text-white">Unit Folders (searchable)</h1>
+      <p class="font-body text-body-sm text-gray-400">Search by unit, tenant name, licence plate or photo.</p>
+    </header>
+    <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+        <input id="unit-search" type="text" placeholder="Search units..." class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+        <div id="unit-grid" class="flex flex-col gap-2"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.PG && PG.portal) PG.portal.initUnitSearch('unit-search', 'unit-grid');
+    });
+  </script>
+</body>
+</html>

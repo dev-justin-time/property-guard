@@ -33,6 +33,14 @@
 - Smooth transitions and hover effects
 - Mobile-responsive bottom navigation
 
+### 🧾 **Owner Finance, CPA and Liability Tools (in `portal/owner/`)**
+- **Vendor Orders & Autopay** (`payments/VendorOrdersAutopay.html`) — defined online orders, preapproved users, autopay per vendor and owner limits.
+- **Capital Tracker** (`finance/CapitalTracker.html`) — all capital tracked per category; capital orders post here automatically.
+- **CPA Tax Center** (`finance/CpaTaxCenter.html`) — filing tracker, payroll/FICA/EDD/workers' comp calculators and expense reports for EDD, LA City, LA County, state sales tax and FICA.
+- **P&L Worksheet & Tax Planner** (`finance/PlWorksheet.html`) — real-time P&L, gross to net, living trust checklist, death tax estimator and top 25 cost/tax tips.
+- **Liability Trigger Tracker** (`finance/LiabilityTriggerTracker.html`) — common and edge-case triggers with cost, fee, savings, legality, rules and lawful options.
+- **Sale, Ellis Act & Rent Control Forms** (`compliance/SaleRentControlForms.html`) — 14 printable forms linked from `library/property-sale/`, `library/ellis-act/` and `library/rent-control/`.
+
 ### 🏛️ **California Compliance Built-In**
 - AB 1482 / LA RSO tracking
 - Wage Order 5 lodging credit

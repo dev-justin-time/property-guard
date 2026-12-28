@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Portal: CPA Tax Center — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/portal-shell.css">
+  <link rel="stylesheet" href="../../assets/css/finance-pages.css">
+  <script src="../../assets/js/portal-shell.js" defer></script>
+</head>
+<body class="min-h-screen pg-finance pg-has-sidebar" data-pg-page="owner/finance/CpaTaxCenter.html">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="../dashboard/MainDashboard.html">PropertyGuard <span>Owner Portal</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Owner Portal navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="../dashboard/MainDashboard.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Owner Portal</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Overview</span>
+          <a class="pg-nav-link" href="../dashboard/MainDashboard.html">Dashboard</a>
+          <a class="pg-nav-link" href="../dashboard/MainDashboardDesktop.html">Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../oversight/ManagerOversightDetail.html">Manager Oversight</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Properties</span>
+          <a class="pg-nav-link" href="../properties/PropertiesList.html">Properties</a>
+          <a class="pg-nav-link" href="../properties/PropertyDetail.html">Property Detail</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Finance</span>
+          <a class="pg-nav-link" href="../payments/PaymentsVendorsDesktop.html">Payments &amp; Vendors</a>
+          <a class="pg-nav-link" href="../payments/VendorOrdersAutopay.html">Vendor Orders &amp; Autopay</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApproval.html">Payroll Approval</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApprovalTimesheetReview.html">Timesheet Review</a>
+          <a class="pg-nav-link" href="../finance/FinancialReports.html">Financial Reports</a>
+          <a class="pg-nav-link" href="../finance/CapitalTracker.html">Capital Tracker</a>
+          <a class="pg-nav-link is-active" href="../finance/CpaTaxCenter.html" aria-current="page">CPA Tax Center</a>
+          <a class="pg-nav-link" href="../finance/PlWorksheet.html">P&amp;L Worksheet</a>
+          <a class="pg-nav-link" href="../finance/LiabilityTriggerTracker.html">Liability Tracker</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Compliance</span>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboard.html">Compliance Dashboard</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboardDesktop.html">Compliance Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceAlertResolution.html">Alert Resolution</a>
+          <a class="pg-nav-link" href="../compliance/SaleRentControlForms.html">Sale &amp; Rent Control Forms</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Documents</span>
+          <a class="pg-nav-link" href="../documents/DocumentVaultFilingUpload.html">Document Vault</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared &amp; Admin</span>
+          <a class="pg-nav-link" href="../../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+          <a class="pg-nav-link" href="../../admin/operations/OperationsHubDesktop.html">Calendar &amp; Chat</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public &amp; Design</span>
+          <a class="pg-nav-link" href="../../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+          <a class="pg-nav-link" href="../../design-system/FormComponentsLibrary.html">Form Components</a>
+          <a class="pg-nav-link" href="../../design-system/EmptyErrorStates.html">Empty &amp; Error States</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Account</span>
+          <a class="pg-nav-link" href="../auth/LoginOnboarding.html">Owner Login &amp; Onboarding</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">AR</span>
+        <span class="pg-identity-text"><strong>Alex Rivera</strong><small>Portfolio Owner</small></span>
+      </div>
+      <a class="pg-main-app" href="../../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+    <header class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">CPA Tax Center</h1>
+        <p class="pg-muted text-sm mt-1">Reporting • Filing • Tracking — EDD, Workers' Comp, LA City, LA County, State Sales Tax, FICA</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2"><button type="button" id="cpa-print" class="pg-btn pg-btn-ghost pg-btn-sm">Print</button><button type="button" id="cpa-export" class="pg-btn pg-btn-ghost pg-btn-sm">Export CSV</button><button type="button" id="cpa-reset" class="pg-btn pg-btn-ghost pg-btn-sm">Reset demo data</button></div>
+    </header>
+
+    <section id="cpa-stats" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="CPA summary"></section>
+
+    <div id="cpa-tabs" class="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="CPA sections">
+      <button type="button" class="pg-tab is-active" data-tab="tracker">Filing Tracker</button>
+      <button type="button" class="pg-tab" data-tab="payroll">Payroll, FICA, EDD &amp; Workers' Comp</button>
+      <button type="button" class="pg-tab" data-tab="sales">Sales &amp; Local Taxes</button>
+      <button type="button" class="pg-tab" data-tab="expenses">Expenses &amp; P&amp;L</button>
+      <button type="button" class="pg-tab" data-tab="reports">Reports</button>
+    </div>
+
+    <section id="cpa-panel-tracker" class="cpa-panel pg-card flex flex-col gap-3" role="tabpanel">
+      <div>
+        <h2 class="pg-h2 text-lg">Filing Tracker</h2>
+        <p class="pg-muted text-sm mt-1">Track EDD (DE 9 / DE 9C), FICA (Form 941), FUTA (Form 940), State sales tax (CDTFA), LA City business tax, LA County property tax and workers' comp. Enter the amount and confirmation number, then mark filed or paid.</p>
+      </div>
+      <div id="cpa-tracker-msg" aria-live="polite"></div>
+      <div id="cpa-tracker"></div>
+    </section>
+
+    <section id="cpa-panel-payroll" class="cpa-panel pg-card flex flex-col gap-4" role="tabpanel" hidden>
+      <div>
+        <h2 class="pg-h2 text-lg">Payroll, FICA, EDD &amp; Workers' Comp Calculator</h2>
+        <p class="pg-muted text-sm mt-1">Basic CPA logic. Enter wages for one pay period and YTD wages before the period. Rates are editable planning defaults.</p>
+      </div>
+      <form id="cpa-payroll-form" class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div><label class="pg-label" for="cp-wages">Gross wages this period ($)</label><input id="cp-wages" class="pg-input" type="number" value="12400" ></div>
+          <div><label class="pg-label" for="cp-ytd">YTD wages before this period ($)</label><input id="cp-ytd" class="pg-input" type="number" value="0" ></div>
+          <div><label class="pg-label" for="cp-wc-rate">Workers' comp rate ($ per $100 payroll)</label><input id="cp-wc-rate" class="pg-input" type="number" value="1.50" step="0.01"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div><label class="pg-label" for="cp-ss-rate">FICA Social Security rate (%)</label><input id="cp-ss-rate" class="pg-input" type="number" value="6.2" step="0.01"></div>
+          <div><label class="pg-label" for="cp-ss-base">Social Security wage base ($)</label><input id="cp-ss-base" class="pg-input" type="number" value="184500" ></div>
+          <div><label class="pg-label" for="cp-medicare">Medicare rate (%)</label><input id="cp-medicare" class="pg-input" type="number" value="1.45" step="0.01"></div>
+          <div><label class="pg-label" for="cp-futa-rate">FUTA rate (%)</label><input id="cp-futa-rate" class="pg-input" type="number" value="0.6" step="0.01"></div>
+          <div><label class="pg-label" for="cp-futa-base">FUTA wage base ($)</label><input id="cp-futa-base" class="pg-input" type="number" value="7000" ></div>
+          <div><label class="pg-label" for="cp-ui-rate">EDD UI rate (%)</label><input id="cp-ui-rate" class="pg-input" type="number" value="3.4" step="0.01"></div>
+          <div><label class="pg-label" for="cp-ett-rate">EDD ETT rate (%)</label><input id="cp-ett-rate" class="pg-input" type="number" value="0.1" step="0.01"></div>
+          <div><label class="pg-label" for="cp-sdi-rate">EDD SDI rate (%)</label><input id="cp-sdi-rate" class="pg-input" type="number" value="1.2" step="0.01"></div>
+          <div><label class="pg-label" for="cp-ui-limit">EDD UI / ETT wage limit ($)</label><input id="cp-ui-limit" class="pg-input" type="number" value="153164" ></div>
+        </div>
+      </form>
+      <div id="cpa-payroll-result"></div>
+      <p class="pg-muted text-xs">CA income tax withholding (PIT) uses EDD tables and is not estimated here. Confirm all rates and wage limits with EDD, IRS and your carrier before filing.</p>
+    </section>
+
+    <section id="cpa-panel-sales" class="cpa-panel flex flex-col gap-4" role="tabpanel" hidden>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+        <div class="pg-card flex flex-col gap-3">
+          <h2 class="pg-h2">State Sales Tax (CDTFA)</h2>
+          <form id="cpa-sales-form" class="flex flex-col gap-3">
+            <div><label class="pg-label" for="cpa-sales-amount">Taxable sales ($)</label><input id="cpa-sales-amount" class="pg-input" type="number" value="0" step="0.01"></div>
+            <div><label class="pg-label" for="cpa-sales-rate">Sales tax rate (%)</label><input id="cpa-sales-rate" class="pg-input" type="number" value="9.5" step="0.01"></div>
+            <button type="submit" class="pg-btn pg-btn-sm">Calculate</button>
+          </form>
+          <div id="cpa-sales-result" aria-live="polite"></div>
+          <p class="pg-muted text-xs">Due quarterly, last day of the month after the quarter ends. Rate depends on the point of sale.</p>
+        </div>
+        <div class="pg-card flex flex-col gap-3">
+          <h2 class="pg-h2">LA City Business Tax</h2>
+          <form id="cpa-lacity-form" class="flex flex-col gap-3">
+            <div><label class="pg-label" for="cpa-lacity-gross">Gross receipts ($)</label><input id="cpa-lacity-gross" class="pg-input" type="number" value="0" step="0.01"></div>
+            <div><label class="pg-label" for="cpa-lacity-rate">Tax rate (%)</label><input id="cpa-lacity-rate" class="pg-input" type="number" value="0.118" step="0.001"></div>
+            <div><label class="pg-label" for="cpa-lacity-exempt">Small-business exemption ($)</label><input id="cpa-lacity-exempt" class="pg-input" type="number" value="100000" step="100"></div>
+            <button type="submit" class="pg-btn pg-btn-sm">Calculate</button>
+          </form>
+          <div id="cpa-lacity-result" aria-live="polite"></div>
+          <p class="pg-muted text-xs">Renewal is due the last day of February. Confirm the rate and exemption with the LA City Office of Finance.</p>
+        </div>
+        <div class="pg-card flex flex-col gap-3">
+          <h2 class="pg-h2">Workers' Comp</h2>
+          <form id="cpa-wc-form" class="flex flex-col gap-3">
+            <div><label class="pg-label" for="cpa-wc-payroll">Annual payroll ($)</label><input id="cpa-wc-payroll" class="pg-input" type="number" value="12400" step="1"></div>
+            <div><label class="pg-label" for="cpa-wc-rate">Rate ($ per $100 payroll)</label><input id="cpa-wc-rate" class="pg-input" type="number" value="1.50" step="0.01"></div>
+            <button type="submit" class="pg-btn pg-btn-sm">Calculate</button>
+          </form>
+          <div id="cpa-wc-result" aria-live="polite"></div>
+          <p class="pg-muted text-xs">Premium depends on employee class codes. Confirm the rate on your carrier quote or audit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cpa-panel-expenses" class="cpa-panel flex flex-col gap-4" role="tabpanel" hidden>
+      <div class="pg-card flex flex-col gap-3">
+        <h2 class="pg-h2 text-lg">Add Expense</h2>
+        <form id="cpa-expense-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-end">
+          <div><label class="pg-label" for="cpa-exp-date">Date</label><input id="cpa-exp-date" class="pg-input" type="date"></div>
+          <div><label class="pg-label" for="cpa-exp-property">Property</label><select id="cpa-exp-property" class="pg-select"></select></div>
+          <div><label class="pg-label" for="cpa-exp-category">Expense category</label><select id="cpa-exp-category" class="pg-select"></select></div>
+          <div><label class="pg-label" for="cpa-exp-description">Description</label><input id="cpa-exp-description" class="pg-input" type="text" placeholder="Repair, utility bill, fee..."></div>
+          <div><label class="pg-label" for="cpa-exp-vendor">Vendor / Payee</label><input id="cpa-exp-vendor" class="pg-input" type="text"></div>
+          <div><label class="pg-label" for="cpa-exp-amount">Amount ($)</label><input id="cpa-exp-amount" class="pg-input" type="number" min="0" step="0.01"></div>
+          <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center gap-3">
+            <button type="submit" class="pg-btn">Add Expense</button>
+            <span class="pg-muted text-xs">All expense categories are tracked for P&amp;L and tax reporting.</span>
+          </div>
+        </form>
+        <div id="cpa-exp-result" aria-live="polite"></div>
+      </div>
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 items-start">
+        <section class="xl:col-span-2 flex flex-col gap-3">
+          <h2 class="pg-h2 text-lg">Expense Entries</h2>
+          <div id="cpa-expenses-table"></div>
+        </section>
+        <section class="pg-card flex flex-col gap-3">
+          <h2 class="pg-h2">Monthly Income &amp; Expense Summary</h2>
+          <div class="flex items-end gap-2">
+            <div class="flex-1"><label class="pg-label" for="cpa-income-input">Monthly rental income ($)</label><input id="cpa-income-input" class="pg-input" type="number" min="0" step="100"></div>
+            <button type="button" id="cpa-income-save" class="pg-btn pg-btn-sm">Save</button>
+          </div>
+          <div id="cpa-expenses-summary"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="cpa-panel-reports" class="cpa-panel pg-card flex flex-col gap-4" role="tabpanel" hidden>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="pg-h2 text-lg">CPA Report</h2>
+        <div class="flex gap-2">
+          <button type="button" id="cpa-export-2" class="pg-btn pg-btn-ghost pg-btn-sm" onclick="document.getElementById('cpa-export').click()">Export CSV</button>
+          <button type="button" class="pg-btn pg-btn-ghost pg-btn-sm" onclick="window.print()">Print</button>
+        </div>
+      </div>
+      <div id="cpa-report" class="flex flex-col gap-4"></div>
+    </section>
+  </main>
+  <script src="../../../js/finance/finance-core.js"></script>
+  <script src="../../../js/finance/cpa-core.js"></script>
+  <script src="../../../js/finance/cpa-tax.js"></script>
+</body></html>

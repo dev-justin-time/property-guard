@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Portal: P&amp;L Worksheet &amp; Tax Planner — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/portal-shell.css">
+  <link rel="stylesheet" href="../../assets/css/finance-pages.css">
+  <script src="../../assets/js/portal-shell.js" defer></script>
+</head>
+<body class="min-h-screen pg-finance pg-has-sidebar" data-pg-page="owner/finance/PlWorksheet.html">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="../dashboard/MainDashboard.html">PropertyGuard <span>Owner Portal</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Owner Portal navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="../dashboard/MainDashboard.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Owner Portal</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Overview</span>
+          <a class="pg-nav-link" href="../dashboard/MainDashboard.html">Dashboard</a>
+          <a class="pg-nav-link" href="../dashboard/MainDashboardDesktop.html">Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../oversight/ManagerOversightDetail.html">Manager Oversight</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Properties</span>
+          <a class="pg-nav-link" href="../properties/PropertiesList.html">Properties</a>
+          <a class="pg-nav-link" href="../properties/PropertyDetail.html">Property Detail</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Finance</span>
+          <a class="pg-nav-link" href="../payments/PaymentsVendorsDesktop.html">Payments &amp; Vendors</a>
+          <a class="pg-nav-link" href="../payments/VendorOrdersAutopay.html">Vendor Orders &amp; Autopay</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApproval.html">Payroll Approval</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApprovalTimesheetReview.html">Timesheet Review</a>
+          <a class="pg-nav-link" href="../finance/FinancialReports.html">Financial Reports</a>
+          <a class="pg-nav-link" href="../finance/CapitalTracker.html">Capital Tracker</a>
+          <a class="pg-nav-link" href="../finance/CpaTaxCenter.html">CPA Tax Center</a>
+          <a class="pg-nav-link is-active" href="../finance/PlWorksheet.html" aria-current="page">P&amp;L Worksheet</a>
+          <a class="pg-nav-link" href="../finance/LiabilityTriggerTracker.html">Liability Tracker</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Compliance</span>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboard.html">Compliance Dashboard</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboardDesktop.html">Compliance Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceAlertResolution.html">Alert Resolution</a>
+          <a class="pg-nav-link" href="../compliance/SaleRentControlForms.html">Sale &amp; Rent Control Forms</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Documents</span>
+          <a class="pg-nav-link" href="../documents/DocumentVaultFilingUpload.html">Document Vault</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared &amp; Admin</span>
+          <a class="pg-nav-link" href="../../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+          <a class="pg-nav-link" href="../../admin/operations/OperationsHubDesktop.html">Calendar &amp; Chat</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public &amp; Design</span>
+          <a class="pg-nav-link" href="../../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+          <a class="pg-nav-link" href="../../design-system/FormComponentsLibrary.html">Form Components</a>
+          <a class="pg-nav-link" href="../../design-system/EmptyErrorStates.html">Empty &amp; Error States</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Account</span>
+          <a class="pg-nav-link" href="../auth/LoginOnboarding.html">Owner Login &amp; Onboarding</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">AR</span>
+        <span class="pg-identity-text"><strong>Alex Rivera</strong><small>Portfolio Owner</small></span>
+      </div>
+      <a class="pg-main-app" href="../../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+    <header class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">P&amp;L Worksheet &amp; Tax Planner</h1>
+        <p class="pg-muted text-sm mt-1">Real-time P&amp;L • gross to net • living trust • death tax • top 25 ways to cut real cost and tax rate</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2"><button type="button" id="pl-load-ledger" class="pg-btn pg-btn-ghost pg-btn-sm">Load from finance ledger</button><button type="button" id="pl-export" class="pg-btn pg-btn-ghost pg-btn-sm">Export CSV</button><button type="button" id="pl-reset" class="pg-btn pg-btn-ghost pg-btn-sm">Reset worksheet</button></div>
+    </header>
+
+    <div id="pl-worksheet" class="flex flex-col gap-6">
+
+      <section class="pg-card flex flex-col gap-4" aria-labelledby="pl-heading">
+        <div>
+          <h2 id="pl-heading" class="pg-h2 text-lg">1. Real-Time P&amp;L Worksheet</h2>
+          <p class="pg-muted text-sm mt-1">Edit any income or expense line. Totals update as you type and save in this browser.</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="pg-subcard"><span class="pg-label">Gross Income</span><span class="pg-num text-lg font-bold" id="pl-total-income">$0.00</span></div>
+          <div class="pg-subcard"><span class="pg-label">Operating Expenses</span><span class="pg-num text-lg font-bold text-[#FFDAD6]" id="pl-total-expenses">$0.00</span></div>
+          <div class="pg-subcard"><span class="pg-label">Net Operating Income</span><span class="pg-num text-lg font-bold text-[#BBF7D0]" id="pl-noi">$0.00</span><p class="pg-muted text-xs mt-1" id="pl-margin"></p></div>
+          <div class="pg-subcard"><span class="pg-label">Annualized NOI</span><span class="pg-num text-lg font-bold" id="pl-annual-noi">$0.00</span><p class="pg-muted text-xs mt-1" id="pl-ratio"></p></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div>
+            <div class="flex justify-between items-center mb-2 gap-2">
+              <h3 class="pg-h2">Income Lines</h3>
+              <button type="button" id="pl-add-income" class="pg-btn pg-btn-ghost pg-btn-sm">+ Add Income Line</button>
+            </div>
+            <div class="pg-table-wrap"><table class="pg-table"><thead><tr><th>Line</th><th>Monthly Amount ($)</th><th></th></tr></thead><tbody id="pl-income-rows"></tbody></table></div>
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+              <label class="pg-label mb-0" for="pl-vacancy">Vacancy &amp; credit loss ($/mo)</label>
+              <input id="pl-vacancy" class="pg-input w-36 text-right pg-num" type="number" step="0.01" value="0">
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-2 gap-2">
+              <h3 class="pg-h2">Expense Lines</h3>
+              <button type="button" id="pl-add-expense" class="pg-btn pg-btn-ghost pg-btn-sm">+ Add Expense Line</button>
+            </div>
+            <div class="pg-table-wrap"><table class="pg-table"><thead><tr><th>Category / Line</th><th>Monthly Amount ($)</th><th></th></tr></thead><tbody id="pl-expense-rows"></tbody></table></div>
+          </div>
+        </div>
+        <div id="pl-msg" aria-live="polite"></div>
+      </section>
+
+      <section class="pg-card flex flex-col gap-4" aria-labelledby="gtn-heading">
+        <div>
+          <h2 id="gtn-heading" class="pg-h2 text-lg">2. Gross to Net</h2>
+          <p class="pg-muted text-sm mt-1">From effective gross income to after-tax cash flow. Uses the P&amp;L above.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div><label class="pg-label" for="gtn-debt">Debt service ($/mo)</label><input id="gtn-debt" class="pg-input" type="number" step="10" value="0"></div>
+          <div><label class="pg-label" for="gtn-capex">Capital reserve ($/mo)</label><input id="gtn-capex" class="pg-input" type="number" step="10" value="0"></div>
+          <div><label class="pg-label" for="gtn-tax-rate">Effective income tax rate (%)</label><input id="gtn-tax-rate" class="pg-input" type="number" step="0.1" value="0"></div>
+        </div>
+        <div class="pg-table-wrap"><table class="pg-table"><tbody id="gtn-out"></tbody></table></div>
+      </section>
+
+      <section class="pg-card flex flex-col gap-4" aria-labelledby="trust-heading">
+        <div>
+          <h2 id="trust-heading" class="pg-h2 text-lg">3. Living Trust Section</h2>
+          <p class="pg-muted text-sm mt-1">Funding checklist with estimated cost and status. A trust only avoids probate when it is funded. Not legal advice — confirm with a California estate attorney.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="pg-subcard"><span class="pg-label">Estimated funding cost</span><span class="pg-num text-lg font-bold" id="trust-total">$0.00</span></div>
+          <div class="pg-subcard"><span class="pg-label">Checklist progress</span><span class="text-sm font-semibold" id="trust-done">0</span></div>
+        </div>
+        <div class="pg-table-wrap"><table class="pg-table"><thead><tr><th>Step</th><th>Est. Cost ($)</th><th>Status</th><th>Notes</th></tr></thead><tbody id="trust-rows"></tbody></table></div>
+      </section>
+
+      <section class="pg-card flex flex-col gap-4" aria-labelledby="est-heading">
+        <div>
+          <h2 id="est-heading" class="pg-h2 text-lg">4. Death Tax (Estate Tax) Section</h2>
+          <p class="pg-muted text-sm mt-1">Federal estate tax estimate. The 2026 federal exclusion defaults to $15,000,000 per person with a 40% top rate. California has no state estate or inheritance tax.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          <div><label class="pg-label" for="est-gross">Gross estate value ($)</label><input id="est-gross" class="pg-input" type="number" step="1000"></div>
+          <div><label class="pg-label" for="est-debts">Debts &amp; final expenses ($)</label><input id="est-debts" class="pg-input" type="number" step="1000"></div>
+          <div><label class="pg-label" for="est-admin">Admin, legal &amp; trust costs ($)</label><input id="est-admin" class="pg-input" type="number" step="1000"></div>
+          <div><label class="pg-label" for="est-charity">Charitable deductions ($)</label><input id="est-charity" class="pg-input" type="number" step="1000"></div>
+          <div><label class="pg-label" for="est-marital">Marital deduction ($)</label><input id="est-marital" class="pg-input" type="number" step="1000"></div>
+          <div><label class="pg-label" for="est-exemption">Lifetime exemption ($)</label><input id="est-exemption" class="pg-input" type="number" step="1000"></div>
+          <div><label class="pg-label" for="est-rate">Estate tax rate (%)</label><input id="est-rate" class="pg-input" type="number" step="0.5"></div>
+        </div>
+        <div class="pg-table-wrap"><table class="pg-table"><tbody id="est-out"></tbody></table></div>
+        <p class="pg-muted text-xs">Rules to confirm: IRC §§2001, 2010(c), 2056 (federal estate tax, portability, marital deduction); IRC §1014 (step-up in basis); Prop 19 (parent-child property tax exclusion). Planning only — confirm with your CPA and estate attorney.</p>
+      </section>
+
+      <section class="pg-card flex flex-col gap-4" aria-labelledby="tips-heading">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="tips-heading" class="pg-h2 text-lg">5. Top 25 Tips &amp; Tricks to Cut Real Cost and Tax Rate</h2>
+            <p class="pg-muted text-sm mt-1">Check the box when you apply a tip. Each tip shows the saving, legality and governing rule.</p>
+          </div>
+          <span class="pg-badge pg-badge-gold" id="tips-count">0 of 25</span>
+        </div>
+        <div id="tips-list" class="flex flex-col gap-3"></div>
+        <p class="pg-muted text-xs">Not legal, tax or accounting advice. Rules and dollar limits change each year. Confirm every item with a licensed California CPA or attorney before you act.</p>
+      </section>
+
+    </div>
+  </main>
+  <script src="../../../js/finance/finance-core.js"></script>
+  <script src="../../../js/finance/pl-worksheet.js"></script>
+</body></html>

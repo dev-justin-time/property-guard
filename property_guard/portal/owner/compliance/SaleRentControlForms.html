@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Portal: Sale, Ellis Act &amp; Rent Control Forms — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/portal-shell.css">
+  <link rel="stylesheet" href="../../assets/css/finance-pages.css">
+  <script src="../../assets/js/portal-shell.js" defer></script>
+</head>
+<body class="min-h-screen pg-finance pg-has-sidebar" data-pg-page="owner/compliance/SaleRentControlForms.html">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="../dashboard/MainDashboard.html">PropertyGuard <span>Owner Portal</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Owner Portal navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="../dashboard/MainDashboard.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Owner Portal</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Overview</span>
+          <a class="pg-nav-link" href="../dashboard/MainDashboard.html">Dashboard</a>
+          <a class="pg-nav-link" href="../dashboard/MainDashboardDesktop.html">Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../oversight/ManagerOversightDetail.html">Manager Oversight</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Properties</span>
+          <a class="pg-nav-link" href="../properties/PropertiesList.html">Properties</a>
+          <a class="pg-nav-link" href="../properties/PropertyDetail.html">Property Detail</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Finance</span>
+          <a class="pg-nav-link" href="../payments/PaymentsVendorsDesktop.html">Payments &amp; Vendors</a>
+          <a class="pg-nav-link" href="../payments/VendorOrdersAutopay.html">Vendor Orders &amp; Autopay</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApproval.html">Payroll Approval</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApprovalTimesheetReview.html">Timesheet Review</a>
+          <a class="pg-nav-link" href="../finance/FinancialReports.html">Financial Reports</a>
+          <a class="pg-nav-link" href="../finance/CapitalTracker.html">Capital Tracker</a>
+          <a class="pg-nav-link" href="../finance/CpaTaxCenter.html">CPA Tax Center</a>
+          <a class="pg-nav-link" href="../finance/PlWorksheet.html">P&amp;L Worksheet</a>
+          <a class="pg-nav-link" href="../finance/LiabilityTriggerTracker.html">Liability Tracker</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Compliance</span>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboard.html">Compliance Dashboard</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboardDesktop.html">Compliance Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceAlertResolution.html">Alert Resolution</a>
+          <a class="pg-nav-link is-active" href="../compliance/SaleRentControlForms.html" aria-current="page">Sale &amp; Rent Control Forms</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Documents</span>
+          <a class="pg-nav-link" href="../documents/DocumentVaultFilingUpload.html">Document Vault</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared &amp; Admin</span>
+          <a class="pg-nav-link" href="../../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+          <a class="pg-nav-link" href="../../admin/operations/OperationsHubDesktop.html">Calendar &amp; Chat</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public &amp; Design</span>
+          <a class="pg-nav-link" href="../../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+          <a class="pg-nav-link" href="../../design-system/FormComponentsLibrary.html">Form Components</a>
+          <a class="pg-nav-link" href="../../design-system/EmptyErrorStates.html">Empty &amp; Error States</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Account</span>
+          <a class="pg-nav-link" href="../auth/LoginOnboarding.html">Owner Login &amp; Onboarding</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">AR</span>
+        <span class="pg-identity-text"><strong>Alex Rivera</strong><small>Portfolio Owner</small></span>
+      </div>
+      <a class="pg-main-app" href="../../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+    <header class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">Property Sale, Ellis Act &amp; Rent Control Forms</h1>
+        <p class="pg-muted text-sm mt-1">Printable black-and-white forms • fill in the browser, then print or save as PDF</p>
+      </div>
+      
+    </header>
+
+    <section class="pg-card flex flex-col gap-3">
+      <label class="pg-label" for="sf-search">Search forms</label>
+      <input id="sf-search" class="pg-input" type="search" placeholder="e.g. transfer disclosure, Ellis, rent increase, deposit">
+      <p class="pg-muted text-xs">14 forms. Open a form, fill the fields, then press Ctrl+P to print or save as PDF. Use the browser Back button to return to the portal. Forms are also listed in the <a class="text-[#D4AF37] underline" href="../../../library/form.html">full document library</a>.</p>
+    </section>
+
+    <div id="sf-empty" class="pg-card" hidden><p class="pg-muted text-sm">No forms match your search.</p></div>
+
+    <section class="flex flex-col gap-3" aria-labelledby="sf-propertysalecompliance">
+      <div class="flex items-center gap-2"><h2 class="pg-h2 text-lg">Property Sale Compliance</h2><span class="pg-badge pg-badge-muted">6 forms</span></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <a class="pg-form-link sf-card" href="../../../library/property-sale/transfer-disclosure-statement.html" data-search="real estate transfer disclosure statement (tds) seller disclosures required before a residential sale under civil code §1102. pg-tds-113 property sale compliance">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-TDS-113</span><span class="pg-badge pg-badge-muted">Property Sale Compliance</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Real Estate Transfer Disclosure Statement (TDS)</h3>
+          <p class="pg-muted text-xs">Seller disclosures required before a residential sale under Civil Code §1102.</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/property-sale/natural-hazard-disclosure.html" data-search="natural hazard disclosure statement disclose flood, fire, seismic, landslide and other hazard zones under government code §1103. pg-nhd-114 property sale compliance">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-NHD-114</span><span class="pg-badge pg-badge-muted">Property Sale Compliance</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Natural Hazard Disclosure Statement</h3>
+          <p class="pg-muted text-xs">Disclose flood, fire, seismic, landslide and other hazard zones under Government Code §1103.</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/property-sale/rent-roll-tenancy-disclosure.html" data-search="rent roll &amp; tenancy disclosure unit-by-unit rent roll showing tenants, leases, rents, deposits and rent control status. pg-rrd-115 property sale compliance">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-RRD-115</span><span class="pg-badge pg-badge-muted">Property Sale Compliance</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Rent Roll &amp; Tenancy Disclosure</h3>
+          <p class="pg-muted text-xs">Unit-by-unit rent roll showing tenants, leases, rents, deposits and rent control status.</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/property-sale/notice-of-sale-new-owner.html" data-search="notice to tenants of sale / new ownership tell tenants about a sale, the new owner and where to pay rent after closing. pg-nso-116 property sale compliance">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-NSO-116</span><span class="pg-badge pg-badge-muted">Property Sale Compliance</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Notice to Tenants of Sale / New Ownership</h3>
+          <p class="pg-muted text-xs">Tell tenants about a sale, the new owner and where to pay rent after closing.</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/property-sale/security-deposit-transfer-statement.html" data-search="security deposit transfer statement record tenant deposits and interest transferred from seller to buyer at closing. pg-sdt-117 property sale compliance">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-SDT-117</span><span class="pg-badge pg-badge-muted">Property Sale Compliance</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Security Deposit Transfer Statement</h3>
+          <p class="pg-muted text-xs">Record tenant deposits and interest transferred from seller to buyer at closing.</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/property-sale/property-sale-compliance-checklist.html" data-search="property sale compliance checklist one checklist for sale disclosures, tenant notices, deposits, rent control and tax steps. pg-scc-118 property sale compliance">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-SCC-118</span><span class="pg-badge pg-badge-muted">Property Sale Compliance</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Property Sale Compliance Checklist</h3>
+          <p class="pg-muted text-xs">One checklist for sale disclosures, tenant notices, deposits, rent control and tax steps.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="sf-ellisact">
+      <div class="flex items-center gap-2"><h2 class="pg-h2 text-lg">Ellis Act</h2><span class="pg-badge pg-badge-muted">4 forms</span></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <a class="pg-form-link sf-card" href="../../../library/ellis-act/ellis-act-notice-withdraw.html" data-search="ellis act notice of intent to withdraw notice of intent to withdraw all units from the rental market (gov. code §7060 and la rso). pg-el-119 ellis act">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-EL-119</span><span class="pg-badge pg-badge-muted">Ellis Act</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Ellis Act Notice of Intent to Withdraw</h3>
+          <p class="pg-muted text-xs">Notice of intent to withdraw all units from the rental market (Gov. Code §7060 and LA RSO).</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/ellis-act/ellis-act-tenant-notice.html" data-search="ellis act notice to tenants tenant notice of withdrawal with 120-day or 1-year notice period and relocation information. pg-el-120 ellis act">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-EL-120</span><span class="pg-badge pg-badge-muted">Ellis Act</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Ellis Act Notice to Tenants</h3>
+          <p class="pg-muted text-xs">Tenant notice of withdrawal with 120-day or 1-year notice period and relocation information.</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/ellis-act/ellis-act-relocation-assistance.html" data-search="ellis act relocation assistance authorization calculate, authorize and record relocation payments to tenants displaced by withdrawal. pg-el-121 ellis act">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-EL-121</span><span class="pg-badge pg-badge-muted">Ellis Act</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Ellis Act Relocation Assistance Authorization</h3>
+          <p class="pg-muted text-xs">Calculate, authorize and record relocation payments to tenants displaced by withdrawal.</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/ellis-act/ellis-act-compliance-checklist.html" data-search="ellis act compliance checklist checklist for withdrawal eligibility, lahd filing, notices, relocation and re-rental limits. pg-el-122 ellis act">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-EL-122</span><span class="pg-badge pg-badge-muted">Ellis Act</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Ellis Act Compliance Checklist</h3>
+          <p class="pg-muted text-xs">Checklist for withdrawal eligibility, LAHD filing, notices, relocation and re-rental limits.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="sf-rentcontrol">
+      <div class="flex items-center gap-2"><h2 class="pg-h2 text-lg">Rent Control</h2><span class="pg-badge pg-badge-muted">4 forms</span></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <a class="pg-form-link sf-card" href="../../../library/rent-control/rent-control-coverage-determination.html" data-search="rent control coverage determination decide whether a unit is under la rso, ab 1482 or exempt before changing rent or terms. pg-rc-123 rent control">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-RC-123</span><span class="pg-badge pg-badge-muted">Rent Control</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Rent Control Coverage Determination</h3>
+          <p class="pg-muted text-xs">Decide whether a unit is under LA RSO, AB 1482 or exempt before changing rent or terms.</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/rent-control/rso-rent-increase-notice.html" data-search="la rso rent increase notice serve a lawful la rso rent increase with the current cap and 30-day notice. pg-rc-124 rent control">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-RC-124</span><span class="pg-badge pg-badge-muted">Rent Control</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">LA RSO Rent Increase Notice</h3>
+          <p class="pg-muted text-xs">Serve a lawful LA RSO rent increase with the current cap and 30-day notice.</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/rent-control/rso-just-cause-termination-notice.html" data-search="la rso just-cause termination notice serve a just-cause termination notice with grounds, facts and relocation information. pg-rc-125 rent control">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-RC-125</span><span class="pg-badge pg-badge-muted">Rent Control</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">LA RSO Just-Cause Termination Notice</h3>
+          <p class="pg-muted text-xs">Serve a just-cause termination notice with grounds, facts and relocation information.</p>
+        </a>
+        <a class="pg-form-link sf-card" href="../../../library/rent-control/rent-control-compliance-checklist.html" data-search="rent control compliance checklist annual checklist for coverage, registration, rent caps, notices, just cause and relocation. pg-rc-126 rent control">
+          <div class="flex flex-wrap items-center gap-2"><span class="pg-badge pg-badge-gold">Form PG-RC-126</span><span class="pg-badge pg-badge-muted">Rent Control</span><span class="pg-badge pg-badge-success">Printable</span></div>
+          <h3 class="font-semibold">Rent Control Compliance Checklist</h3>
+          <p class="pg-muted text-xs">Annual checklist for coverage, registration, rent caps, notices, just cause and relocation.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="pg-card flex flex-col gap-2">
+      <h2 class="pg-h2">Before you serve or file</h2>
+      <p class="pg-muted text-sm">Sale disclosure, Ellis Act withdrawal, LA RSO rent increases and just-cause terminations have strict notice periods, filing steps and relocation rules. Confirm the current LAHD notices, CAP and fees, and have counsel review before service. These forms are templates, not legal advice.</p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var input = document.getElementById('sf-search');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.sf-card'));
+      var empty = document.getElementById('sf-empty');
+      if (!input) return;
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+          var hit = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+          card.hidden = !hit;
+          if (hit) shown += 1;
+        });
+        if (empty) empty.hidden = shown !== 0;
+      });
+    })();
+  </script>
+</body></html>

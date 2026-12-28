@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit B-203 Folder — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../../../js/tenant/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/propertyguard.css" />
+  <script src="../../../../css/style-engine.js"></script>
+  <script src="../../../../js/tenant/units-data.js"></script>
+  <script src="../../../../js/portal/portal-core.js"></script>
+  <script src="../../../../js/portal/portal.js"></script>
+</head>
+<body class="min-h-[1024px] bg-dark-900 font-body text-white antialiased flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <aside aria-label="Tenant Portal Sidebar" class="w-64 shrink-0 min-h-[1024px] bg-dark-800 text-white flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-2.5 px-2 pt-1">
+        <div class="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px] text-gold" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-gold">PropertyGuard</span>
+          <span class="font-label text-label-sm text-gold">Resident Portal</span>
+        </div>
+      </div>
+      <nav aria-label="Tenant navigation" class="flex flex-col gap-1">
+        <a href="../../Tenant_Portal.html" class="px-3 py-2.5 rounded-lg text-white/80 hover:bg-dark-800/10 font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Home &amp; Rent</span>
+        </a>
+        <a href="../index.html" class="px-3 py-2.5 rounded-lg text-white/80 hover:bg-dark-800/10 font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>Unit Folders</span>
+        </a>
+        <a href="#" aria-current="page" class="px-3 py-2.5 rounded-lg bg-white/10 text-white font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">folder_open</span>
+          <span>Unit B-203</span>
+        </a>
+      </nav>
+    </div>
+    <div class="p-3 rounded-xl bg-dark-800/10 flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full bg-dark-800 text-gold font-label text-label-md flex items-center justify-center shrink-0">T1</div>
+      <div class="min-w-0 flex flex-col">
+        <span class="font-label text-label-md truncate">Tenant 15</span>
+        <span class="font-label text-label-sm text-gray-400 truncate">Unit B-203 • Sunset Apartments</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="sticky top-0 z-20 bg-dark-800 border-b border-gold/20 px-gutter-lg py-3">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex flex-col">
+          <h1 id="unit-title" class="font-headline text-headline-sm text-white">Unit B-203 Folder</h1>
+          <p id="unit-subtitle" class="font-body text-body-sm text-gray-400 tabular-nums">Sunset Apartments • Documents, forms and uploads (read-only for tenant)</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+      <section aria-labelledby="unit-images-heading" class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 id="unit-images-heading" class="font-headline text-title-md text-white">Unit Images</h2>
+          <label class="min-h-[36px] px-3 rounded-lg border border-gold/20 bg-dark-700 text-white font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload</span>
+            <span>Upload Image</span>
+            <input type="file" accept="image/*" multiple class="hidden" data-upload="unitImages" />
+          </label>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="rounded-xl bg-dark-700 border border-gold/20 overflow-hidden">
+            <img src="https://via.placeholder.com/320x180?text=Unit+Photo+1" alt="Unit photo 1" class="w-full h-24 object-cover" />
+            <div class="p-2.5"><span class="font-label text-label-sm text-white">Living Room</span></div>
+          </div>
+          <div class="rounded-xl bg-dark-700 border border-gold/20 overflow-hidden">
+            <img src="https://via.placeholder.com/320x180?text=Unit+Photo+2" alt="Unit photo 2" class="w-full h-24 object-cover" />
+            <div class="p-2.5"><span class="font-label text-label-sm text-white">Kitchen</span></div>
+          </div>
+          <div class="rounded-xl bg-dark-700 border border-gold/20 overflow-hidden">
+            <img src="https://via.placeholder.com/320x180?text=Unit+Photo+3" alt="Unit photo 3" class="w-full h-24 object-cover" />
+            <div class="p-2.5"><span class="font-label text-label-sm text-white">Patio</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="completed-docs-heading" class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 id="completed-docs-heading" class="font-headline text-title-md text-white">Completed Documents &amp; Forms (read-only)</h2>
+          <span class="font-label text-label-sm text-gray-400">Tenant cannot edit</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <a href="../../../../library/tenant-lease/residential-lease.html" class="font-label text-label-md text-white hover:text-gold flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-gray-400">lock</span>Residential Lease</a>
+          <a href="../../../../library/tenant-lease/move-in-out-inspection.html" class="font-label text-label-md text-white hover:text-gold flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-gray-400">lock</span>Move-In/Out Inspection</a>
+          <a href="../../../../library/tenant-lease/pet-addendum.html" class="font-label text-label-md text-white hover:text-gold flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-gray-400">lock</span>Pet Addendum</a>
+          <a href="../../../../library/tenant-lease/lease-renewal.html" class="font-label text-label-md text-white hover:text-gold flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-gray-400">lock</span>Lease Renewal</a>
+          <a href="../../../../library/compliance/notice-of-entry.html" class="font-label text-label-md text-white hover:text-gold flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-gray-400">lock</span>Notice of Entry</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="uploads-heading" class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+        <h2 id="uploads-heading" class="font-headline text-title-md text-white">Uploads</h2>
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-md text-white">Renter Insurance</label>
+            <input type="file" accept=".pdf,image/*" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" data-upload="renterInsurance" />
+            <ul id="upload-list-renterInsurance" class="flex flex-col gap-1 pl-2"></ul>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-md text-white">Auto Registration</label>
+            <input type="file" accept=".pdf,image/*" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" data-upload="autoRegistration" />
+            <ul id="upload-list-autoRegistration" class="flex flex-col gap-1 pl-2"></ul>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-md text-white">Photos</label>
+            <input type="file" accept="image/*" multiple class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" data-upload="photos" />
+            <ul id="upload-list-photos" class="flex flex-col gap-1 pl-2"></ul>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-md text-white">Licence</label>
+            <input type="file" accept=".pdf,image/*" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" data-upload="licence" />
+            <ul id="upload-list-licence" class="flex flex-col gap-1 pl-2"></ul>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-md text-white">Tenant IDs Image</label>
+            <input type="file" accept="image/*" class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" data-upload="tenantId" />
+            <ul id="upload-list-tenantId" class="flex flex-col gap-1 pl-2"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="camera-heading" class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+        <h2 id="camera-heading" class="font-headline text-title-md text-white">Live Camera Streaming</h2>
+        <p class="font-body text-body-sm text-gray-400">Enter a stream URL in a unit to view it here.</p>
+        <div class="flex gap-2">
+          <input id="camera-url" type="text" placeholder="https://..." class="flex-1 bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+          <button id="camera-load" class="min-h-[36px] px-4 rounded-lg bg-gold text-dark-900 font-label text-label-md">Load</button>
+        </div>
+        <video id="camera-video" controls autoplay muted class="w-full rounded-lg bg-black" style="max-height:360px;"></video>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.PG_UNIT_DATA = { id: "B-203", property: "Sunset Apartments", tenant: "Tenant 15", rent: 2350, plate: "8XYZ203", address: "1234 Sunset Blvd, Los Angeles", manager: "Rose Robles" };
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.PG && PG.portal) PG.portal.initUnitFolder(window.PG_UNIT_DATA);
+    });
+  </script>
+</body>
+</html>

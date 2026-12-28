@@ -1,5 +1,5 @@
 # PropertyGuard — Code Organisation and Style Policy
-
+dm.justin.time@gmail.com
 This document records the settings and requirements for how CSS and JavaScript are organised across the PropertyGuard webapp.
 
 ## 1. CSS Policy
@@ -21,6 +21,9 @@ All printable documents, PDFs and forms must be standard black and white. They m
 ### 1.4 Page-specific UI chrome
 Small, page-only style rules (for example icon rendering utilities) may remain inline only when they are not reusable. Reusable rules must move into `css/propertyguard.css`.
 
+### 1.5 Brand mark (always gold)
+The brand mark in the tenant portal sidebar — the `verified_user` icon, the "PropertyGuard" wordmark, and the "Resident Portal" label — must always use the gold colour (`text-gold` / `text-gold`). This rule has priority over any page theme or colour schema and must not be overridden.
+
 ## 2. JavaScript Policy
 
 ### 2.1 Centralised by domain
@@ -31,6 +34,7 @@ All JavaScript lives in `js/`, grouped by domain:
 - `js/manager/` — `manager-portal.js`.
 - `js/library/` — `forms.js`, `library.js`.
 - `js/tenant/` — tenant portal domain (e.g. `tailwind-config.js` for the Material 3 light/dark theme).
+- `js/finance/` — finance domain: `finance-core.js` (shared vendor order, capital, expense and filing data), `cpa-core.js` (tax rules, schedule and calculators), `vendor-orders.js`, `capital-tracker.js`, `cpa-tax.js`, `pl-worksheet.js`, `liability-tracker.js` and `dashboard-widgets.js`.
 
 ### 2.2 Plain scripts, no modules
 Pages may be opened via `file://`, which blocks ES modules. Use plain IIFE scripts (`(function () { 'use strict'; ... })();`). No `import`/`export`.
@@ -41,6 +45,9 @@ Each file attaches its API to `window.PG` (for example `PG.onboarding`) and also
 ### 2.4 Relative paths
 - Root pages load scripts with `js/...`.
 - Subfolder pages load scripts with `../js/...`.
+
+### 2.4a Portal folders and shared portal JS
+Role portal pages live under `portal/<role>/` (vendor, owner, manager, tenant). Tenant files live under `portal/tenant/`, with per-unit folders under `portal/tenant/units/<unit-id>/`. Shared portal logic lives in `js/portal/portal-core.js` (auth, units, files) and `js/portal/portal.js` (rendering, search, uploads, camera streaming), reused across all portals. Unit registry lives in `js/tenant/units-data.js`.
 
 ### 2.5 Tailwind config
 Load the Tailwind CDN first, then the domain Tailwind config file. The platform config (`js/tailwind-config.js`) is shared by platform pages. A domain may keep its own config when its theme differs (for example the tenant portal's `js/tenant/tailwind-config.js`).
@@ -55,6 +62,18 @@ Load in this order in `<head>`:
 
 ### 2.7 Guarded DOM access
 Scripts must guard DOM access with null checks (for example `byId(id)` checks) and only start timers or listeners when the relevant element exists, so files can be shared across pages safely.
+
+
+## 4. SOP Content Policy
+
+The SOP binder lives in `sop/`. Any additional data or text added to it must follow `sop/SOP_CONTENT_POLICY.md`:
+- Every new statement must be verifiable against an authoritative source for the current year.
+- Keep the "Policy / Procedure / Who to Call / Associated Forms" structure.
+- Link Associated Forms to existing files in `library/`; create missing forms first.
+- Re-verify numeric values (minimum wage, rent caps, deposit limits, fees, lodging credit caps) each calendar year and update the "Compliance Verification" section.
+- Do not remove sections without owner approval; mark deprecated content as "Deprecated (YYYY)".
+- The Emergency Response Matrix (Section 8) must remain printable.
+
 
 ## 3. Settings and Requirements Carried Forward
 

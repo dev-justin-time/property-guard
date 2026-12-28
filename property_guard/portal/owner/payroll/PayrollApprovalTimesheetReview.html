@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Portal: Payroll Approval &amp; Timesheet Review — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-mid': '#1A1A1A',
+        'navy-deep': '#0A0A0A',
+        'gold-light': '#F4E4C1',
+        'gold-dark': '#B8941F',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#3755C3',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#00171F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-surface': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#2A2412',
+        'dark-on-primary-container': '#F4E4C1',
+        'dark-secondary': '#F4E4C1',
+        'dark-on-secondary': '#1A1608',
+        'dark-tertiary': '#81D1F0',
+        'dark-on-tertiary': '#003544',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#0D3B22',
+        'dark-on-success-container': '#BBF7D0',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#2E1A00',
+        'dark-warning-container': '#452800',
+        'dark-on-warning-container': '#FDE68A',
+        'dark-surface': '#0A0A0A',
+        'dark-surface-container-lowest': '#1A1A1A',
+        'dark-surface-container-low': '#222222',
+        'dark-surface-container': '#2A2A2A',
+        'dark-surface-container-high': '#3A3A3A',
+        'dark-on-surface': '#F5F4F6',
+        'dark-on-surface-variant': '#B8B8C2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#3A3A3E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'error-shake': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'error-shake': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'error-shake': 'cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../../assets/css/portal-shell.css">
+  <script src="../../assets/js/portal-shell.js" defer></script>
+</head>
+<body class="min-h-[884px] bg-dark-surface font-body text-dark-on-surface antialiased pg-has-sidebar" data-stitch-vh="min-h-[884px]===min-h-screen" data-pg-page="owner/payroll/PayrollApprovalTimesheetReview.html">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="../dashboard/MainDashboard.html">PropertyGuard <span>Owner Portal</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Owner Portal navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="../dashboard/MainDashboard.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Owner Portal</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Overview</span>
+          <a class="pg-nav-link" href="../dashboard/MainDashboard.html">Dashboard</a>
+          <a class="pg-nav-link" href="../dashboard/MainDashboardDesktop.html">Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../oversight/ManagerOversightDetail.html">Manager Oversight</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Properties</span>
+          <a class="pg-nav-link" href="../properties/PropertiesList.html">Properties</a>
+          <a class="pg-nav-link" href="../properties/PropertyDetail.html">Property Detail</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Finance</span>
+          <a class="pg-nav-link" href="../payments/PaymentsVendorsDesktop.html">Payments &amp; Vendors</a>
+          <a class="pg-nav-link" href="../payments/VendorOrdersAutopay.html">Vendor Orders &amp; Autopay</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApproval.html">Payroll Approval</a>
+          <a class="pg-nav-link is-active" href="../payroll/PayrollApprovalTimesheetReview.html" aria-current="page">Timesheet Review</a>
+          <a class="pg-nav-link" href="../finance/FinancialReports.html">Financial Reports</a>
+          <a class="pg-nav-link" href="../finance/CapitalTracker.html">Capital Tracker</a>
+          <a class="pg-nav-link" href="../finance/CpaTaxCenter.html">CPA Tax Center</a>
+          <a class="pg-nav-link" href="../finance/PlWorksheet.html">P&amp;L Worksheet</a>
+          <a class="pg-nav-link" href="../finance/LiabilityTriggerTracker.html">Liability Tracker</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Compliance</span>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboard.html">Compliance Dashboard</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboardDesktop.html">Compliance Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceAlertResolution.html">Alert Resolution</a>
+          <a class="pg-nav-link" href="../compliance/SaleRentControlForms.html">Sale &amp; Rent Control Forms</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Documents</span>
+          <a class="pg-nav-link" href="../documents/DocumentVaultFilingUpload.html">Document Vault</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared &amp; Admin</span>
+          <a class="pg-nav-link" href="../../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+          <a class="pg-nav-link" href="../../admin/operations/OperationsHubDesktop.html">Calendar &amp; Chat</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public &amp; Design</span>
+          <a class="pg-nav-link" href="../../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+          <a class="pg-nav-link" href="../../design-system/FormComponentsLibrary.html">Form Components</a>
+          <a class="pg-nav-link" href="../../design-system/EmptyErrorStates.html">Empty &amp; Error States</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Account</span>
+          <a class="pg-nav-link" href="../auth/LoginOnboarding.html">Owner Login &amp; Onboarding</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">AR</span>
+        <span class="pg-identity-text"><strong>Alex Rivera</strong><small>Portfolio Owner</small></span>
+      </div>
+      <a class="pg-main-app" href="../../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+
+  <!-- Sticky Contextual Header -->
+  <header class="sticky top-0 z-30 bg-dark-surface-container-lowest border-b border-dark-outline-variant/60 px-gutter-md py-2">
+    <div class="max-w-lg mx-auto min-h-[44px] flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../dashboard/MainDashboard.html" aria-label="Back to dashboard" class="p-1.5 -ml-1.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-low shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">Payroll Approval</h1>
+      </div>
+
+      <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline-variant/60 font-label text-label-sm text-dark-on-surface-variant shrink-0 tabular-nums">Dec 1–15, 2026</span>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-gutter-md pt-gutter-md pb-28 flex flex-col gap-gutter-lg">
+
+    <!-- Payroll Run Summary Card -->
+    <section aria-labelledby="payroll-summary-title" class="p-gutter-md rounded-lg bg-dark-primary text-dark-on-primary shadow-sm flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span id="payroll-summary-title" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-primary/80">Total Gross Payroll</span>
+        <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm tabular-nums">3 Managers</span>
+      </div>
+      <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile tabular-nums">$6,782.50</span>
+      <div class="grid grid-cols-3 gap-2 pt-2 border-t border-dark-on-primary/20">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-primary/80">Regular</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">224.0 hrs</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-primary/80">Overtime</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">9.5 hrs</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-primary/80">Lodging Credit</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">-$640.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- California Labor Compliance Guardrail -->
+    <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="p-3.5 rounded-md bg-dark-warning-container text-dark-on-warning-container border border-dark-warning/25 flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">gavel</span>
+      <div class="flex-1 flex flex-col gap-0.5">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">CA IWC Order 5 Check</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-pretty tabular-nums">2 compliance holds detected: Rose Robles lodging credit void ($1,411.85/mo) and Carlos Mendez exempt salary below $70,304.</p>
+      </div>
+    </div>
+
+    <!-- Timesheet Review Cards -->
+    <section aria-labelledby="timesheets-heading" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 id="timesheets-heading" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Manager Timesheets</h2>
+        <span id="approved-counter" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">1 of 3 approved</span>
+      </div>
+
+      <!-- Card 1: Rose Robles (Pending + Expandable Log) -->
+      <article class="timesheet-card rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm p-gutter-md flex flex-col gap-3" data-approved="false">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md">RR</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Rose Robles</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant truncate">Sunset Apartments • $24.50/hr</span>
+            </div>
+          </div>
+          <span class="status-pill px-2.5 py-0.5 rounded-full bg-dark-warning-container text-dark-on-warning-container font-label text-label-sm shrink-0">Pending</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 p-2.5 rounded-md bg-dark-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Regular</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface tabular-nums">76.0 hrs</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">OT (1.5x)</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-error tabular-nums">6.0 hrs</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Gross Pay</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface tabular-nums">$2,083.50</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 px-3 py-2 rounded-md bg-dark-error-container text-dark-on-error-container">
+          <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Lodging credit withheld ($0.00): signed agreement missing.</span>
+        </div>
+
+        <!-- Expandable Daily Log -->
+        <button type="button" class="toggle-log-btn flex items-center justify-between py-1 font-label text-label-md text-dark-secondary hover:underline">
+          <span data-design-text-token="label-md">View daily clock-in log (Dec 1–15)</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div class="daily-log divide-y divide-dark-outline-variant/40 border-t border-dark-outline-variant/40 pt-1" hidden>
+          <div class="py-2 flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Dec 12 • 8:02 AM – 5:45 PM</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-error tabular-nums">9.2 hrs (1.2 OT)</span>
+          </div>
+          <div class="py-2 flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Dec 11 • 8:00 AM – 4:30 PM</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">8.0 hrs</span>
+          </div>
+          <div class="py-2 flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Dec 10 • 7:55 AM – 6:10 PM</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-error tabular-nums">9.7 hrs (1.7 OT)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" class="flag-btn min-h-[40px] px-3 py-2 rounded-md border border-dark-outline-variant font-label text-label-md text-dark-on-surface hover:bg-dark-surface-container-low">
+            <span data-design-text-token="label-md">Flag Hours</span>
+          </button>
+          <button type="button" class="approve-btn min-h-[40px] px-3 py-2 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-md hover:bg-dark-primary-container">
+            <span data-design-text-token="label-md">Approve</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2: Carlos Mendez -->
+      <article class="timesheet-card rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm p-gutter-md flex flex-col gap-3" data-approved="false">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md">CM</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Carlos Mendez</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant truncate">Harbor View Villas • Exempt ($68k/yr)</span>
+            </div>
+          </div>
+          <span class="status-pill px-2.5 py-0.5 rounded-full bg-dark-warning-container text-dark-on-warning-container font-label text-label-sm shrink-0">Pending</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 p-2.5 rounded-md bg-dark-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Logged</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface tabular-nums">80.0 hrs</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Overtime</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface tabular-nums">0.0 hrs</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Gross Pay</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface tabular-nums">$2,833.33</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" class="flag-btn min-h-[40px] px-3 py-2 rounded-md border border-dark-outline-variant font-label text-label-md text-dark-on-surface hover:bg-dark-surface-container-low">
+            <span data-design-text-token="label-md">Flag Hours</span>
+          </button>
+          <button type="button" class="approve-btn min-h-[40px] px-3 py-2 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-md hover:bg-dark-primary-container">
+            <span data-design-text-token="label-md">Approve</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 3: Elena Vance (Already Approved) -->
+      <article class="timesheet-card rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm p-gutter-md flex flex-col gap-3" data-approved="true">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-dark-tertiary text-dark-on-tertiary font-label text-label-md flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md">EV</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Elena Vance</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant truncate">Pacific Pier Residences • $26.00/hr</span>
+            </div>
+          </div>
+          <span class="status-pill px-2.5 py-0.5 rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm shrink-0">Approved</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 p-2.5 rounded-md bg-dark-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Regular</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface tabular-nums">68.0 hrs</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">OT (1.5x)</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-warning tabular-nums">3.5 hrs</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Net Gross</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface tabular-nums">$1,865.67</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Payroll Submitted Confirmation Banner (hidden until submitted) -->
+    <div id="payroll-submitted-banner" hidden role="status" class="p-4 rounded-lg bg-dark-success-container text-dark-on-success-container flex items-center gap-3">
+      <span class="material-symbols-outlined text-[22px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+      <span data-design-text-token="body-md" class="font-body text-body-md">Payroll batch #PG-2026-24 approved and queued for Dec 16 direct deposit.</span>
+    </div>
+
+  </main>
+
+  <!-- Sticky Bottom Action Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant/60 px-gutter-md py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Batch Total</span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface tabular-nums">$6,782.50</span>
+      </div>
+      <button id="run-payroll-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-touch-target px-5 py-3 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Approve &amp; Run Payroll</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const counterEl = document.getElementById('approved-counter');
+      const cards = Array.from(document.querySelectorAll('.timesheet-card'));
+      const runBtn = document.getElementById('run-payroll-btn');
+      const submittedBanner = document.getElementById('payroll-submitted-banner');
+
+      function updateCounter() {
+        const approved = cards.filter((c) => c.dataset.approved === 'true').length;
+        counterEl.textContent = approved + ' of ' + cards.length + ' approved';
+      }
+
+      document.querySelectorAll('.toggle-log-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const log = btn.nextElementSibling;
+          log.hidden = !log.hidden;
+        });
+      });
+
+      document.querySelectorAll('.approve-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.timesheet-card');
+          card.dataset.approved = 'true';
+          const pill = card.querySelector('.status-pill');
+          pill.textContent = 'Approved';
+          pill.className = 'status-pill px-2.5 py-0.5 rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm shrink-0';
+          btn.disabled = true;
+          btn.classList.add('opacity-60');
+          updateCounter();
+        });
+      });
+
+      runBtn.addEventListener('click', () => {
+        submittedBanner.hidden = false;
+        runBtn.disabled = true;
+        runBtn.querySelector('span').textContent = 'Payroll Queued';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Portal: Main Dashboard — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-mid': '#1A1A1A',
+        'navy-deep': '#0A0A0A',
+        'gold-light': '#F4E4C1',
+        'gold-dark': '#B8941F',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#3755C3',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#00171F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-surface': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#2A2412',
+        'dark-on-primary-container': '#F4E4C1',
+        'dark-secondary': '#F4E4C1',
+        'dark-on-secondary': '#1A1608',
+        'dark-tertiary': '#81D1F0',
+        'dark-on-tertiary': '#003544',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#0D3B22',
+        'dark-on-success-container': '#BBF7D0',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#2E1A00',
+        'dark-warning-container': '#452800',
+        'dark-on-warning-container': '#FDE68A',
+        'dark-surface': '#0A0A0A',
+        'dark-surface-container-lowest': '#1A1A1A',
+        'dark-surface-container-low': '#222222',
+        'dark-surface-container': '#2A2A2A',
+        'dark-surface-container-high': '#3A3A3A',
+        'dark-on-surface': '#F5F4F6',
+        'dark-on-surface-variant': '#B8B8C2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#3A3A3E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'error-shake': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'error-shake': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'error-shake': 'cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-dark-surface font-body text-dark-on-surface antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Top Header (44px min-height) -->
+  <header class="sticky top-0 z-30 bg-dark-surface-container-lowest border-b border-dark-outline-variant/60 px-gutter-md py-2">
+    <div class="max-w-lg mx-auto min-h-[44px] flex items-center justify-between gap-3">
+      <!-- Left: Small PropertyGuard Logo -->
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-md bg-dark-primary flex items-center justify-center text-dark-on-primary" aria-hidden="true">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified_user</span>
+        </div>
+        <span data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">PropertyGuard</span>
+      </div>
+
+      <!-- Right: Bell Icon with Red Badge "3" + Avatar Circle -->
+      <div class="flex items-center gap-3">
+        <a id="notifications-btn" href="../notification-center/NotificationCenter.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="3 compliance notifications" class="relative p-1.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          <span class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-dark-error text-dark-on-error font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </a>
+
+        <button type="button" aria-label="Owner profile" class="w-8 h-8 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary">
+          <span data-design-text-token="label-md">JM</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-gutter-md pt-gutter-sm pb-24 flex flex-col gap-gutter-lg">
+
+    <!-- Pull-to-Refresh Gesture Hint & Skeleton Toggle -->
+    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-md bg-dark-surface-container-low border border-dark-outline-variant/50">
+      <div class="flex items-center gap-2 text-dark-on-surface-variant">
+        <span id="ptr-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span>
+        <span id="ptr-text" data-design-text-token="body-sm" class="font-body text-body-sm">Pull down to refresh compliance data</span>
+      </div>
+      <button id="toggle-skeleton-btn" type="button" class="px-2.5 py-1 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant font-label text-label-sm text-dark-primary hover:bg-dark-surface-container transition-colors duration-state-change">
+        <span data-design-text-token="label-sm">Refresh</span>
+      </button>
+    </div>
+
+    <!-- Skeleton Loader State (hidden by default; shown during refresh) -->
+    <div id="dashboard-skeleton" hidden class="flex flex-col gap-gutter-lg" aria-busy="true" aria-label="Loading portfolio data">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="h-28 rounded-lg bg-dark-surface-container animate-pulse p-4 flex flex-col justify-between">
+          <div class="h-3 w-20 rounded-sm bg-dark-surface-container-high"></div>
+          <div class="h-6 w-24 rounded-sm bg-dark-surface-container-high"></div>
+        </div>
+        <div class="h-28 rounded-lg bg-dark-surface-container animate-pulse p-4 flex flex-col justify-between">
+          <div class="h-3 w-24 rounded-sm bg-dark-surface-container-high"></div>
+          <div class="h-6 w-28 rounded-sm bg-dark-surface-container-high"></div>
+        </div>
+      </div>
+      <div class="h-24 rounded-md bg-dark-surface-container animate-pulse"></div>
+      <div class="h-24 rounded-md bg-dark-surface-container animate-pulse"></div>
+      <div class="h-36 rounded-lg bg-dark-surface-container animate-pulse"></div>
+    </div>
+
+    <!-- Live Dashboard Content -->
+    <div id="dashboard-content" class="flex flex-col gap-gutter-lg">
+
+      <!-- SECTION 1: PORTFOLIO SUMMARY CARDS (horizontal scroll, snap-x) -->
+      <section aria-labelledby="section-portfolio-title" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="section-portfolio-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Portfolio Overview</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Dec 2026</span>
+        </div>
+
+        <div class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 no-scrollbar">
+          <!-- Card 1: Total Units -->
+          <article class="snap-start shrink-0 w-[210px] p-gutter-md rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Total Units</span>
+            <div class="flex items-baseline gap-1.5">
+              <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface tabular-nums">47 units</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">44 occupied • 93.6% occupancy</p>
+          </article>
+
+          <!-- Card 2: Monthly Revenue -->
+          <article class="snap-start shrink-0 w-[220px] p-gutter-md rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Monthly Revenue</span>
+            <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface tabular-nums">$98,400</span>
+            <div class="flex items-center gap-1 text-dark-success">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">trending_up</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">+4.2% vs last month</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Net Operating Income -->
+          <article class="snap-start shrink-0 w-[210px] p-gutter-md rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Net Operating Income</span>
+            <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface tabular-nums">$61,200</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">62.2% operating margin</p>
+          </article>
+
+          <!-- Card 4: Compliance Score -->
+          <article class="snap-start shrink-0 w-[240px] p-gutter-md rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex items-center justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Compliance Score</span>
+              <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface tabular-nums">87/100</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-warning">3 items need action</span>
+            </div>
+            <div class="relative w-14 h-14 shrink-0 flex items-center justify-center" aria-hidden="true">
+              <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+                <circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" stroke-width="5" class="text-dark-surface-container-high"></circle>
+                <circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="18.0" class="text-dark-warning"></circle>
+              </svg>
+              <span class="absolute font-mono text-mono-sm text-dark-on-surface tabular-nums">87%</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CRITICAL ALERTS (max 3 shown) -->
+      <section aria-labelledby="section-alerts-title" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="section-alerts-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Critical Alerts</h2>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm tabular-nums">3 active</span>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <!-- Alert 1: Critical Error -->
+          <div role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="p-3.5 rounded-md bg-dark-error-container text-dark-on-error-container border border-dark-error/25 flex flex-col gap-2.5">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+              <div class="flex-1 flex flex-col gap-0.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Lodging Credit Void</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-pretty tabular-nums">Rose Robles has no signed agreement. Liability: $1,411.85/month.</p>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <a href="../owner-portal-compliance/ComplianceResolution.html" class="px-3 py-1.5 rounded-md bg-dark-error text-dark-on-error font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Fix Now</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Alert 2: Critical Error -->
+          <div role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="p-3.5 rounded-md bg-dark-error-container text-dark-on-error-container border border-dark-error/25 flex flex-col gap-2.5">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+              <div class="flex-1 flex flex-col gap-0.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Exempt Classification Invalid</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-pretty tabular-nums">Carlos Mendez salary $68,000 &lt; $70,304 threshold.</p>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <a href="../owner-portal-compliance/ComplianceResolution.html" class="px-3 py-1.5 rounded-md bg-dark-error text-dark-on-error font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Reclassify</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Alert 3: Warning -->
+          <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="p-3.5 rounded-md bg-dark-warning-container text-dark-on-warning-container border border-dark-warning/25 flex flex-col gap-2.5">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+              <div class="flex-1 flex flex-col gap-0.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">AB 1482 Cap Update</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-pretty tabular-nums">New CPI rate effective Jul 1. Review 12 units.</p>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <a href="../owner-portal-compliance/ComplianceResolution.html" class="px-3 py-1.5 rounded-md bg-dark-warning text-dark-on-warning font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Review</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MANAGER STATUS -->
+      <section aria-labelledby="section-managers-title" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="section-managers-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">On-Site Managers</h2>
+          <a href="../owner-portal-manager-oversight/ManagerOversight.html" class="font-label text-label-md text-dark-secondary hover:underline">
+            <span data-design-text-token="label-md">View All</span>
+          </a>
+        </div>
+
+        <div class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 divide-y divide-dark-outline-variant/50 overflow-hidden">
+          <!-- Row 1: Rose Robles -->
+          <a href="../owner-portal-manager-oversight/ManagerOversight.html" class="flex items-center gap-3 p-3.5 hover:bg-dark-surface-container-low transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md">RR</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Rose Robles</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-dark-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">Active</span>
+                </span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant truncate">Marina Point Lofts</span>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">Today: 6.5 hrs / Week: 38 hrs</span>
+                <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-sm bg-dark-error-container text-dark-on-error-container font-label text-label-sm tabular-nums shrink-0">$124 OT</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Row 2: Carlos Mendez -->
+          <a href="../owner-portal-manager-oversight/ManagerOversight.html" class="flex items-center gap-3 p-3.5 hover:bg-dark-surface-container-low transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md">CM</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Carlos Mendez</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-dark-warning-container text-dark-on-warning-container font-label text-label-sm shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-dark-warning" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">On-Call</span>
+                </span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant truncate">Harbor View Villas</span>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">Today: 5.0 hrs / Week: 34 hrs</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Row 3: Elena Vance -->
+          <a href="../owner-portal-manager-oversight/ManagerOversight.html" class="flex items-center gap-3 p-3.5 hover:bg-dark-surface-container-low transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-full bg-dark-tertiary text-dark-on-tertiary font-label text-label-md flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md">EV</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Elena Vance</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-dark-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">Active</span>
+                </span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant truncate">Pacific Pier Residences</span>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">Today: 7.0 hrs / Week: 41 hrs</span>
+                <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-sm bg-dark-error-container text-dark-on-error-container font-label text-label-sm tabular-nums shrink-0">$48 OT</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUICK ACTIONS GRID (2x2) -->
+      <section aria-labelledby="section-actions-title" class="flex flex-col gap-gutter-sm">
+        <h2 id="section-actions-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Quick Actions</h2>
+
+        <div class="grid grid-cols-2 gap-3 items-stretch">
+          <a href="../owner-portal-payroll-approval/PayrollApprovalScreen.html" class="h-full px-3 py-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col items-start justify-between gap-2.5 text-left hover:bg-dark-surface-container-low transition-colors duration-state-change">
+            <div class="w-full flex items-center justify-between">
+              <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-dark-warning-container text-dark-on-warning-container font-label text-label-sm tabular-nums">1 pending</span>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Approve Payroll</span>
+          </a>
+
+          <a href="../owner-portal-compliance-center/ComplianceDashboard.html" class="h-full px-3 py-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col items-start justify-between gap-2.5 text-left hover:bg-dark-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Compliance Review</span>
+          </a>
+
+          <a href="../owner-portal-financials/FinancialReports.html" class="h-full px-3 py-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col items-start justify-between gap-2.5 text-left hover:bg-dark-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Financial Report</span>
+          </a>
+
+          <a href="../owner-portal-properties/PropertiesList.html" class="h-full px-3 py-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col items-start justify-between gap-2.5 text-left hover:bg-dark-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">add_business</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Add Property</span>
+          </a>
+        </div>
+
+        <a href="../common-area-cameras/RingCameraFeeds.html" class="p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex items-center justify-between gap-3 hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">videocam</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Common Area Ring Cameras</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">4 live access feeds • Sunset Apts</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- SECTION 5: RECENT ACTIVITY FEED -->
+      <section aria-labelledby="section-activity-title" class="flex flex-col gap-gutter-sm">
+        <h2 id="section-activity-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Recent Activity</h2>
+
+        <div class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 divide-y divide-dark-outline-variant/50">
+          <div class="flex items-start gap-3 p-3.5">
+            <span class="material-symbols-outlined text-[18px] text-dark-success mt-0.5 shrink-0" aria-hidden="true">schedule</span>
+            <div class="flex-1 flex flex-col gap-0.5">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Rose clocked in at 8:02 AM</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">2h ago</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-3.5">
+            <span class="material-symbols-outlined text-[18px] text-dark-secondary mt-0.5 shrink-0" aria-hidden="true">account_balance_wallet</span>
+            <div class="flex-1 flex flex-col gap-0.5">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface tabular-nums">Rent payment received: Unit B-204 $2,400</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">4h ago</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-3.5">
+            <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant mt-0.5 shrink-0" aria-hidden="true">build_circle</span>
+            <div class="flex-1 flex flex-col gap-0.5">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface tabular-nums">Work order #4471 completed</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">6h ago</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- BOTTOM NAV (5 tabs) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant/60 px-2 py-1.5">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
+      <a href="#home" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded-md text-dark-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../owner-portal-properties/PropertiesList.html" class="flex flex-col items-center justify-center py-1 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">apartment</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Properties</span>
+      </a>
+      <a href="../owner-portal-manager-oversight/ManagerOversight.html" class="flex flex-col items-center justify-center py-1 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Managers</span>
+      </a>
+      <a href="../owner-portal-financials/FinancialReports.html" class="flex flex-col items-center justify-center py-1 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Finance</span>
+      </a>
+      <a href="../owner-portal-documents/DocumentVault.html" class="flex flex-col items-center justify-center py-1 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const skeleton = document.getElementById('dashboard-skeleton');
+      const content = document.getElementById('dashboard-content');
+      const refreshBtn = document.getElementById('toggle-skeleton-btn');
+      const ptrText = document.getElementById('ptr-text');
+      const ptrIcon = document.getElementById('ptr-icon');
+
+      function triggerRefresh() {
+        skeleton.hidden = false;
+        content.hidden = true;
+        ptrText.textContent = 'Refreshing compliance status...';
+        ptrIcon.textContent = 'sync';
+        ptrIcon.classList.add('animate-spin');
+
+        setTimeout(() => {
+          skeleton.hidden = true;
+          content.hidden = false;
+          ptrText.textContent = 'Updated just now • Pull down to refresh';
+          ptrIcon.textContent = 'arrow_downward';
+          ptrIcon.classList.remove('animate-spin');
+        }, 1200);
+      }
+
+      refreshBtn.addEventListener('click', triggerRefresh);
+    })();
+  </script>
+
+
+</body></html>

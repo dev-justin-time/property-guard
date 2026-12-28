@@ -1,0 +1,151 @@
+/* PropertyGuard shared portal shell */
+:root {
+  --pg-sidebar-width: 256px;
+  --pg-gold: #D4AF37;
+  --pg-gold-soft: #F4E4C1;
+  --pg-ink: #0A0A0A;
+  --pg-panel: #1A1A1A;
+  --pg-panel-2: #222222;
+  --pg-line: rgba(212, 175, 55, 0.24);
+}
+body.pg-has-sidebar { box-sizing: border-box !important; }
+@media (min-width: 1024px) {
+  body.pg-has-sidebar { padding-left: var(--pg-sidebar-width) !important; }
+}
+@media (max-width: 1023px) {
+  body.pg-has-sidebar { padding-left: 0 !important; padding-top: 56px !important; }
+}
+.pg-mobile-bar, .pg-sidebar-backdrop { display: none; }
+.pg-sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: var(--pg-sidebar-width) !important;
+  max-width: none !important;
+  z-index: 10000 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  padding: 18px 12px 14px !important;
+  overflow-y: auto !important;
+  background: linear-gradient(180deg, #171717 0%, #0D0D0D 100%) !important;
+  color: #F5F4F6 !important;
+  border-right: 1px solid var(--pg-line) !important;
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.26) !important;
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  text-align: left !important;
+  line-height: 1.3 !important;
+}
+.pg-sidebar *, .pg-mobile-bar * { box-sizing: border-box; }
+.pg-sidebar a { text-decoration: none !important; color: inherit; }
+.pg-sidebar-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 2px 4px 16px; margin-bottom: 14px; border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+}
+.pg-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pg-brand:hover { opacity: 0.92; }
+.pg-brand-mark {
+  width: 38px; height: 38px; border-radius: 10px; flex: 0 0 auto;
+  background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--pg-gold); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+}
+.pg-brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.pg-brand-text strong {
+  color: var(--pg-gold-soft); font-family: "Mulish", system-ui, sans-serif;
+  font-size: 15px; font-weight: 700; letter-spacing: -0.1px;
+}
+.pg-brand-text small { color: rgba(244, 228, 193, 0.65); font-size: 11px; font-weight: 500; margin-top: 3px; }
+.pg-nav { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; }
+.pg-nav-group { margin-bottom: 12px; }
+.pg-nav-label {
+  display: block; padding: 5px 10px 6px; color: rgba(244, 228, 193, 0.48);
+  font-size: 10px; font-weight: 700; letter-spacing: 1.15px; text-transform: uppercase;
+}
+.pg-nav-link {
+  display: flex; align-items: center; width: 100%; min-height: 36px; padding: 8px 10px;
+  border-left: 2px solid transparent; border-radius: 0 8px 8px 0;
+  color: rgba(245, 244, 246, 0.72) !important; font-size: 13px; font-weight: 500;
+  line-height: 1.25; transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.pg-nav-link:hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF !important; }
+.pg-nav-link.is-active {
+  background: rgba(212, 175, 55, 0.14); border-left-color: var(--pg-gold);
+  color: var(--pg-gold-soft) !important; font-weight: 600;
+}
+.pg-sidebar-bottom {
+  margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(212, 175, 55, 0.16);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.pg-identity {
+  display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.pg-avatar {
+  width: 34px; height: 34px; border-radius: 999px; flex: 0 0 auto;
+  background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--pg-gold-soft); display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+.pg-identity-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.pg-identity-text strong {
+  font-size: 12px; font-weight: 600; color: #FFFFFF;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pg-identity-text small {
+  font-size: 10px; color: rgba(245, 244, 246, 0.55);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pg-main-app {
+  display: block; text-align: center; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.25); color: var(--pg-gold) !important;
+  font-size: 12px; font-weight: 600;
+}
+.pg-main-app:hover { background: rgba(212, 175, 55, 0.1); }
+.pg-menu-btn, .pg-sidebar-close {
+  appearance: none; background: transparent; border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--pg-gold-soft); width: 36px; height: 36px; border-radius: 9px;
+  font-size: 20px; line-height: 1; cursor: pointer; padding: 0;
+}
+.pg-sidebar-close { display: none; }
+@media (min-width: 1024px) {
+  .pg-mobile-bar, .pg-sidebar-backdrop, .pg-sidebar-close { display: none !important; }
+}
+@media (max-width: 1023px) {
+  .pg-sidebar {
+    width: min(286px, 86vw) !important;
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+    z-index: 10010 !important;
+    box-shadow: 18px 0 48px rgba(0, 0, 0, 0.55) !important;
+  }
+  body.pg-nav-open .pg-sidebar { transform: translateX(0); }
+  body.pg-nav-open { overflow: hidden !important; }
+  .pg-sidebar-close { display: inline-flex; align-items: center; justify-content: center; }
+  .pg-mobile-bar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
+    height: 56px !important; z-index: 10005 !important;
+    display: flex !important; align-items: center !important; gap: 12px !important;
+    padding: 0 14px !important; background: #111111 !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3) !important;
+    color: var(--pg-gold-soft) !important; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+    font-family: "Instrument Sans", system-ui, sans-serif !important;
+  }
+  .pg-mobile-brand {
+    display: flex; align-items: baseline; gap: 7px; min-width: 0;
+    text-decoration: none !important; color: var(--pg-gold-soft) !important;
+    font-family: "Mulish", system-ui, sans-serif; font-size: 15px; font-weight: 700;
+    white-space: nowrap;
+  }
+  .pg-mobile-brand span {
+    font-family: "Instrument Sans", system-ui, sans-serif; font-size: 10px; font-weight: 600;
+    color: rgba(244, 228, 193, 0.62); letter-spacing: 0.4px; text-transform: uppercase;
+  }
+  .pg-sidebar-backdrop {
+    display: block !important; position: fixed !important; inset: 0 !important;
+    z-index: 10008 !important; background: rgba(0, 0, 0, 0.58) !important;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+  }
+  body.pg-nav-open .pg-sidebar-backdrop { opacity: 1; pointer-events: auto; }
+}

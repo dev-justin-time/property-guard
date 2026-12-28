@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Portal: Break Violation Warning Modal — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-mid': '#1A1A1A',
+        'navy-deep': '#0A0A0A',
+        'gold-light': '#F4E4C1',
+        'gold-dark': '#B8941F',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#3755C3',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#00171F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-surface': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#2A2412',
+        'dark-on-primary-container': '#F4E4C1',
+        'dark-secondary': '#F4E4C1',
+        'dark-on-secondary': '#1A1608',
+        'dark-tertiary': '#81D1F0',
+        'dark-on-tertiary': '#003544',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#0D3B22',
+        'dark-on-success-container': '#BBF7D0',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#2E1A00',
+        'dark-warning-container': '#452800',
+        'dark-on-warning-container': '#FDE68A',
+        'dark-surface': '#0A0A0A',
+        'dark-surface-container-lowest': '#1A1A1A',
+        'dark-surface-container-low': '#222222',
+        'dark-surface-container': '#2A2A2A',
+        'dark-surface-container-high': '#3A3A3A',
+        'dark-on-surface': '#F5F4F6',
+        'dark-on-surface-variant': '#B8B8C2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#3A3A3E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'error-shake': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'error-shake': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'error-shake': 'cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-dark-primary font-body text-dark-on-surface antialiased flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- TOP CONTEXTUAL BAR (Dimmed Time Clock Backdrop Header + State Switcher) -->
+  <header class="px-gutter-md pt-gutter-md pb-2 flex flex-col gap-2 max-w-lg mx-auto w-full">
+    <div class="flex items-center justify-between text-dark-on-primary/80">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Shift Active • Sunset Apartments</span>
+      </div>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">04:45:12</span>
+    </div>
+
+    <!-- Interactive Preview State Switcher -->
+    <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-dark-surface-container-lowest/15">
+      <button type="button" data-state="warning" class="state-pill py-1.5 px-2 rounded-lg bg-dark-surface-container-lowest text-dark-primary font-label text-label-sm">4h 45m Warn</button>
+      <button type="button" data-state="overdue" class="state-pill py-1.5 px-2 rounded-lg text-dark-on-primary font-label text-label-sm">5h+ Overdue</button>
+      <button type="button" data-state="waiver" class="state-pill py-1.5 px-2 rounded-lg text-dark-on-primary font-label text-label-sm">Waiver Form</button>
+    </div>
+  </header>
+
+  <!-- CENTERED COMPLIANCE MODAL -->
+  <main class="px-gutter-md py-gutter-md max-w-lg mx-auto w-full flex-1 flex items-center justify-center">
+    <section role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full rounded-3xl bg-dark-surface-container-lowest p-gutter-lg shadow-2xl flex flex-col gap-gutter-md">
+
+      <!-- Modal Icon & Title -->
+      <div class="flex flex-col items-center text-center gap-3">
+        <div id="modal-badge-box" class="w-16 h-16 rounded-2xl bg-dark-warning-container text-dark-on-warning-container flex items-center justify-center">
+          <span id="modal-icon" class="material-symbols-outlined text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">timer</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span id="modal-eyebrow" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-warning uppercase tracking-wide">CA Labor Code § 512 Alert</span>
+          <h1 id="modal-title" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface text-balance">Meal Break Due in 15 Mins</h1>
+        </div>
+      </div>
+
+      <!-- Elapsed / Deadline Banner -->
+      <div id="deadline-banner" class="p-3.5 rounded-xl bg-dark-warning-container text-dark-on-warning-container flex items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Time Worked Today</span>
+          <span id="worked-time" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums">04:45:12</span>
+        </div>
+        <div class="text-right flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">5th-Hr Deadline</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">1:02 PM</span>
+        </div>
+      </div>
+
+      <!-- Explanation Copy -->
+      <p id="modal-body" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+        California law requires an uninterrupted 30-minute off-duty meal break before your 5th hour of work. Missing this window triggers a 1-hour premium ($18.50) compliance flag.
+      </p>
+
+      <!-- Waiver Sub-form (Visible only in Waiver state) -->
+      <div id="waiver-form" hidden class="p-3.5 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant/60 flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Shift End Time (Must be ≤ 6.0 hrs total)</span>
+          <input type="text" value="1:45 PM (5.75 hrs total)" readonly class="rounded-md border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-2 font-mono text-mono-sm text-dark-on-surface tabular-nums">
+        </label>
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input type="checkbox" checked class="mt-0.5 h-5 w-5 rounded border-dark-outline text-dark-primary focus:ring-dark-primary">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">I voluntarily waive my first meal period for today&#39;s shift of 6 hours or less.</span>
+        </label>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col gap-2.5 pt-1">
+        <a id="primary-cta" href="../manager-portal-time-clock/ManagerTimeClock.html" data-component-id="button-success" class="w-full min-h-touch-target rounded-xl bg-dark-success text-dark-on-success font-label text-label-lg flex items-center justify-center gap-2 shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+          <span id="primary-cta-label" data-design-text-token="label-lg">Start 30-Min Meal Break</span>
+        </a>
+        <button id="secondary-cta" type="button" class="w-full min-h-touch-target rounded-xl border border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface font-label text-label-lg flex items-center justify-center gap-2 hover:bg-dark-surface-container-low">
+          <span id="secondary-cta-label" data-design-text-token="label-lg">Request Meal Waiver (≤ 6h Shift)</span>
+        </button>
+        <a href="../manager-portal-time-clock/ManagerTimeClock.html" class="w-full py-2 text-center font-label text-label-md text-dark-secondary hover:underline">
+          <span data-design-text-token="label-md">Return to Time Clock</span>
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="px-gutter-md pb-gutter-md text-center">
+    <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-primary/70">PropertyGuard • Automated CA Meal &amp; Rest Compliance</p>
+  </footer>
+
+  <script>
+    const pills = document.querySelectorAll('.state-pill');
+    const badgeBox = document.getElementById('modal-badge-box');
+    const modalIcon = document.getElementById('modal-icon');
+    const modalEyebrow = document.getElementById('modal-eyebrow');
+    const modalTitle = document.getElementById('modal-title');
+    const deadlineBanner = document.getElementById('deadline-banner');
+    const workedTime = document.getElementById('worked-time');
+    const modalBody = document.getElementById('modal-body');
+    const waiverForm = document.getElementById('waiver-form');
+    const primaryCtaLabel = document.getElementById('primary-cta-label');
+    const secondaryCtaLabel = document.getElementById('secondary-cta-label');
+
+    function applyState(state) {
+      pills.forEach((p) => {
+        const active = p.dataset.state === state;
+        p.classList.toggle('bg-dark-surface-container-lowest', active);
+        p.classList.toggle('text-dark-primary', active);
+        p.classList.toggle('text-dark-on-primary', !active);
+      });
+
+      if (state === 'warning') {
+        badgeBox.className = 'w-16 h-16 rounded-2xl bg-dark-warning-container text-dark-on-warning-container flex items-center justify-center';
+        modalIcon.textContent = 'timer';
+        modalEyebrow.className = 'font-label text-label-sm text-dark-warning uppercase tracking-wide';
+        modalEyebrow.textContent = 'CA Labor Code § 512 Alert';
+        modalTitle.textContent = 'Meal Break Due in 15 Mins';
+        deadlineBanner.className = 'p-3.5 rounded-xl bg-dark-warning-container text-dark-on-warning-container flex items-center justify-between gap-2';
+        workedTime.textContent = '04:45:12';
+        modalBody.textContent = 'California law requires an uninterrupted 30-minute off-duty meal break before your 5th hour of work. Missing this window triggers a 1-hour premium ($18.50) compliance flag.';
+        waiverForm.hidden = true;
+        primaryCtaLabel.textContent = 'Start 30-Min Meal Break';
+        secondaryCtaLabel.textContent = 'Request Meal Waiver (≤ 6h Shift)';
+      } else if (state === 'overdue') {
+        badgeBox.className = 'w-16 h-16 rounded-2xl bg-dark-error-container text-dark-on-error-container flex items-center justify-center';
+        modalIcon.textContent = 'warning';
+        modalEyebrow.className = 'font-label text-label-sm text-dark-error uppercase tracking-wide';
+        modalEyebrow.textContent = 'LC § 226.7 Premium Triggered';
+        modalTitle.textContent = '5th-Hour Meal Deadline Passed';
+        deadlineBanner.className = 'p-3.5 rounded-xl bg-dark-error-container text-dark-on-error-container flex items-center justify-between gap-2';
+        workedTime.textContent = '05:08:40';
+        modalBody.textContent = 'You are 8 minutes past the 5-hour meal break deadline. A $18.50 meal premium has been logged for owner review. Clock out for your meal break now.';
+        waiverForm.hidden = true;
+        primaryCtaLabel.textContent = 'Start Meal Break Immediately';
+        secondaryCtaLabel.textContent = 'Explain Emergency Interruption';
+      } else {
+        badgeBox.className = 'w-16 h-16 rounded-2xl bg-dark-surface-container-low text-dark-primary flex items-center justify-center';
+        modalIcon.textContent = 'edit_document';
+        modalEyebrow.className = 'font-label text-label-sm text-dark-secondary uppercase tracking-wide';
+        modalEyebrow.textContent = 'Short-Shift Mutual Waiver';
+        modalTitle.textContent = 'Sign Meal Break Waiver';
+        deadlineBanner.className = 'p-3.5 rounded-xl bg-dark-surface-container-low text-dark-on-surface flex items-center justify-between gap-2';
+        workedTime.textContent = '04:45:12';
+        modalBody.textContent = 'Only available when your total shift ends at or before 6 hours. Confirm your shift end time and digital acknowledgement below.';
+        waiverForm.hidden = false;
+        primaryCtaLabel.textContent = 'Sign & Submit Meal Waiver';
+        secondaryCtaLabel.textContent = 'Take 30-Min Meal Break Instead';
+      }
+    }
+
+    pills.forEach((p) => p.addEventListener('click', () => applyState(p.dataset.state)));
+    document.getElementById('secondary-cta').addEventListener('click', () => {
+      applyState(waiverForm.hidden ? 'waiver' : 'warning');
+    });
+  </script>
+
+
+</body></html>

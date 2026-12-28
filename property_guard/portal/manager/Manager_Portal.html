@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manager Portal — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../../css/propertyguard.css" />
+  <script src="../../css/style-engine.js"></script>
+  <script src="../../js/core/navigation.js"></script>
+  <script src="../../js/core/modal.js"></script>
+  <script src="../../js/core/auth.js"></script>
+  <script src="../../js/tenant/units-data.js"></script>
+  <script src="../../js/portal/portal-core.js"></script>
+  <script src="../../js/portal/portal.js"></script>
+</head>
+<body class="bg-dark-900 text-white min-h-screen">
+  <div class="max-w-5xl mx-auto p-6">
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center space-x-2">
+        <i class="fas fa-shield-alt text-2xl gold-text"></i>
+        <span class="text-xl font-bold gold-text">PropertyGuard</span>
+        <span class="text-gray-400 text-sm ml-2">Manager Portal</span>
+      </div>
+      <a href="../../index.html" class="text-gold text-sm hover:underline">Back to Main App</a>
+    </header>
+
+    <section id="login-box" class="bg-dark-800 rounded-xl gold-border p-6 mb-6">
+      <h2 class="text-xl font-bold mb-3">Sign In</h2>
+      <form id="login-form" class="flex flex-col gap-3 max-w-sm">
+        <input id="username" type="text" placeholder="Username (manager)" class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white" />
+        <input id="password" type="password" placeholder="Password" class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white" />
+        <button type="submit" class="px-4 py-2 gold-gradient text-dark-900 font-semibold rounded-lg">Sign In</button>
+        <span id="login-error" class="text-red-500 text-sm"></span>
+      </form>
+      <p class="text-gray-400 text-sm mt-2">Demo: manager/manager123</p>
+    </section>
+
+    <div id="app-box" style="display:none;" class="flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <span id="auth-status2" class="text-gray-400 text-sm"></span>
+        <button id="logout-btn" class="text-gold text-sm">Logout</button>
+      </div>
+      <section class="bg-dark-800 rounded-xl gold-border p-6">
+        <h2 class="text-xl font-bold mb-3">Manager Portal</h2>
+        <p class="text-gray-400 text-sm mb-4">Clock in/out, work orders, tenant relations and inspections.</p>
+        <div class="flex flex-wrap gap-2">
+          <a href="../../library/form.html" class="px-3 py-1 gold-border text-gold rounded-lg hover:bg-gold/10 transition text-sm">Forms Catalog</a>
+          <a href="../tenant/Tenant_Portal.html" class="px-3 py-1 gold-border text-gold rounded-lg hover:bg-gold/10 transition text-sm">Tenant Portal</a>
+          <a href="../tenant/units/index.html" class="px-3 py-1 gold-border text-gold rounded-lg hover:bg-gold/10 transition text-sm">Unit Folders</a>
+        </div>
+      </section>
+      <section class="bg-dark-800 rounded-xl gold-border p-6">
+        <h2 class="text-xl font-bold mb-3">Units</h2>
+        <input id="unit-search" type="text" placeholder="Search units..." class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white w-full mb-3" />
+        <div id="unit-grid" class="flex flex-col gap-2"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.PG && PG.portalCore) {
+        PG.portalCore.bindAuth();
+        PG.portalCore.updateAuthUI();
+      }
+      if (window.PG && PG.portal) PG.portal.initUnitSearch('unit-search', 'unit-grid');
+    });
+  </script>
+</body>
+</html>

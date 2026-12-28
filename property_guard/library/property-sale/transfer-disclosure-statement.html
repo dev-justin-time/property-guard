@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Real Estate Transfer Disclosure Statement</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-tds" class="form-page">
+    <div class="form-header">
+        <div>
+            <p class="form-subtitle">PropertyGuard • Property Sale Compliance</p>
+            <h1 class="form-title">Real Estate Transfer Disclosure Statement</h1>
+        </div>
+        <div class="text-right">
+            <i class="fas fa-house text-4xl"></i>
+            <p class="text-xs text-gray-500 mt-1">Form PG-TDS-113</p>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <strong>Required:</strong> Civil Code §1102 requires the seller to deliver this statement to the buyer before transfer. Complete every section. Use the current statutory or association form when the purchase contract requires it.
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">1. Property &amp; Parties</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="form-label">Property Address</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Assessor Parcel Number (APN)</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Seller Name(s)</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Buyer Name(s)</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Escrow / File Number</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Date Prepared</label><input type="date" class="form-field w-full"></div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">2. Seller Information</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="form-label">Occupancy (owner / tenant / vacant)</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Lease or rent roll attached? (Yes / No)</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">HOA name and contact</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Monthly HOA dues</label><input type="text" class="form-field w-full"></div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 mt-2">
+            <div><label class="form-label">Known special assessments, easements, zoning or permit issues</label><textarea class="form-field-lg w-full" rows="2"></textarea></div>
+            <div><label class="form-label">Known hazardous substances, water intrusion, mold, pests or neighborhood nuisances</label><textarea class="form-field-lg w-full" rows="2"></textarea></div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">3. Property Condition</div>
+        <table class="table-form">
+            <thead><tr><th style="width:28%">Item</th><th style="width:14%">Condition</th><th>Explanation / age / defects</th></tr></thead>
+            <tbody>
+                <tr><td>Roof</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+                <tr><td>Foundation / structural</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+                <tr><td>Plumbing</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+                <tr><td>Electrical</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+                <tr><td>Heating / cooling</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+                <tr><td>Walls, ceilings, floors</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+                <tr><td>Windows / doors</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+                <tr><td>Pool / spa / safety features</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+                <tr><td>Appliances included</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+                <tr><td>Smoke / CO alarms</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+                <tr><td>Other</td><td><input type="text" class="w-full"></td><td><input type="text" class="w-full"></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">4. Agent Visual Inspection (if applicable)</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="form-label">Listing Agent / Broker</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Buyer Agent / Broker</label><input type="text" class="form-field w-full"></div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 mt-2">
+            <div><label class="form-label">Areas of the property not inspected and notes</label><textarea class="form-field-lg w-full" rows="2"></textarea></div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">5. Signatures</div>
+        <div class="grid grid-cols-2 gap-8 mt-4">
+            <div>
+                <div class="signature-line" data-label="Seller Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Buyer Acknowledgment"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="legal-text mt-4">Seller statements are based on actual knowledge and are not a warranty. Buyer should obtain professional inspections. Keep a signed copy with proof of delivery.</div>
+    <div class="form-watermark">PropertyGuard™ • Real Estate Transfer Disclosure Statement • Audit ID: _________</div>
+</div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

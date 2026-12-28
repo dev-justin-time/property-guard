@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Security Deposit Transfer Statement</title>
+<link rel="stylesheet" href="../../css/print-forms.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="form-deposit-transfer" class="form-page">
+    <div class="form-header">
+        <div>
+            <p class="form-subtitle">PropertyGuard • Property Sale Compliance</p>
+            <h1 class="form-title">Security Deposit Transfer Statement</h1>
+        </div>
+        <div class="text-right">
+            <i class="fas fa-right-left text-4xl"></i>
+            <p class="text-xs text-gray-500 mt-1">Form PG-SDT-117</p>
+        </div>
+    </div>
+
+    <div class="warning-box"><strong>Civil Code §1950.5:</strong> The buyer receives the landlord obligations for deposits held at transfer. List every deposit and keep this statement with the closing file.</div>
+    <div class="form-section">
+        <div class="form-section-title">1. Transaction</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="form-label">Property Address</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Closing Date</label><input type="date" class="form-field w-full"></div>
+            <div><label class="form-label">Seller</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Buyer</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Escrow Company</label><input type="text" class="form-field w-full"></div>
+            <div><label class="form-label">Escrow Number</label><input type="text" class="form-field w-full"></div>
+        </div>
+    </div>
+    <div class="form-section">
+        <div class="form-section-title">2. Deposits Transferred</div>
+        <table class="table-form">
+            <thead><tr><th>Unit</th><th>Tenant</th><th>Deposit Held</th><th>Interest (if any)</th><th>Total Transferred</th><th>Notes</th></tr></thead>
+            <tbody>
+                <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text"></td></tr>
+                <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text"></td></tr>
+                <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text"></td></tr>
+                <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text"></td></tr>
+                <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text"></td></tr>
+                <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text"></td></tr>
+                <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text"></td></tr>
+                <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text" placeholder="$"></td><td><input type="text"></td></tr>
+                <tr style="background:#fffbea; font-weight:bold;"><td colspan="2">Totals</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="form-section">
+        <div class="form-section-title">3. Transfer &amp; Acknowledgment</div>
+        <div class="grid grid-cols-1 gap-4">
+            <div><label class="form-label">Other credits, prepaid rent or deposit claims</label><textarea class="form-field-lg w-full" rows="2"></textarea></div>
+        </div>
+        <div class="grid grid-cols-2 gap-8 mt-4">
+            <div>
+                <div class="signature-line" data-label="Seller Signature"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+            <div>
+                <div class="signature-line" data-label="Buyer Receipt of Deposits"></div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-sm">
+                    <div>Print Name: <input type="text" class="form-field w-full"></div>
+                    <div>Date: <input type="date" class="form-field w-full"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-watermark">PropertyGuard™ • Security Deposit Transfer Statement • Audit ID: _________</div>
+</div>
+<script src="../../js/library/forms.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Portal: Vendor Orders &amp; Autopay — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/portal-shell.css">
+  <link rel="stylesheet" href="../../assets/css/finance-pages.css">
+  <script src="../../assets/js/portal-shell.js" defer></script>
+</head>
+<body class="min-h-screen pg-finance pg-has-sidebar" data-pg-page="owner/payments/VendorOrdersAutopay.html">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="../dashboard/MainDashboard.html">PropertyGuard <span>Owner Portal</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Owner Portal navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="../dashboard/MainDashboard.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Owner Portal</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Overview</span>
+          <a class="pg-nav-link" href="../dashboard/MainDashboard.html">Dashboard</a>
+          <a class="pg-nav-link" href="../dashboard/MainDashboardDesktop.html">Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../oversight/ManagerOversightDetail.html">Manager Oversight</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Properties</span>
+          <a class="pg-nav-link" href="../properties/PropertiesList.html">Properties</a>
+          <a class="pg-nav-link" href="../properties/PropertyDetail.html">Property Detail</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Finance</span>
+          <a class="pg-nav-link" href="../payments/PaymentsVendorsDesktop.html">Payments &amp; Vendors</a>
+          <a class="pg-nav-link is-active" href="../payments/VendorOrdersAutopay.html" aria-current="page">Vendor Orders &amp; Autopay</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApproval.html">Payroll Approval</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApprovalTimesheetReview.html">Timesheet Review</a>
+          <a class="pg-nav-link" href="../finance/FinancialReports.html">Financial Reports</a>
+          <a class="pg-nav-link" href="../finance/CapitalTracker.html">Capital Tracker</a>
+          <a class="pg-nav-link" href="../finance/CpaTaxCenter.html">CPA Tax Center</a>
+          <a class="pg-nav-link" href="../finance/PlWorksheet.html">P&amp;L Worksheet</a>
+          <a class="pg-nav-link" href="../finance/LiabilityTriggerTracker.html">Liability Tracker</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Compliance</span>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboard.html">Compliance Dashboard</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboardDesktop.html">Compliance Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceAlertResolution.html">Alert Resolution</a>
+          <a class="pg-nav-link" href="../compliance/SaleRentControlForms.html">Sale &amp; Rent Control Forms</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Documents</span>
+          <a class="pg-nav-link" href="../documents/DocumentVaultFilingUpload.html">Document Vault</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared &amp; Admin</span>
+          <a class="pg-nav-link" href="../../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+          <a class="pg-nav-link" href="../../admin/operations/OperationsHubDesktop.html">Calendar &amp; Chat</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public &amp; Design</span>
+          <a class="pg-nav-link" href="../../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+          <a class="pg-nav-link" href="../../design-system/FormComponentsLibrary.html">Form Components</a>
+          <a class="pg-nav-link" href="../../design-system/EmptyErrorStates.html">Empty &amp; Error States</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Account</span>
+          <a class="pg-nav-link" href="../auth/LoginOnboarding.html">Owner Login &amp; Onboarding</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">AR</span>
+        <span class="pg-identity-text"><strong>Alex Rivera</strong><small>Portfolio Owner</small></span>
+      </div>
+      <a class="pg-main-app" href="../../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+    <header class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">Vendor Orders &amp; Autopay</h1>
+        <p class="pg-muted text-sm mt-1">Defined online orders for preapproved users • autopay per vendor • limits per owner dashboard</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2"><button type="button" id="vo-reset" class="pg-btn pg-btn-ghost pg-btn-sm">Reset demo data</button></div>
+    </header>
+
+    <section id="vo-stats" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Order limits summary"></section>
+
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-5 items-start">
+      <section class="pg-card flex flex-col gap-4" aria-labelledby="vo-order-heading">
+        <div>
+          <h2 id="vo-order-heading" class="pg-h2 text-lg">Place a Defined Order</h2>
+          <p class="pg-muted text-sm mt-1">Only preapproved users can order, and only from each vendor's defined item list.</p>
+        </div>
+        <form id="vo-order-form" class="flex flex-col gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="pg-label" for="vo-user">User</label><select id="vo-user" class="pg-select"></select></div>
+            <div><label class="pg-label" for="vo-vendor">Online vendor</label><select id="vo-vendor" class="pg-select"></select></div>
+            <div><label class="pg-label" for="vo-order">Defined order</label><select id="vo-order" class="pg-select"></select></div>
+            <div><label class="pg-label" for="vo-qty">Quantity</label><input id="vo-qty" class="pg-input" type="number" min="1" step="1" value="1"></div>
+            <div><label class="pg-label" for="vo-property">Property</label><select id="vo-property" class="pg-select"></select></div>
+            <div><label class="pg-label" for="vo-note">Note (optional)</label><input id="vo-note" class="pg-input" type="text" placeholder="Unit, work order, reason"></div>
+          </div>
+          <div id="vo-order-summary"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="pg-btn">Place Order</button>
+            <span class="pg-muted text-xs">An order is blocked if the user is not preapproved, the item is not defined, or any limit is exceeded.</span>
+          </div>
+        </form>
+        <div id="vo-order-result" aria-live="polite"></div>
+      </section>
+
+      <section class="pg-card flex flex-col gap-4" aria-labelledby="vo-owner-heading">
+        <div>
+          <h2 id="vo-owner-heading" class="pg-h2 text-lg">Owner Dashboard Limits</h2>
+          <p class="pg-muted text-sm mt-1">Owner controls for monthly spend, approval threshold and the master autopay switch.</p>
+        </div>
+        <form id="vo-owner-form" class="flex flex-col gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="pg-label" for="vo-owner-limit">Owner monthly order limit ($)</label><input id="vo-owner-limit" class="pg-input" type="number" min="0" step="50"></div>
+            <div><label class="pg-label" for="vo-approval-threshold">Owner approval threshold ($)</label><input id="vo-approval-threshold" class="pg-input" type="number" min="0" step="50"></div>
+          </div>
+          <label class="flex items-start gap-2 text-sm cursor-pointer"><input id="vo-autopay-master" type="checkbox" class="accent-[#D4AF37] w-4 h-4 mt-0.5"><span>Master autopay switch. Turn it off to send every staff order to the owner for approval.</span></label>
+          <div><button type="submit" class="pg-btn">Save Owner Limits</button></div>
+          <div id="vo-owner-result" aria-live="polite"></div>
+          <p class="pg-muted text-xs">Staff orders place automatically only when master autopay is on, the vendor has autopay on, the total is at or below the vendor autopay limit and the owner approval threshold. Pending orders reserve the limit until owner approval.</p>
+        </form>
+        <div>
+          <h3 class="pg-h2 mb-1">Pending Owner Approvals</h3>
+          <div id="vo-approvals"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="flex flex-col gap-3" aria-labelledby="vo-vendors-heading">
+      <div>
+        <h2 id="vo-vendors-heading" class="pg-h2 text-lg">Vendor Autopay &amp; Limits</h2>
+        <p class="pg-muted text-sm mt-1">Set autopay per vendor, a per-order autopay limit, a monthly vendor limit and the users allowed to order.</p>
+      </div>
+      <div id="vo-vendors" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="vo-users-heading">
+      <h2 id="vo-users-heading" class="pg-h2 text-lg">Preapproved Users</h2>
+      <div id="vo-users"></div>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="vo-orders-heading">
+      <h2 id="vo-orders-heading" class="pg-h2 text-lg">Order Log</h2>
+      <div id="vo-orders"></div>
+    </section>
+  </main>
+  <script src="../../../js/finance/finance-core.js"></script>
+  <script src="../../../js/finance/vendor-orders.js"></script>
+</body></html>

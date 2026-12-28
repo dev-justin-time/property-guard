@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PropertyGuard: Form Components Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-mid': '#1A1A1A',
+        'navy-deep': '#0A0A0A',
+        'gold-light': '#F4E4C1',
+        'gold-dark': '#B8941F',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#3755C3',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#00171F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-surface': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#2A2412',
+        'dark-on-primary-container': '#F4E4C1',
+        'dark-secondary': '#F4E4C1',
+        'dark-on-secondary': '#1A1608',
+        'dark-tertiary': '#81D1F0',
+        'dark-on-tertiary': '#003544',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#0D3B22',
+        'dark-on-success-container': '#BBF7D0',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#2E1A00',
+        'dark-warning-container': '#452800',
+        'dark-on-warning-container': '#FDE68A',
+        'dark-surface': '#0A0A0A',
+        'dark-surface-container-lowest': '#1A1A1A',
+        'dark-surface-container-low': '#222222',
+        'dark-surface-container': '#2A2A2A',
+        'dark-surface-container-high': '#3A3A3A',
+        'dark-on-surface': '#F5F4F6',
+        'dark-on-surface-variant': '#B8B8C2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#3A3A3E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'error-shake': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'error-shake': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'error-shake': 'cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../assets/css/portal-shell.css">
+  <script src="../assets/js/portal-shell.js" defer></script>
+</head>
+<body class="min-h-[884px] bg-dark-surface font-body text-dark-on-surface antialiased pg-has-sidebar" data-stitch-vh="min-h-[884px]===min-h-screen" data-pg-page="design-system/FormComponentsLibrary.html">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="../public/LandingPricingDesktop.html">PropertyGuard <span>Portal Directory</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Portal Directory navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="../public/LandingPricingDesktop.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Portal Directory</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Dashboards</span>
+          <a class="pg-nav-link" href="../owner/dashboard/MainDashboard.html">Owner Dashboard</a>
+          <a class="pg-nav-link" href="../owner/dashboard/MainDashboardDesktop.html">Owner Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../manager/dashboard/MyDayDashboard.html">Manager My Day</a>
+          <a class="pg-nav-link" href="../manager/dashboard/MyDayDesktop.html">Manager My Day (Desktop)</a>
+          <a class="pg-nav-link" href="../tenant/dashboard/DashboardDesktop.html">Tenant Dashboard</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared Services</span>
+          <a class="pg-nav-link" href="../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+          <a class="pg-nav-link" href="../admin/operations/OperationsHubDesktop.html">Admin Operations Hub</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public &amp; Design</span>
+          <a class="pg-nav-link" href="../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+          <a class="pg-nav-link is-active" href="FormComponentsLibrary.html" aria-current="page">Form Components</a>
+          <a class="pg-nav-link" href="EmptyErrorStates.html">Empty &amp; Error States</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Sign In</span>
+          <a class="pg-nav-link" href="../owner/auth/LoginOnboarding.html">Owner Login</a>
+          <a class="pg-nav-link" href="../manager/auth/Login.html">Manager Login</a>
+          <a class="pg-nav-link" href="../tenant/auth/Login.html">Tenant Login</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">PG</span>
+        <span class="pg-identity-text"><strong>PropertyGuard</strong><small>Portal Directory</small></span>
+      </div>
+      <a class="pg-main-app" href="../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-dark-surface-container-lowest border-b border-dark-outline-variant/60 px-gutter-md py-2">
+    <div class="max-w-lg mx-auto min-h-[44px] flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">tune</span>
+        <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Form Components</h1>
+      </div>
+      <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-sm">PropertyGuard UI</span>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-gutter-md pt-gutter-md pb-12 flex flex-col gap-gutter-lg">
+
+    <!-- 1. TEXT & VALIDATION INPUTS -->
+    <section aria-labelledby="inputs-heading" class="p-gutter-md rounded-2xl bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+      <h2 id="inputs-heading" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Text &amp; Validation States</h2>
+
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Standard Input</span>
+        <input type="text" placeholder="e.g., Unit A-301" class="rounded-md border-dark-outline-variant bg-dark-surface px-3 py-2.5 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Currency Input (Tabular)</span>
+        <div class="relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-mono-sm text-dark-on-surface-variant">$</span>
+          <input type="text" value="1,411.85" class="w-full rounded-md border-dark-secondary ring-1 ring-dark-secondary bg-dark-surface-container-lowest pl-7 pr-3 py-2.5 font-mono text-mono-sm text-dark-on-surface tabular-nums">
+        </div>
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-error">Validation Error State</span>
+        <div class="relative">
+          <input type="text" value="$68,000" class="w-full rounded-md border-dark-error ring-1 ring-dark-error bg-dark-error-container/25 px-3 pr-9 py-2.5 font-mono text-mono-sm text-dark-on-surface tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-dark-error absolute right-3 top-1/2 -translate-y-1/2" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-error">Must be ≥ $70,304/yr for CA exempt classification.</span>
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-success">Verified Input State</span>
+        <div class="relative">
+          <input type="text" value="CA DRE #01948271" readonly class="w-full rounded-md border-dark-success bg-dark-success-container/20 px-3 pr-9 py-2.5 font-mono text-mono-sm text-dark-on-surface tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-dark-success absolute right-3 top-1/2 -translate-y-1/2" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </div>
+      </label>
+    </section>
+
+    <!-- 2. SELECT, DATE & SEARCH -->
+    <section aria-labelledby="pickers-heading" class="p-gutter-md rounded-2xl bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+      <h2 id="pickers-heading" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Select, Date &amp; Search</h2>
+
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Property Selector</span>
+        <select class="rounded-md border-dark-outline-variant bg-dark-surface px-3 py-2.5 font-body text-body-md text-dark-on-surface">
+          <option>Sunset Apartments (24 Units)</option>
+          <option>Oceanview Palms (15 Units)</option>
+          <option>Wilshire Courtyard (8 Units)</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Pay Period Start</span>
+        <input type="date" value="2026-12-16" class="rounded-md border-dark-outline-variant bg-dark-surface px-3 py-2.5 font-mono text-mono-sm text-dark-on-surface tabular-nums">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Search Field</span>
+        <div class="relative">
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search units, tenants, or WOs..." class="w-full rounded-md border-dark-outline-variant bg-dark-surface pl-10 pr-3 py-2.5 font-body text-body-md text-dark-on-surface">
+        </div>
+      </label>
+    </section>
+
+    <!-- 3. SELECTION CONTROLS -->
+    <section aria-labelledby="selection-heading" class="p-gutter-md rounded-2xl bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+      <h2 id="selection-heading" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Selection Controls</h2>
+
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Classification Radio</span>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="p-3 rounded-lg border border-dark-primary bg-dark-surface-container-low flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="cls" checked class="text-dark-primary focus:ring-dark-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Non-Exempt</span>
+          </label>
+          <label class="p-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="cls" class="text-dark-primary focus:ring-dark-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Exempt</span>
+          </label>
+        </div>
+      </div>
+
+      <label class="p-3 rounded-lg bg-dark-surface-container-low flex items-center justify-between gap-2 cursor-pointer">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Apply IWC Lodging Credit ($1,411.85)</span>
+        <input type="checkbox" checked class="h-5 w-5 rounded border-dark-outline text-dark-success focus:ring-dark-success">
+      </label>
+    </section>
+
+    <!-- 4. FILE UPLOAD & SIGNATURE PAD -->
+    <section aria-labelledby="upload-heading" class="p-gutter-md rounded-2xl bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+      <h2 id="upload-heading" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Upload &amp; Signature Pad</h2>
+
+      <label class="p-4 rounded-xl border border-dashed border-dark-outline bg-dark-surface-container-low flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-[28px] text-dark-secondary" aria-hidden="true">cloud_upload</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Tap to upload signed PDF</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Max 10 MB • AES-256 Encrypted</span>
+        <input type="file" class="sr-only">
+      </label>
+
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Digital Signature</span>
+          <button id="clear-sig-btn" type="button" class="font-label text-label-sm text-dark-secondary hover:underline">Clear</button>
+        </div>
+        <canvas id="sig-pad" width="320" height="96" class="w-full h-24 rounded-lg border border-dark-outline-variant bg-dark-surface touch-none"></canvas>
+      </div>
+    </section>
+
+    <!-- 5. ACTION BUTTONS -->
+    <section aria-labelledby="buttons-heading" class="p-gutter-md rounded-2xl bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-2.5">
+      <h2 id="buttons-heading" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Button Variants</h2>
+      <button type="button" data-component-id="button-primary" class="w-full min-h-touch-target rounded-xl bg-dark-primary text-dark-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Primary Navy Action</span>
+      </button>
+      <button type="button" data-component-id="button-success" class="w-full min-h-touch-target rounded-xl bg-dark-success text-dark-on-success font-label text-label-lg">
+        <span data-design-text-token="label-lg">Success Emerald Action</span>
+      </button>
+      <button type="button" class="w-full min-h-touch-target rounded-xl border border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">Secondary Outlined</span>
+      </button>
+      <button type="button" class="w-full min-h-touch-target rounded-xl bg-dark-error-container text-dark-on-error-container font-label text-label-lg">
+        <span data-design-text-token="label-lg">Destructive Action</span>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    const canvas = document.getElementById('sig-pad');
+    const ctx = canvas.getContext('2d');
+    ctx.strokeStyle = '#00142F';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    let drawing = false;
+
+    const getPos = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (clientX - r.left) * (canvas.width / r.width), y: (clientY - r.top) * (canvas.height / r.height) };
+    };
+
+    const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+    const move = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    const end = () => { drawing = false; };
+
+    canvas.addEventListener('mousedown', start);
+    canvas.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', end);
+    canvas.addEventListener('touchstart', start, { passive: true });
+    canvas.addEventListener('touchmove', move, { passive: true });
+    window.addEventListener('touchend', end);
+
+    document.getElementById('clear-sig-btn').addEventListener('click', () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+  </script>
+
+
+</body></html>

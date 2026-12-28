@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PropertyGuard — California Property Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-mid': '#1A1A1A',
+        'navy-deep': '#0A0A0A',
+        'gold-light': '#F4E4C1',
+        'gold-dark': '#B8941F',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#3755C3',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#00171F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-surface': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#2A2412',
+        'dark-on-primary-container': '#F4E4C1',
+        'dark-secondary': '#F4E4C1',
+        'dark-on-secondary': '#1A1608',
+        'dark-tertiary': '#81D1F0',
+        'dark-on-tertiary': '#003544',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#0D3B22',
+        'dark-on-success-container': '#BBF7D0',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#2E1A00',
+        'dark-warning-container': '#452800',
+        'dark-on-warning-container': '#FDE68A',
+        'dark-surface': '#0A0A0A',
+        'dark-surface-container-lowest': '#1A1A1A',
+        'dark-surface-container-low': '#222222',
+        'dark-surface-container': '#2A2A2A',
+        'dark-surface-container-high': '#3A3A3A',
+        'dark-on-surface': '#F5F4F6',
+        'dark-on-surface-variant': '#B8B8C2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#3A3A3E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'error-shake': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'error-shake': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'error-shake': 'cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .gold-gradient { background: linear-gradient(135deg, #F4E4C1 0%, #D4AF37 50%, #B8941F 100%); }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-dark-surface font-body text-dark-on-surface antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-30 bg-dark-surface/95 backdrop-blur-sm border-b border-dark-primary/25 px-gutter-lg py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-lg gold-gradient text-dark-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified_user</span>
+        </div>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-primary whitespace-nowrap">PropertyGuard</span>
+      </a>
+
+      <nav aria-label="Landing navigation" class="flex items-center gap-4 min-w-0">
+        <a href="#features" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary whitespace-nowrap">Features</a>
+        <a href="#pricing" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary whitespace-nowrap">Pricing</a>
+        <a href="../owner/dashboard/MainDashboardDesktop.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary whitespace-nowrap">Owner</a>
+        <a href="../manager/dashboard/MyDayDesktop.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary whitespace-nowrap">Manager</a>
+        <a href="../tenant/dashboard/DashboardDesktop.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary whitespace-nowrap">Tenant</a>
+        <a href="../owner/compliance/ComplianceDashboardDesktop.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary whitespace-nowrap">Compliance</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="../owner/auth/LoginOnboarding.html" class="px-2 py-2 rounded-lg font-label text-label-sm text-dark-primary hover:bg-dark-surface-container-lowest whitespace-nowrap">Owner Login</a>
+        <a href="../manager/auth/Login.html" class="px-2 py-2 rounded-lg font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface-container-lowest whitespace-nowrap">Manager Login</a>
+        <a href="../tenant/auth/Login.html" class="px-2 py-2 rounded-lg font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface-container-lowest whitespace-nowrap">Tenant Login</a>
+        <a href="../owner/dashboard/MainDashboardDesktop.html" class="px-3.5 py-2 rounded-lg gold-gradient text-dark-on-primary font-label text-label-md hover:opacity-90 whitespace-nowrap">Start Free Trial</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="py-16 px-gutter-lg bg-gradient-to-br from-dark-surface via-dark-surface-container-lowest to-dark-surface border-b border-dark-primary/15">
+      <div class="max-w-5xl mx-auto text-center flex flex-col items-center gap-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-dark-primary/50 bg-dark-primary-container/60">
+          <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">workspace_premium</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">#1 California Property Compliance Platform</span>
+        </div>
+
+        <h1 class="font-headline text-4xl font-bold tracking-tight text-dark-on-surface max-w-3xl">
+          <span class="text-dark-primary">Property Management</span> Built for California
+        </h1>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-2xl text-balance">
+          The only platform that automates AB 1482, LA RSO, Wage Order 5, and CA Labor Code compliance for small landlords managing 10–300 units with on-site resident managers.
+        </p>
+
+        <div class="flex items-center justify-center gap-4 pt-2">
+          <a href="../owner/dashboard/MainDashboardDesktop.html" class="min-h-touch-target px-6 rounded-xl gold-gradient text-dark-on-primary font-label text-label-lg inline-flex items-center gap-2 hover:opacity-90">
+            <span>Start 30-Day Free Trial</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="../tenant/dashboard/DashboardDesktop.html" class="min-h-touch-target px-6 rounded-xl border border-dark-primary/60 bg-dark-surface-container-lowest text-dark-primary font-label text-label-lg inline-flex items-center gap-2 hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+            <span>Explore Portals</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-4 gap-8 w-full max-w-3xl pt-8 border-t border-dark-outline-variant/60 tabular-nums">
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-primary">100%</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">CA Compliant</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-primary">$0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Wage Claims</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-primary">24/7</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Audit Trail</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-primary">3-Click</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Payroll</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="py-16 px-gutter-lg bg-dark-surface-container-lowest border-b border-dark-primary/15">
+      <div class="max-w-6xl mx-auto flex flex-col gap-10">
+        <div class="text-center flex flex-col gap-2">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-primary">Everything You Need</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Built specifically for California small landlords</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full p-6 rounded-2xl bg-dark-surface-container border border-dark-primary/35 flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-lg gold-gradient text-dark-on-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">description</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Resident Manager Module</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Complete lodging credit compliance, time tracking, and wage calculation per Wage Order 5. Auto-validates Von Nothdurft agreements.</p>
+          </article>
+
+          <article class="h-full p-6 rounded-2xl bg-dark-surface-container border border-dark-primary/35 flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-lg gold-gradient text-dark-on-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">balance</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">AB 1482 &amp; LA RSO Engine</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Auto-calculates rent caps, enforces just cause, tracks exemption dates, and blocks non-compliant increases before notice delivery.</p>
+          </article>
+
+          <article class="h-full p-6 rounded-2xl bg-dark-surface-container border border-dark-primary/35 flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-lg gold-gradient text-dark-on-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">schedule</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">CA Labor Code Compliance</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-balance">Meal and rest break tracking, OT calculation, itemized pay stub generation (LC § 226), and automated violation alerts.</p>
+          </article>
+
+          <article class="h-full p-6 rounded-2xl bg-dark-surface-container border border-dark-primary/35 flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-lg gold-gradient text-dark-on-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">payments</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">ACH &amp; Wire Payments</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Rent collection, resident manager payroll, vendor payouts, and tax filings using RENT SEC codes for lower processing fees.</p>
+          </article>
+
+          <article class="h-full p-6 rounded-2xl bg-dark-surface-container border border-dark-primary/35 flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-lg gold-gradient text-dark-on-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">verified_user</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Immutable Audit Trail</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Every action hash-chained and timestamped. Export court-ready evidence bundles for DLSE hearings or compliance audits.</p>
+          </article>
+
+          <article class="h-full p-6 rounded-2xl bg-dark-surface-container border border-dark-primary/35 flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-lg gold-gradient text-dark-on-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">videocam</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Fair Housing &amp; Access</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">NLP scanning for discriminatory language, disparate impact monitoring, and integrated common-area Ring camera feeds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="py-16 px-gutter-lg bg-dark-surface">
+      <div class="max-w-5xl mx-auto flex flex-col gap-10">
+        <div class="text-center flex flex-col gap-2">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-primary">Simple, Transparent Pricing</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">30-day free trial on all plans. Cancel anytime.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Starter -->
+          <article class="h-full p-8 rounded-2xl bg-dark-surface-container-lowest border border-dark-primary/35 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Starter</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">For small landlords</p>
+              </div>
+              <div class="flex items-baseline gap-1 tabular-nums">
+                <span class="font-headline text-3xl font-bold text-dark-primary">$49</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">/month</span>
+              </div>
+              <ul class="flex flex-col gap-2.5 font-body text-body-sm text-dark-on-surface">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check</span>Up to 10 units</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check</span>1 on-site manager</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check</span>ACH rent collection</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check</span>Basic CA compliance</li>
+              </ul>
+            </div>
+            <a href="../owner/dashboard/MainDashboardDesktop.html" class="w-full min-h-touch-target rounded-xl border border-dark-primary/60 text-dark-primary font-label text-label-lg flex items-center justify-center hover:bg-dark-surface-container">Start Free Trial</a>
+          </article>
+
+          <!-- Professional -->
+          <article class="relative h-full p-8 rounded-2xl gold-gradient text-dark-on-primary flex flex-col justify-between gap-6 shadow-lg">
+            <span class="absolute top-0 right-0 px-3 py-1 rounded-bl-xl rounded-tr-2xl bg-dark-surface text-dark-primary font-label text-label-sm">MOST POPULAR</span>
+            <div class="flex flex-col gap-4">
+              <div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm">Professional</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm opacity-80">For growing portfolios</p>
+              </div>
+              <div class="flex items-baseline gap-1 tabular-nums">
+                <span class="font-headline text-3xl font-bold">$149</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-80">/month</span>
+              </div>
+              <ul class="flex flex-col gap-2.5 font-body text-body-sm">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>Up to 50 units</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>3 on-site managers</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>Full compliance engine</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>ACH + Card + Vendor pay</li>
+              </ul>
+            </div>
+            <a href="../owner/dashboard/MainDashboardDesktop.html" class="w-full min-h-touch-target rounded-xl bg-dark-surface text-dark-primary font-label text-label-lg flex items-center justify-center hover:opacity-90">Start Free Trial</a>
+          </article>
+
+          <!-- Enterprise -->
+          <article class="h-full p-8 rounded-2xl bg-dark-surface-container-lowest border border-dark-primary/35 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Enterprise</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">For large portfolios</p>
+              </div>
+              <div class="flex items-baseline gap-1 tabular-nums">
+                <span class="font-headline text-3xl font-bold text-dark-primary">$399</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">/month</span>
+              </div>
+              <ul class="flex flex-col gap-2.5 font-body text-body-sm text-dark-on-surface">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check</span>Up to 300 units</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check</span>Unlimited managers</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check</span>Multi-property analytics</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check</span>Dedicated API &amp; SLA</li>
+              </ul>
+            </div>
+            <a href="../owner/auth/LoginOnboarding.html" class="w-full min-h-touch-target rounded-xl border border-dark-primary/60 text-dark-primary font-label text-label-lg flex items-center justify-center hover:bg-dark-surface-container">Contact Sales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark-surface-container-lowest border-t border-dark-primary/20 py-8 px-gutter-lg text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 PropertyGuard. All rights reserved. SOC 2 Type II Certified • California Data Residency.</p>
+  </footer>
+
+
+</body></html>

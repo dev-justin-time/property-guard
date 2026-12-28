@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tenant Master Portal Template — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../js/tenant/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/propertyguard.css" />
+  <script src="../../css/style-engine.js"></script>
+  <script src="../../js/tenant/units-data.js"></script>
+  <script src="../../js/portal/portal-core.js"></script>
+  <script src="../../js/portal/portal.js"></script>
+</head>
+
+<body class="min-h-[1024px] bg-dark-900 font-body text-white antialiased flex"
+  data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <aside class="w-64 shrink-0 min-h-[1024px] bg-dark-800 text-white flex flex-col justify-between p-gutter-md"
+    data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-2.5 px-2 pt-1">
+        <div class="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px] text-gold"
+            style="font-variation-settings: 'FILL' 1;">verified_user</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-gold">PropertyGuard</span>
+          <span class="font-label text-label-sm text-gold">Master Portal</span>
+        </div>
+      </div>
+    </div>
+    <div class="p-3 rounded-xl bg-dark-800/10 flex items-center gap-3">
+      <div id="auth-status" class="font-label text-label-md text-gray-400">Not signed in</div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="sticky top-0 z-20 bg-dark-800 border-b border-gold/20 px-gutter-lg py-3">
+      <h1 class="font-headline text-headline-sm text-white">Tenant Master Portal Template</h1>
+      <p class="font-body text-body-sm text-gray-400">Reusable template for setting up new renters</p>
+    </header>
+
+    <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- AUTH -->
+      <section id="login-box" class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+        <h2 class="font-headline text-title-md text-white">Sign In</h2>
+        <form id="login-form" class="flex flex-col gap-3">
+          <input id="username" type="text" placeholder="Username (admin/manager/tenant)"
+            class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+          <input id="password" type="password" placeholder="Password"
+            class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+          <button type="submit"
+            class="min-h-[36px] px-4 rounded-lg bg-gold text-dark-900 font-label text-label-md">Sign In</button>
+          <span id="login-error" class="font-body text-body-sm text-red-500"></span>
+        </form>
+        <p class="font-body text-body-sm text-gray-400">Demo: admin/admin123, manager/manager123, tenant/tenant123</p>
+      </section>
+
+      <div id="app-box" style="display:none;" class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <span id="auth-status2" class="font-label text-label-md text-gray-400"></span>
+          <button id="logout-btn" class="text-gold text-sm">Logout</button>
+        </div>
+
+        <!-- SEARCH -->
+        <section class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+          <h2 class="font-headline text-title-md text-white">Search Units</h2>
+          <input id="search-input" type="text" placeholder="Search by unit, tenant name, licence plate, photo..."
+            class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+        </section>
+
+        <!-- UNIT SETUP FORM -->
+        <section class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+          <h2 class="font-headline text-title-md text-white">Unit Setup (input-ready)</h2>
+          <form id="unit-form" class="grid grid-cols-2 gap-3" data-editable>
+            <input name="unitId" placeholder="Unit ID (e.g. A-301)" data-editable
+              class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            <input name="tenantName" placeholder="Tenant Name" data-editable
+              class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            <input name="email" placeholder="Email" data-editable
+              class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            <input name="phone" placeholder="Phone" data-editable
+              class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            <input name="leaseStart" type="date" data-editable
+              class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            <input name="leaseEnd" type="date" data-editable
+              class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            <input name="rent" placeholder="Rent" data-editable
+              class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            <input name="licencePlate" placeholder="Licence Plate" data-editable
+              class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            <input name="cameraUrl" placeholder="Live Camera Stream URL" data-editable
+              class="bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm col-span-2" />
+            <label class="font-label text-label-sm text-gray-400">Unit Images
+              <input name="unitImages" type="file" multiple accept="image/*" data-editable
+                class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            </label>
+            <label class="font-label text-label-sm text-gray-400">Renter Insurance
+              <input name="renterInsurance" type="file" accept=".pdf,image/*" data-editable
+                class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            </label>
+            <label class="font-label text-label-sm text-gray-400">Auto Registration
+              <input name="autoRegistration" type="file" accept=".pdf,image/*" data-editable
+                class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            </label>
+            <label class="font-label text-label-sm text-gray-400">Licence Image
+              <input name="licenceImage" type="file" accept="image/*" data-editable
+                class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            </label>
+            <label class="font-label text-label-sm text-gray-400">Tenant ID Image
+              <input name="tenantIdImage" type="file" accept="image/*" data-editable
+                class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            </label>
+            <label class="font-label text-label-sm text-gray-400">Photos
+              <input name="photos" type="file" multiple accept="image/*" data-editable
+                class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            </label>
+            <button type="submit" data-editable
+              class="col-span-2 min-h-[36px] px-4 rounded-lg bg-gold text-dark-900 font-label text-label-md">Save Unit</button>
+          </form>
+        </section>
+
+        <!-- UNIT LIST / FOLDER -->
+        <section class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+          <h2 class="font-headline text-title-md text-white">Units (searchable folder)</h2>
+          <div id="unit-list" class="flex flex-col gap-2"></div>
+        </section>
+
+        <!-- CAMERA STREAMING -->
+        <section class="p-gutter-md rounded-xl bg-dark-800 border border-gold/20 shadow-sm flex flex-col gap-3">
+          <h2 class="font-headline text-title-md text-white">Live Camera Streaming</h2>
+          <p class="font-body text-body-sm text-gray-400">Enter a stream URL in a unit to view it here.</p>
+          <div class="flex gap-2">
+            <input id="camera-url" type="text" placeholder="https://..." class="flex-1 bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-white font-body text-body-sm" />
+            <button id="camera-load" class="min-h-[36px] px-4 rounded-lg bg-gold text-dark-900 font-label text-label-md">Load</button>
+          </div>
+          <video id="camera-video" controls autoplay muted class="w-full rounded-lg bg-black" style="max-height:360px;"></video>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../js/tenant/master-portal.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Portal: Liability Trigger Tracker — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/portal-shell.css">
+  <link rel="stylesheet" href="../../assets/css/finance-pages.css">
+  <script src="../../assets/js/portal-shell.js" defer></script>
+</head>
+<body class="min-h-screen pg-finance pg-has-sidebar" data-pg-page="owner/finance/LiabilityTriggerTracker.html">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="../dashboard/MainDashboard.html">PropertyGuard <span>Owner Portal</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Owner Portal navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="../dashboard/MainDashboard.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Owner Portal</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Overview</span>
+          <a class="pg-nav-link" href="../dashboard/MainDashboard.html">Dashboard</a>
+          <a class="pg-nav-link" href="../dashboard/MainDashboardDesktop.html">Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../oversight/ManagerOversightDetail.html">Manager Oversight</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Properties</span>
+          <a class="pg-nav-link" href="../properties/PropertiesList.html">Properties</a>
+          <a class="pg-nav-link" href="../properties/PropertyDetail.html">Property Detail</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Finance</span>
+          <a class="pg-nav-link" href="../payments/PaymentsVendorsDesktop.html">Payments &amp; Vendors</a>
+          <a class="pg-nav-link" href="../payments/VendorOrdersAutopay.html">Vendor Orders &amp; Autopay</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApproval.html">Payroll Approval</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApprovalTimesheetReview.html">Timesheet Review</a>
+          <a class="pg-nav-link" href="../finance/FinancialReports.html">Financial Reports</a>
+          <a class="pg-nav-link" href="../finance/CapitalTracker.html">Capital Tracker</a>
+          <a class="pg-nav-link" href="../finance/CpaTaxCenter.html">CPA Tax Center</a>
+          <a class="pg-nav-link" href="../finance/PlWorksheet.html">P&amp;L Worksheet</a>
+          <a class="pg-nav-link is-active" href="../finance/LiabilityTriggerTracker.html" aria-current="page">Liability Tracker</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Compliance</span>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboard.html">Compliance Dashboard</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboardDesktop.html">Compliance Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceAlertResolution.html">Alert Resolution</a>
+          <a class="pg-nav-link" href="../compliance/SaleRentControlForms.html">Sale &amp; Rent Control Forms</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Documents</span>
+          <a class="pg-nav-link" href="../documents/DocumentVaultFilingUpload.html">Document Vault</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared &amp; Admin</span>
+          <a class="pg-nav-link" href="../../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+          <a class="pg-nav-link" href="../../admin/operations/OperationsHubDesktop.html">Calendar &amp; Chat</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public &amp; Design</span>
+          <a class="pg-nav-link" href="../../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+          <a class="pg-nav-link" href="../../design-system/FormComponentsLibrary.html">Form Components</a>
+          <a class="pg-nav-link" href="../../design-system/EmptyErrorStates.html">Empty &amp; Error States</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Account</span>
+          <a class="pg-nav-link" href="../auth/LoginOnboarding.html">Owner Login &amp; Onboarding</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">AR</span>
+        <span class="pg-identity-text"><strong>Alex Rivera</strong><small>Portfolio Owner</small></span>
+      </div>
+      <a class="pg-main-app" href="../../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+    <header class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">Liability Trigger Tracker</h1>
+        <p class="pg-muted text-sm mt-1">Common conditions and edge cases • cost • fee • savings • is this legal? • governing rules • loopholes</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2"><button type="button" id="lt-reset" class="pg-btn pg-btn-ghost pg-btn-sm">Clear my tracker</button></div>
+    </header>
+
+    <section id="lt-stats" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Tracker summary"></section>
+
+    <section class="pg-card flex flex-col gap-3" aria-label="Filters">
+      <div class="flex flex-wrap items-end gap-3">
+        <div class="flex-1 min-w-[220px]">
+          <label class="pg-label" for="lt-search">Search triggers, rules, loopholes</label>
+          <input id="lt-search" class="pg-input" type="search" placeholder="e.g. deposit, Ellis, FICA, camera">
+        </div>
+        <div><label class="pg-label" for="lt-category">Category</label><select id="lt-category" class="pg-select w-64"></select></div>
+        <div><label class="pg-label" for="lt-legal">Legality filter</label><select id="lt-legal" class="pg-select w-52">
+          <option value="">All</option>
+          <option value="illegal">Illegal / invalid</option>
+          <option value="conditional">Conditional / required</option>
+          <option value="legal">Legal / planning</option>
+        </select></div>
+      </div>
+      <div id="lt-msg" aria-live="polite"></div>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="lt-tracked-heading">
+      <h2 id="lt-tracked-heading" class="pg-h2 text-lg">My Tracker</h2>
+      <div id="lt-tracked"></div>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="lt-list-heading">
+      <h2 id="lt-list-heading" class="pg-h2 text-lg">Trigger Library</h2>
+      <div id="lt-list" class="flex flex-col gap-4"></div>
+    </section>
+
+    <section class="pg-card flex flex-col gap-3" aria-labelledby="ltc-heading">
+      <div>
+        <h2 id="ltc-heading" class="pg-h2 text-lg">Add a Custom Trigger</h2>
+        <p class="pg-muted text-sm mt-1">Add your own condition, cost, fee, savings, legality, rule and lawful option.</p>
+      </div>
+      <form id="lt-custom-form" class="flex flex-col gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="sm:col-span-2"><label class="pg-label" for="ltc-title">Trigger title</label><input id="ltc-title" class="pg-input" type="text" placeholder="e.g. Unlicensed roof repair on rental"></div>
+          <div><label class="pg-label" for="ltc-category">Category</label><select id="ltc-category" class="pg-select"></select></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="pg-label" for="ltc-severity">Impact</label><select id="ltc-severity" class="pg-select"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+            <div><label class="pg-label" for="ltc-legal">Is this legal?</label><select id="ltc-legal" class="pg-select"><option>Conditional</option><option>Illegal</option><option>Legal</option><option>Required</option><option>Internal policy</option></select></div>
+          </div>
+        </div>
+        <div><label class="pg-label" for="ltc-condition">Trigger condition</label><input id="ltc-condition" class="pg-input" type="text" placeholder="What happens"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div><label class="pg-label" for="ltc-cost">Cost if it happens</label><input id="ltc-cost" class="pg-input" type="text" placeholder="$ amount or exposure"></div>
+          <div><label class="pg-label" for="ltc-fee">Fee to fix / comply</label><input id="ltc-fee" class="pg-input" type="text" placeholder="$ amount or action"></div>
+          <div><label class="pg-label" for="ltc-savings">Savings if handled</label><input id="ltc-savings" class="pg-input" type="text" placeholder="$ or risk avoided"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="pg-label" for="ltc-rules">Rules governing the issue</label><input id="ltc-rules" class="pg-input" type="text" placeholder="Code section, agency or contract term"></div>
+          <div><label class="pg-label" for="ltc-loophole">Loophole / lawful option</label><input id="ltc-loophole" class="pg-input" type="text" placeholder="Lawful way to avoid or reduce the risk"></div>
+        </div>
+        <div><button type="submit" class="pg-btn">Add Custom Trigger</button></div>
+      </form>
+      <div id="ltc-result" aria-live="polite"></div>
+    </section>
+
+    <p class="pg-muted text-xs">This tracker is an educational planning aid, not legal or tax advice. Laws, caps and deadlines change. Confirm every item with a licensed California attorney, CPA or the agency before you act. Do not use anything here to evade the law.</p>
+  </main>
+  <script src="../../../js/finance/liability-tracker.js"></script>
+</body></html>

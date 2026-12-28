@@ -10,53 +10,13 @@
 <link rel="stylesheet" href="../css/propertyguard.css">
 <script src="../css/style-engine.js"></script>
 <style>
-/* Library UI only (platform chrome) */
-.library-sidebar {
-    width: 280px;
-    background: #1a1a1a;
-    border-right: 1px solid rgba(212, 175, 55, 0.2);
-    overflow-y: auto;
-    height: 100vh;
-    position: fixed;
-    left: 0;
-    top: 0;
-}
-.library-main {
-    margin-left: 280px;
-    background: #2a2a2a;
-    min-height: 100vh;
-    padding: 2rem;
-}
-.doc-card {
-    background: #1a1a1a;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 12px;
-    padding: 1.5rem;
-    transition: all 0.3s;
-    cursor: pointer;
-    display: block;
-    text-decoration: none;
-    color: inherit;
-}
-.doc-card:hover {
-    transform: translateY(-4px);
-    border-color: #d4af37;
-    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
-}
-.cat-badge {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
+.library-sidebar { width: 280px; background: #1a1a1a; border-right: 1px solid rgba(212,175,55,0.2); overflow-y:auto; height:100vh; position:fixed; left:0; top:0; }
+.library-main { margin-left: 280px; background:#2a2a2a; min-height:100vh; padding:2rem; }
+.doc-card { background:#1a1a1a; border:1px solid rgba(212,175,55,0.2); border-radius:12px; padding:1.5rem; transition:all .3s; cursor:pointer; display:block; text-decoration:none; color:inherit; }
+.doc-card:hover { transform:translateY(-4px); border-color:#d4af37; box-shadow:0 10px 30px rgba(212,175,55,0.2); }
 </style>
 </head>
 <body class="bg-dark-900 text-white">
-
-<!-- ============ LIBRARY SIDEBAR ============ -->
 <aside class="library-sidebar no-print">
     <div class="p-6 border-b border-gold/20">
         <div class="flex items-center space-x-2 mb-2">
@@ -65,216 +25,520 @@
         </div>
         <p class="text-xs text-gray-400">Document Library</p>
     </div>
-
     <div class="p-4">
-        <input type="text" placeholder="🔍 Search forms..." class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none">
+        <input type="text" placeholder="Search forms..." class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none">
     </div>
-
     <nav class="px-2 pb-6">
-        <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider">Employment</p>
+        <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Employment</p>
+        <a href="employment/employee-handbook-acknowledgment.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Employee Handbook Acknowledgment
+        </a>
         <a href="employment/manager-employment-agreement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-file-contract w-5 mr-2"></i>Manager Employment Agreement
+            <i class="fas fa-file-alt w-5 mr-2"></i>Resident Manager Employment Agreement
         </a>
         <a href="employment/lodging-credit-agreement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-home w-5 mr-2"></i>Lodging Credit Agreement
+            <i class="fas fa-file-alt w-5 mr-2"></i>Lodging Credit Agreement (Wage Order 5)
         </a>
         <a href="employment/meal-break-waiver.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-utensils w-5 mr-2"></i>Meal Break Waiver
-        </a>
-        <a href="employment/pay-stub.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-money-check w-5 mr-2"></i>Pay Stub (LC § 226)
+            <i class="fas fa-file-alt w-5 mr-2"></i>Meal / Rest Break Waiver
         </a>
         <a href="employment/time-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-clock w-5 mr-2"></i>Time Log Sheet
+            <i class="fas fa-file-alt w-5 mr-2"></i>Time Log Sheet
         </a>
-
+        <a href="employment/pay-stub.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Itemized Pay Stub (LC 226)
+        </a>
+        <a href="employment/expense-reimbursement-request.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Expense Reimbursement Request
+        </a>
         <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Tenant / Lease</p>
-        <a href="tenant-lease/residential-lease.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-file-signature w-5 mr-2"></i>Residential Lease
+        <a href="tenant-lease/listing-agreement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Listing Agreement
         </a>
-        <a href="tenant-lease/rent-increase-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-percentage w-5 mr-2"></i>Rent Increase Notice
+        <a href="tenant-lease/showing-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Showing Log
         </a>
-        <a href="tenant-lease/three-day-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-exclamation-circle w-5 mr-2"></i>3-Day Notice to Pay
-        </a>
-        <a href="tenant-lease/termination-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-door-open w-5 mr-2"></i>30/60-Day Termination
-        </a>
-        <a href="tenant-lease/security-deposit-itemization.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-piggy-bank w-5 mr-2"></i>Security Deposit Itemization
-        </a>
-        <a href="tenant-lease/move-in-out-inspection.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-clipboard-check w-5 mr-2"></i>Move-In/Out Inspection
+        <a href="tenant-lease/open-house-sign-in.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Open House Sign-In
         </a>
         <a href="tenant-lease/rental-application.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-user-check w-5 mr-2"></i>Rental Application
+            <i class="fas fa-file-alt w-5 mr-2"></i>Rental Application
         </a>
-        <a href="tenant-lease/late-rent-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-exclamation-triangle w-5 mr-2"></i>Late Rent Notice
+        <a href="tenant-lease/application-fee-receipt.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Application Fee Receipt
         </a>
-        <a href="tenant-lease/notice-to-vacate.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-door-open w-5 mr-2"></i>Notice to Vacate
+        <a href="tenant-lease/income-verification-form.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Income Verification Form
+        </a>
+        <a href="tenant-lease/landlord-reference-check.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Landlord Reference Check
+        </a>
+        <a href="tenant-lease/adverse-action-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Adverse Action Notice (Denial)
+        </a>
+        <a href="tenant-lease/residential-lease.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Lease Agreement (Residential)
+        </a>
+        <a href="tenant-lease/commercial-lease.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Lease Agreement (Commercial)
+        </a>
+        <a href="tenant-lease/roommate-agreement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Roommate / Joint Tenant Agreement
         </a>
         <a href="tenant-lease/pet-addendum.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-paw w-5 mr-2"></i>Pet Addendum
+            <i class="fas fa-file-alt w-5 mr-2"></i>Pet Agreement & Addendum
+        </a>
+        <a href="tenant-lease/parking-space-assignment.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Parking Space Assignment
+        </a>
+        <a href="tenant-lease/storage-unit-addendum.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Storage Unit Addendum
+        </a>
+        <a href="tenant-lease/move-in-welcome-packet.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Move-In Welcome Packet
+        </a>
+        <a href="tenant-lease/pre-occupancy-inspection-report.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Pre-Occupancy Inspection Report
+        </a>
+        <a href="tenant-lease/move-in-photo-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Move-In Photo Log
+        </a>
+        <a href="tenant-lease/keys-access-device-receipt.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Keys & Access Device Receipt
+        </a>
+        <a href="tenant-lease/garage-door-opener-receipt.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Garage Door Opener Receipt
+        </a>
+        <a href="tenant-lease/late-rent-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Late Rent Notice
+        </a>
+        <a href="tenant-lease/tenant-complaint-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Tenant Complaint Log
+        </a>
+        <a href="tenant-lease/lease-violation-warning.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Lease Violation Warning (1st Offense)
+        </a>
+        <a href="tenant-lease/three-day-notice-cure-or-quit.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>3-Day Notice to Cure or Quit (Violation)
+        </a>
+        <a href="tenant-lease/three-day-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>3-Day Notice to Pay Rent or Quit
+        </a>
+        <a href="tenant-lease/notice-change-in-terms.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>30-Day Notice of Change in Terms
+        </a>
+        <a href="tenant-lease/termination-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>30-Day Notice to Vacate (<1 yr tenancy)
+        </a>
+        <a href="tenant-lease/noise-disturbance-warning.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Noise Disturbance Warning
+        </a>
+        <a href="tenant-lease/unauthorized-occupant-pet-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Unauthorized Occupant / Pet Notice
+        </a>
+        <a href="tenant-lease/notice-to-vacate.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Notice to Vacate (Tenant)
+        </a>
+        <a href="tenant-lease/pre-move-out-inspection-offer.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Pre-Move-Out Inspection Offer (CA 1950.5)
+        </a>
+        <a href="tenant-lease/final-move-out-inspection-report.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Final Move-Out Inspection Report
+        </a>
+        <a href="tenant-lease/security-deposit-itemization.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Security Deposit Itemized Disposition Statement
+        </a>
+        <a href="tenant-lease/forwarding-address-confirmation.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Forwarding Address Confirmation
+        </a>
+        <a href="tenant-lease/key-return-walkthrough.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Key Return & Final Walkthrough Sign-off
+        </a>
+        <a href="tenant-lease/abandoned-property-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Abandoned Property Notice (CA 1980)
+        </a>
+        <a href="tenant-lease/abandoned-property-inventory.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Storage of Abandoned Property Inventory
+        </a>
+        <a href="tenant-lease/abandoned-property-disposal.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Disposal of Abandoned Property Notice
         </a>
         <a href="tenant-lease/lease-renewal.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-file-contract w-5 mr-2"></i>Lease Renewal
+            <i class="fas fa-file-alt w-5 mr-2"></i>Lease Renewal Offer
         </a>
-        <a href="tenant-lease/move-out-checklist.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-clipboard-list w-5 mr-2"></i>Move-Out Checklist
-        </a>
-
         <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Operations</p>
+        <a href="operations/maintenance-request-form.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Maintenance Request Form
+        </a>
         <a href="operations/work-order.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-tools w-5 mr-2"></i>Work Order Form
+            <i class="fas fa-file-alt w-5 mr-2"></i>Work Order (In-House)
+        </a>
+        <a href="operations/vendor-work-order.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Vendor Work Order
+        </a>
+        <a href="operations/emergency-maintenance-authorization.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Emergency Maintenance Authorization
+        </a>
+        <a href="operations/preventive-maintenance-checklist.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Preventive Maintenance Checklist (Quarterly)
+        </a>
+        <a href="operations/vendor-application.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Vendor Application
+        </a>
+        <a href="operations/vendor-w9.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Vendor W-9
         </a>
         <a href="operations/vendor-coi-verification.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-file-shield w-5 mr-2"></i>Vendor COI Verification
+            <i class="fas fa-file-alt w-5 mr-2"></i>COI Verification Checklist
+        </a>
+        <a href="operations/vendor-performance-evaluation.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Vendor Performance Evaluation
+        </a>
+        <a href="operations/capital-improvement-request.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Capital Improvement Request
+        </a>
+        <a href="operations/unit-turnover-checklist.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Unit Turnover Checklist
+        </a>
+        <a href="operations/pool-spa-service-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Pool / Spa Service Log
+        </a>
+        <a href="operations/elevator-maintenance-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Elevator Maintenance Log
+        </a>
+        <a href="operations/landscape-service-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Landscape Service Log
         </a>
         <a href="operations/payment-receipt.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-receipt w-5 mr-2"></i>Payment Receipt
+            <i class="fas fa-file-alt w-5 mr-2"></i>Rent Receipt
         </a>
-
         <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Payments</p>
-        <a href="payments/ach-payment-authorization.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-university w-5 mr-2"></i>ACH Payment Authorization
+        <a href="payments/payment-plan-agreement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Payment Plan Agreement
         </a>
-        <a href="payments/wire-transfer-request.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-exchange-alt w-5 mr-2"></i>Wire Transfer Request
+        <a href="payments/nsf-check-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>NSF Check Notice & Fee
+        </a>
+        <a href="payments/vendor-invoice-payment-request.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Vendor Invoice Payment Request
+        </a>
+        <a href="payments/refund-request-form.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Refund Request Form
+        </a>
+        <a href="payments/ach-payment-authorization.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>ACH Authorization Form
         </a>
         <a href="payments/card-payment-authorization.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-credit-card w-5 mr-2"></i>Card Payment Authorization
+            <i class="fas fa-file-alt w-5 mr-2"></i>Credit Card Payment Authorization
+        </a>
+        <a href="payments/wire-transfer-request.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Wire Transfer Request
         </a>
         <a href="payments/vendor-ach-payout.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-money-bill-wave w-5 mr-2"></i>Vendor ACH Payout
+            <i class="fas fa-file-alt w-5 mr-2"></i>Vendor ACH Payout
         </a>
-        <a href="payments/payment-plan-agreement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-calendar-alt w-5 mr-2"></i>Payment Plan Agreement
-        </a>
-
         <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Tax</p>
         <a href="tax/form-941-quarterly.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-file-invoice-dollar w-5 mr-2"></i>Form 941 Quarterly
+            <i class="fas fa-file-alt w-5 mr-2"></i>Form 941 Quarterly
         </a>
         <a href="tax/ca-de9-quarterly.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-landmark w-5 mr-2"></i>CA DE 9 Quarterly
+            <i class="fas fa-file-alt w-5 mr-2"></i>CA DE 9 Quarterly
         </a>
         <a href="tax/property-tax-worksheet.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-home w-5 mr-2"></i>Property Tax Worksheet
+            <i class="fas fa-file-alt w-5 mr-2"></i>Property Tax Worksheet
         </a>
         <a href="tax/w2-1099-tracking.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
             <i class="fas fa-file-alt w-5 mr-2"></i>W-2 / 1099 Tracking
         </a>
-
         <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Compliance</p>
-        <a href="compliance/ab1482-exemption-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-balance-scale w-5 mr-2"></i>AB 1482 Exemption Notice
+        <a href="compliance/fair-housing-poster.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Fair Housing Poster
         </a>
-        <a href="compliance/la-rso-registration.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-city w-5 mr-2"></i>LA RSO Registration
+        <a href="compliance/reasonable-accommodation-request.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Reasonable Accommodation Request
+        </a>
+        <a href="compliance/screening-criteria-matrix.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Screening Criteria Matrix
         </a>
         <a href="compliance/lead-paint-disclosure.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-exclamation-circle w-5 mr-2"></i>Lead Paint Disclosure
+            <i class="fas fa-file-alt w-5 mr-2"></i>Lead-Based Paint Disclosure
+        </a>
+        <a href="compliance/bed-bug-disclosure.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Bed Bug History Disclosure
         </a>
         <a href="compliance/mold-disclosure.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-water w-5 mr-2"></i>Mold Disclosure
+            <i class="fas fa-file-alt w-5 mr-2"></i>Mold Disclosure
+        </a>
+        <a href="compliance/sex-offender-database-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Registered Sex Offender Database Notice
+        </a>
+        <a href="compliance/utility-responsibility-disclosure.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Utility Responsibility Disclosure
+        </a>
+        <a href="compliance/smoke-co-detector-acknowledgment.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Smoke / CO Detector Acknowledgment
         </a>
         <a href="compliance/notice-of-entry.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-key w-5 mr-2"></i>Notice of Entry
+            <i class="fas fa-file-alt w-5 mr-2"></i>24-Hour Right of Entry Notice
         </a>
-
+        <a href="compliance/proof-of-service.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Proof of Service (Posting & Mailing)
+        </a>
+        <a href="compliance/attorney-referral-form.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Attorney Referral Form (Unlawful Detainer)
+        </a>
+        <a href="compliance/sheriff-lockout-coordination.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Sheriff Lockout Coordination Form
+        </a>
+        <a href="compliance/subpoena-response-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Subpoena Response Log
+        </a>
+        <a href="compliance/incident-accident-report.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Incident / Accident Report
+        </a>
+        <a href="compliance/workplace-injury-report.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Workplace Injury Report (OSHA)
+        </a>
+        <a href="compliance/reasonable-accommodation-approval-denial.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Reasonable Accommodation Approval / Denial
+        </a>
+        <a href="compliance/rent-increase-justification-worksheet.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Rent Increase Justification Worksheet (AB 1482)
+        </a>
+        <a href="compliance/relocation-assistance-authorization.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Relocation Assistance Payment Authorization
+        </a>
+        <a href="compliance/data-breach-notification.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Data Breach Notification Template
+        </a>
+        <a href="compliance/la-rso-registration.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>LA RSO Registration
+        </a>
+        <a href="compliance/ab1482-exemption-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>AB 1482 Exemption Notice
+        </a>
+        <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Property Sale Compliance</p>
+        <a href="property-sale/transfer-disclosure-statement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Real Estate Transfer Disclosure Statement (TDS)
+        </a>
+        <a href="property-sale/natural-hazard-disclosure.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Natural Hazard Disclosure Statement
+        </a>
+        <a href="property-sale/rent-roll-tenancy-disclosure.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Rent Roll &amp; Tenancy Disclosure
+        </a>
+        <a href="property-sale/notice-of-sale-new-owner.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Notice to Tenants of Sale / New Ownership
+        </a>
+        <a href="property-sale/security-deposit-transfer-statement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Security Deposit Transfer Statement
+        </a>
+        <a href="property-sale/property-sale-compliance-checklist.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Property Sale Compliance Checklist
+        </a>
+        <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Ellis Act</p>
+        <a href="ellis-act/ellis-act-notice-withdraw.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Ellis Act Notice of Intent to Withdraw
+        </a>
+        <a href="ellis-act/ellis-act-tenant-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Ellis Act Notice to Tenants
+        </a>
+        <a href="ellis-act/ellis-act-relocation-assistance.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Ellis Act Relocation Assistance Authorization
+        </a>
+        <a href="ellis-act/ellis-act-compliance-checklist.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Ellis Act Compliance Checklist
+        </a>
+        <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Rent Control</p>
+        <a href="rent-control/rent-control-coverage-determination.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Rent Control Coverage Determination
+        </a>
+        <a href="rent-control/rso-rent-increase-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>LA RSO Rent Increase Notice
+        </a>
+        <a href="rent-control/rso-just-cause-termination-notice.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>LA RSO Just-Cause Termination Notice
+        </a>
+        <a href="rent-control/rent-control-compliance-checklist.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Rent Control Compliance Checklist
+        </a>
         <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">Management</p>
-        <a href="management/property-management-agreement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-handshake w-5 mr-2"></i>Property Management Agreement
-        </a>
         <a href="management/owner-monthly-statement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
-            <i class="fas fa-chart-line w-5 mr-2"></i>Owner Monthly Statement
+            <i class="fas fa-file-alt w-5 mr-2"></i>Monthly Owner Statement
+        </a>
+        <a href="management/trust-account-reconciliation.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Trust Account Reconciliation Sheet
+        </a>
+        <a href="management/owner-reserve-fund-request.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Owner Reserve Fund Request
+        </a>
+        <a href="management/cam-reconciliation.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>CAM (Common Area Maintenance) Reconciliation
+        </a>
+        <a href="management/annual-budget-proposal.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Annual Budget Proposal
+        </a>
+        <a href="management/mileage-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Mileage Log
+        </a>
+        <a href="management/petty-cash-voucher.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Petty Cash Voucher
+        </a>
+        <a href="management/on-call-duty-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>On-Call Duty Log
+        </a>
+        <a href="management/after-hours-emergency-call-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>After-Hours Emergency Call Log
+        </a>
+        <a href="management/manager-overtime-authorization.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Manager Overtime Authorization Form
+        </a>
+        <a href="management/property-condition-audit.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Property Condition Audit (Annual)
+        </a>
+        <a href="management/sop-acknowledgment-signoff.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>SOP Acknowledgment & Training Sign-off
+        </a>
+        <a href="management/property-management-agreement.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Property Management Agreement
+        </a>
+        <p class="px-3 py-2 mt-4 text-xs text-gray-500 uppercase tracking-wider">High-Value Systems</p>
+        <a href="compliance/security-access-control-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Security & Access Control Log
+        </a>
+        <a href="operations/energy-water-usage-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Energy & Water Usage Log
+        </a>
+        <a href="operations/pest-ipm-service-log.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>IPM Pest Service Log
+        </a>
+        <a href="compliance/insurance-claim-report.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Insurance Claim Report
+        </a>
+        <a href="compliance/cybersecurity-incident-report.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Cybersecurity Incident Report
+        </a>
+        <a href="management/business-continuity-checklist.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Business Continuity Checklist
+        </a>
+        <a href="management/tenant-satisfaction-survey.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Tenant Satisfaction Survey
+        </a>
+        <a href="management/kpi-performance-report.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>KPI & Performance Report
+        </a>
+        <a href="management/staff-training-plan.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Staff Training Plan
+        </a>
+        <a href="management/quality-assurance-audit.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Quality Assurance Audit
+        </a>
+        <a href="compliance/ada-accessibility-audit.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>ADA Accessibility Audit
+        </a>
+        <a href="operations/vendor-procurement-scorecard.html" class="sidebar-link block px-3 py-2 rounded-lg text-sm hover:bg-gold/10 text-gray-300 hover:text-gold transition">
+            <i class="fas fa-file-alt w-5 mr-2"></i>Vendor Procurement Scorecard
         </a>
     </nav>
 </aside>
-
-<!-- ============ MAIN CONTENT ============ -->
 <main class="library-main">
     <div class="no-print mb-8">
         <div class="flex items-center justify-between mb-6">
             <div>
                 <h1 class="text-4xl font-bold"><span class="gold-text">Document Library</span></h1>
-                <p class="text-gray-400 mt-2">36 California-compliant fillable forms • Click any form to view, fill, or print</p>
+                <p class="text-sm mt-2"><a href="../sop/index.html" class="text-gold hover:underline">Open SOP Binder</a></p>
+                <p class="text-gray-400 mt-2">139 California-compliant fillable forms • Click any form to view, fill, or print</p>
             </div>
-            <div class="flex space-x-3">
-                <button onclick="window.print()" class="px-4 py-2 gold-border text-gold rounded-lg hover:bg-gold/10 transition">
-                    <i class="fas fa-print mr-2"></i>Print All
-                </button>
-                <button class="px-4 py-2 gold-gradient text-dark-900 font-semibold rounded-lg hover:opacity-90 transition">
-                    <i class="fas fa-file-pdf mr-2"></i>Export PDF
-                </button>
-            </div>
-        </div>
-
-        <div class="flex flex-wrap gap-2 mb-6">
-            <button class="px-4 py-2 gold-gradient text-dark-900 rounded-full text-sm font-semibold">All (36)</button>
-            <button class="px-4 py-2 bg-dark-800 border border-gold/20 text-gray-300 rounded-full text-sm hover:border-gold transition">Employment (5)</button>
-            <button class="px-4 py-2 bg-dark-800 border border-gold/20 text-gray-300 rounded-full text-sm hover:border-gold transition">Tenant/Lease (12)</button>
-            <button class="px-4 py-2 bg-dark-800 border border-gold/20 text-gray-300 rounded-full text-sm hover:border-gold transition">Operations (3)</button>
-            <button class="px-4 py-2 bg-dark-800 border border-gold/20 text-gray-300 rounded-full text-sm hover:border-gold transition">Payments (5)</button>
-            <button class="px-4 py-2 bg-dark-800 border border-gold/20 text-gray-300 rounded-full text-sm hover:border-gold transition">Tax (4)</button>
-            <button class="px-4 py-2 bg-dark-800 border border-gold/20 text-gray-300 rounded-full text-sm hover:border-gold transition">Compliance (5)</button>
-            <button class="px-4 py-2 bg-dark-800 border border-gold/20 text-gray-300 rounded-full text-sm hover:border-gold transition">Management (2)</button>
         </div>
     </div>
-
-    <!-- Category sections with doc cards -->
     <section class="mb-10">
         <h2 class="text-2xl font-bold gold-text mb-4">Employment</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a class="doc-card" href="employment/manager-employment-agreement.html"><h3 class="font-semibold">Manager Employment Agreement</h3><p class="text-xs text-gray-400 mt-1">Form PG-EM-001</p></a>
-            <a class="doc-card" href="employment/lodging-credit-agreement.html"><h3 class="font-semibold">Lodging Credit Agreement</h3><p class="text-xs text-gray-400 mt-1">Form PG-LC-002</p></a>
-            <a class="doc-card" href="employment/meal-break-waiver.html"><h3 class="font-semibold">Meal Break Waiver</h3><p class="text-xs text-gray-400 mt-1">Form PG-MB-003</p></a>
-            <a class="doc-card" href="employment/pay-stub.html"><h3 class="font-semibold">Pay Stub (LC § 226)</h3><p class="text-xs text-gray-400 mt-1">Form PG-PS-004</p></a>
-            <a class="doc-card" href="employment/time-log.html"><h3 class="font-semibold">Time Log Sheet</h3><p class="text-xs text-gray-400 mt-1">Form PG-TL-005</p></a>
+            <a class="doc-card" href="employment/employee-handbook-acknowledgment.html"><h3 class="font-semibold">Employee Handbook Acknowledgment</h3><p class="text-xs text-gray-400 mt-1">Form PG-EH-004</p></a>
+            <a class="doc-card" href="employment/manager-employment-agreement.html"><h3 class="font-semibold">Resident Manager Employment Agreement</h3><p class="text-xs text-gray-400 mt-1">Form PG-EM-005</p></a>
+            <a class="doc-card" href="employment/lodging-credit-agreement.html"><h3 class="font-semibold">Lodging Credit Agreement (Wage Order 5)</h3><p class="text-xs text-gray-400 mt-1">Form PG-LC-006</p></a>
+            <a class="doc-card" href="employment/meal-break-waiver.html"><h3 class="font-semibold">Meal / Rest Break Waiver</h3><p class="text-xs text-gray-400 mt-1">Form PG-MB-007</p></a>
+            <a class="doc-card" href="employment/time-log.html"><h3 class="font-semibold">Time Log Sheet</h3><p class="text-xs text-gray-400 mt-1">Form PG-TL-008</p></a>
+            <a class="doc-card" href="employment/pay-stub.html"><h3 class="font-semibold">Itemized Pay Stub (LC 226)</h3><p class="text-xs text-gray-400 mt-1">Form PG-PS-009</p></a>
+            <a class="doc-card" href="employment/expense-reimbursement-request.html"><h3 class="font-semibold">Expense Reimbursement Request</h3><p class="text-xs text-gray-400 mt-1">Form PG-ER-010</p></a>
         </div>
     </section>
-
     <section class="mb-10">
         <h2 class="text-2xl font-bold gold-text mb-4">Tenant / Lease</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a class="doc-card" href="tenant-lease/residential-lease.html"><h3 class="font-semibold">Residential Lease</h3><p class="text-xs text-gray-400 mt-1">Form PG-RL-006</p></a>
-            <a class="doc-card" href="tenant-lease/rent-increase-notice.html"><h3 class="font-semibold">Rent Increase Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-RI-007</p></a>
-            <a class="doc-card" href="tenant-lease/three-day-notice.html"><h3 class="font-semibold">3-Day Notice to Pay</h3><p class="text-xs text-gray-400 mt-1">Form PG-N3-008</p></a>
-            <a class="doc-card" href="tenant-lease/termination-notice.html"><h3 class="font-semibold">30/60-Day Termination</h3><p class="text-xs text-gray-400 mt-1">Form PG-NT-009</p></a>
-            <a class="doc-card" href="tenant-lease/security-deposit-itemization.html"><h3 class="font-semibold">Security Deposit Itemization</h3><p class="text-xs text-gray-400 mt-1">Form PG-SD-010</p></a>
-            <a class="doc-card" href="tenant-lease/move-in-out-inspection.html"><h3 class="font-semibold">Move-In/Out Inspection</h3><p class="text-xs text-gray-400 mt-1">Form PG-IN-011</p></a>
-            <a class="doc-card" href="tenant-lease/rental-application.html"><h3 class="font-semibold">Rental Application</h3><p class="text-xs text-gray-400 mt-1">Form PG-RA-012</p></a>
-            <a class="doc-card" href="tenant-lease/late-rent-notice.html"><h3 class="font-semibold">Late Rent Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-LR-026</p></a>
-            <a class="doc-card" href="tenant-lease/notice-to-vacate.html"><h3 class="font-semibold">Notice to Vacate</h3><p class="text-xs text-gray-400 mt-1">Form PG-NV-027</p></a>
-            <a class="doc-card" href="tenant-lease/pet-addendum.html"><h3 class="font-semibold">Pet Addendum</h3><p class="text-xs text-gray-400 mt-1">Form PG-PA-028</p></a>
-            <a class="doc-card" href="tenant-lease/lease-renewal.html"><h3 class="font-semibold">Lease Renewal</h3><p class="text-xs text-gray-400 mt-1">Form PG-LRNL-032</p></a>
-            <a class="doc-card" href="tenant-lease/move-out-checklist.html"><h3 class="font-semibold">Move-Out Checklist</h3><p class="text-xs text-gray-400 mt-1">Form PG-MOC-033</p></a>
+            <a class="doc-card" href="tenant-lease/listing-agreement.html"><h3 class="font-semibold">Listing Agreement</h3><p class="text-xs text-gray-400 mt-1">Form PG-LA-011</p></a>
+            <a class="doc-card" href="tenant-lease/showing-log.html"><h3 class="font-semibold">Showing Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-SL-012</p></a>
+            <a class="doc-card" href="tenant-lease/open-house-sign-in.html"><h3 class="font-semibold">Open House Sign-In</h3><p class="text-xs text-gray-400 mt-1">Form PG-OH-013</p></a>
+            <a class="doc-card" href="tenant-lease/rental-application.html"><h3 class="font-semibold">Rental Application</h3><p class="text-xs text-gray-400 mt-1">Form PG-RA-014</p></a>
+            <a class="doc-card" href="tenant-lease/application-fee-receipt.html"><h3 class="font-semibold">Application Fee Receipt</h3><p class="text-xs text-gray-400 mt-1">Form PG-AF-015</p></a>
+            <a class="doc-card" href="tenant-lease/income-verification-form.html"><h3 class="font-semibold">Income Verification Form</h3><p class="text-xs text-gray-400 mt-1">Form PG-IV-016</p></a>
+            <a class="doc-card" href="tenant-lease/landlord-reference-check.html"><h3 class="font-semibold">Landlord Reference Check</h3><p class="text-xs text-gray-400 mt-1">Form PG-LRC-017</p></a>
+            <a class="doc-card" href="tenant-lease/adverse-action-notice.html"><h3 class="font-semibold">Adverse Action Notice (Denial)</h3><p class="text-xs text-gray-400 mt-1">Form PG-AA-018</p></a>
+            <a class="doc-card" href="tenant-lease/residential-lease.html"><h3 class="font-semibold">Lease Agreement (Residential)</h3><p class="text-xs text-gray-400 mt-1">Form PG-RL-019</p></a>
+            <a class="doc-card" href="tenant-lease/commercial-lease.html"><h3 class="font-semibold">Lease Agreement (Commercial)</h3><p class="text-xs text-gray-400 mt-1">Form PG-CL-020</p></a>
+            <a class="doc-card" href="tenant-lease/roommate-agreement.html"><h3 class="font-semibold">Roommate / Joint Tenant Agreement</h3><p class="text-xs text-gray-400 mt-1">Form PG-RM-021</p></a>
+            <a class="doc-card" href="tenant-lease/pet-addendum.html"><h3 class="font-semibold">Pet Agreement & Addendum</h3><p class="text-xs text-gray-400 mt-1">Form PG-PA-022</p></a>
+            <a class="doc-card" href="tenant-lease/parking-space-assignment.html"><h3 class="font-semibold">Parking Space Assignment</h3><p class="text-xs text-gray-400 mt-1">Form PG-PK-023</p></a>
+            <a class="doc-card" href="tenant-lease/storage-unit-addendum.html"><h3 class="font-semibold">Storage Unit Addendum</h3><p class="text-xs text-gray-400 mt-1">Form PG-SU-024</p></a>
+            <a class="doc-card" href="tenant-lease/move-in-welcome-packet.html"><h3 class="font-semibold">Move-In Welcome Packet</h3><p class="text-xs text-gray-400 mt-1">Form PG-MWP-025</p></a>
+            <a class="doc-card" href="tenant-lease/pre-occupancy-inspection-report.html"><h3 class="font-semibold">Pre-Occupancy Inspection Report</h3><p class="text-xs text-gray-400 mt-1">Form PG-PO-031</p></a>
+            <a class="doc-card" href="tenant-lease/move-in-photo-log.html"><h3 class="font-semibold">Move-In Photo Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-MIP-032</p></a>
+            <a class="doc-card" href="tenant-lease/keys-access-device-receipt.html"><h3 class="font-semibold">Keys & Access Device Receipt</h3><p class="text-xs text-gray-400 mt-1">Form PG-KR-033</p></a>
+            <a class="doc-card" href="tenant-lease/garage-door-opener-receipt.html"><h3 class="font-semibold">Garage Door Opener Receipt</h3><p class="text-xs text-gray-400 mt-1">Form PG-GD-034</p></a>
+            <a class="doc-card" href="tenant-lease/late-rent-notice.html"><h3 class="font-semibold">Late Rent Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-LR-052</p></a>
+            <a class="doc-card" href="tenant-lease/tenant-complaint-log.html"><h3 class="font-semibold">Tenant Complaint Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-TC-066</p></a>
+            <a class="doc-card" href="tenant-lease/lease-violation-warning.html"><h3 class="font-semibold">Lease Violation Warning (1st Offense)</h3><p class="text-xs text-gray-400 mt-1">Form PG-LV-067</p></a>
+            <a class="doc-card" href="tenant-lease/three-day-notice-cure-or-quit.html"><h3 class="font-semibold">3-Day Notice to Cure or Quit (Violation)</h3><p class="text-xs text-gray-400 mt-1">Form PG-3C-068</p></a>
+            <a class="doc-card" href="tenant-lease/three-day-notice.html"><h3 class="font-semibold">3-Day Notice to Pay Rent or Quit</h3><p class="text-xs text-gray-400 mt-1">Form PG-3P-069</p></a>
+            <a class="doc-card" href="tenant-lease/notice-change-in-terms.html"><h3 class="font-semibold">30-Day Notice of Change in Terms</h3><p class="text-xs text-gray-400 mt-1">Form PG-CT-070</p></a>
+            <a class="doc-card" href="tenant-lease/termination-notice.html"><h3 class="font-semibold">30-Day Notice to Vacate (<1 yr tenancy)</h3><p class="text-xs text-gray-400 mt-1">Form PG-30-071</p></a>
+            <a class="doc-card" href="tenant-lease/noise-disturbance-warning.html"><h3 class="font-semibold">Noise Disturbance Warning</h3><p class="text-xs text-gray-400 mt-1">Form PG-ND-074</p></a>
+            <a class="doc-card" href="tenant-lease/unauthorized-occupant-pet-notice.html"><h3 class="font-semibold">Unauthorized Occupant / Pet Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-UO-075</p></a>
+            <a class="doc-card" href="tenant-lease/notice-to-vacate.html"><h3 class="font-semibold">Notice to Vacate (Tenant)</h3><p class="text-xs text-gray-400 mt-1">Form PG-NV-076</p></a>
+            <a class="doc-card" href="tenant-lease/pre-move-out-inspection-offer.html"><h3 class="font-semibold">Pre-Move-Out Inspection Offer (CA 1950.5)</h3><p class="text-xs text-gray-400 mt-1">Form PG-PMO-077</p></a>
+            <a class="doc-card" href="tenant-lease/final-move-out-inspection-report.html"><h3 class="font-semibold">Final Move-Out Inspection Report</h3><p class="text-xs text-gray-400 mt-1">Form PG-FMI-078</p></a>
+            <a class="doc-card" href="tenant-lease/security-deposit-itemization.html"><h3 class="font-semibold">Security Deposit Itemized Disposition Statement</h3><p class="text-xs text-gray-400 mt-1">Form PG-SD-079</p></a>
+            <a class="doc-card" href="tenant-lease/forwarding-address-confirmation.html"><h3 class="font-semibold">Forwarding Address Confirmation</h3><p class="text-xs text-gray-400 mt-1">Form PG-FA-080</p></a>
+            <a class="doc-card" href="tenant-lease/key-return-walkthrough.html"><h3 class="font-semibold">Key Return & Final Walkthrough Sign-off</h3><p class="text-xs text-gray-400 mt-1">Form PG-KW-081</p></a>
+            <a class="doc-card" href="tenant-lease/abandoned-property-notice.html"><h3 class="font-semibold">Abandoned Property Notice (CA 1980)</h3><p class="text-xs text-gray-400 mt-1">Form PG-AP-082</p></a>
+            <a class="doc-card" href="tenant-lease/abandoned-property-inventory.html"><h3 class="font-semibold">Storage of Abandoned Property Inventory</h3><p class="text-xs text-gray-400 mt-1">Form PG-API-083</p></a>
+            <a class="doc-card" href="tenant-lease/abandoned-property-disposal.html"><h3 class="font-semibold">Disposal of Abandoned Property Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-APD-084</p></a>
+            <a class="doc-card" href="tenant-lease/lease-renewal.html"><h3 class="font-semibold">Lease Renewal Offer</h3><p class="text-xs text-gray-400 mt-1">Form PG-LRO-085</p></a>
         </div>
     </section>
-
     <section class="mb-10">
         <h2 class="text-2xl font-bold gold-text mb-4">Operations</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a class="doc-card" href="operations/work-order.html"><h3 class="font-semibold">Work Order</h3><p class="text-xs text-gray-400 mt-1">Form PG-WO-013</p></a>
-            <a class="doc-card" href="operations/vendor-coi-verification.html"><h3 class="font-semibold">Vendor COI Verification</h3><p class="text-xs text-gray-400 mt-1">Form PG-COI-014</p></a>
-            <a class="doc-card" href="operations/payment-receipt.html"><h3 class="font-semibold">Payment Receipt</h3><p class="text-xs text-gray-400 mt-1">Form PG-RC-015</p></a>
+            <a class="doc-card" href="operations/maintenance-request-form.html"><h3 class="font-semibold">Maintenance Request Form</h3><p class="text-xs text-gray-400 mt-1">Form PG-MR-036</p></a>
+            <a class="doc-card" href="operations/work-order.html"><h3 class="font-semibold">Work Order (In-House)</h3><p class="text-xs text-gray-400 mt-1">Form PG-WO-037</p></a>
+            <a class="doc-card" href="operations/vendor-work-order.html"><h3 class="font-semibold">Vendor Work Order</h3><p class="text-xs text-gray-400 mt-1">Form PG-VW-038</p></a>
+            <a class="doc-card" href="operations/emergency-maintenance-authorization.html"><h3 class="font-semibold">Emergency Maintenance Authorization</h3><p class="text-xs text-gray-400 mt-1">Form PG-EM-040</p></a>
+            <a class="doc-card" href="operations/preventive-maintenance-checklist.html"><h3 class="font-semibold">Preventive Maintenance Checklist (Quarterly)</h3><p class="text-xs text-gray-400 mt-1">Form PG-PM-041</p></a>
+            <a class="doc-card" href="operations/vendor-application.html"><h3 class="font-semibold">Vendor Application</h3><p class="text-xs text-gray-400 mt-1">Form PG-VA-042</p></a>
+            <a class="doc-card" href="operations/vendor-w9.html"><h3 class="font-semibold">Vendor W-9</h3><p class="text-xs text-gray-400 mt-1">Form PG-W9-043</p></a>
+            <a class="doc-card" href="operations/vendor-coi-verification.html"><h3 class="font-semibold">COI Verification Checklist</h3><p class="text-xs text-gray-400 mt-1">Form PG-COI-044</p></a>
+            <a class="doc-card" href="operations/vendor-performance-evaluation.html"><h3 class="font-semibold">Vendor Performance Evaluation</h3><p class="text-xs text-gray-400 mt-1">Form PG-VP-045</p></a>
+            <a class="doc-card" href="operations/capital-improvement-request.html"><h3 class="font-semibold">Capital Improvement Request</h3><p class="text-xs text-gray-400 mt-1">Form PG-CI-046</p></a>
+            <a class="doc-card" href="operations/unit-turnover-checklist.html"><h3 class="font-semibold">Unit Turnover Checklist</h3><p class="text-xs text-gray-400 mt-1">Form PG-UT-047</p></a>
+            <a class="doc-card" href="operations/pool-spa-service-log.html"><h3 class="font-semibold">Pool / Spa Service Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-PS-048</p></a>
+            <a class="doc-card" href="operations/elevator-maintenance-log.html"><h3 class="font-semibold">Elevator Maintenance Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-EL-049</p></a>
+            <a class="doc-card" href="operations/landscape-service-log.html"><h3 class="font-semibold">Landscape Service Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-LS-050</p></a>
+            <a class="doc-card" href="operations/payment-receipt.html"><h3 class="font-semibold">Rent Receipt</h3><p class="text-xs text-gray-400 mt-1">Form PG-RR-051</p></a>
         </div>
     </section>
-
     <section class="mb-10">
         <h2 class="text-2xl font-bold gold-text mb-4">Payments</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a class="doc-card" href="payments/ach-payment-authorization.html"><h3 class="font-semibold">ACH Payment Authorization</h3><p class="text-xs text-gray-400 mt-1">Form PG-ACH-016</p></a>
+            <a class="doc-card" href="payments/payment-plan-agreement.html"><h3 class="font-semibold">Payment Plan Agreement</h3><p class="text-xs text-gray-400 mt-1">Form PG-PPA-053</p></a>
+            <a class="doc-card" href="payments/nsf-check-notice.html"><h3 class="font-semibold">NSF Check Notice & Fee</h3><p class="text-xs text-gray-400 mt-1">Form PG-NSF-054</p></a>
+            <a class="doc-card" href="payments/vendor-invoice-payment-request.html"><h3 class="font-semibold">Vendor Invoice Payment Request</h3><p class="text-xs text-gray-400 mt-1">Form PG-VI-057</p></a>
+            <a class="doc-card" href="payments/refund-request-form.html"><h3 class="font-semibold">Refund Request Form</h3><p class="text-xs text-gray-400 mt-1">Form PG-RF-063</p></a>
+            <a class="doc-card" href="payments/ach-payment-authorization.html"><h3 class="font-semibold">ACH Authorization Form</h3><p class="text-xs text-gray-400 mt-1">Form PG-ACH-064</p></a>
+            <a class="doc-card" href="payments/card-payment-authorization.html"><h3 class="font-semibold">Credit Card Payment Authorization</h3><p class="text-xs text-gray-400 mt-1">Form PG-CP-065</p></a>
             <a class="doc-card" href="payments/wire-transfer-request.html"><h3 class="font-semibold">Wire Transfer Request</h3><p class="text-xs text-gray-400 mt-1">Form PG-WR-017</p></a>
-            <a class="doc-card" href="payments/card-payment-authorization.html"><h3 class="font-semibold">Card Payment Authorization</h3><p class="text-xs text-gray-400 mt-1">Form PG-CP-018</p></a>
             <a class="doc-card" href="payments/vendor-ach-payout.html"><h3 class="font-semibold">Vendor ACH Payout</h3><p class="text-xs text-gray-400 mt-1">Form PG-VP-019</p></a>
-            <a class="doc-card" href="payments/payment-plan-agreement.html"><h3 class="font-semibold">Payment Plan Agreement</h3><p class="text-xs text-gray-400 mt-1">Form PG-PPA-036</p></a>
         </div>
     </section>
-
     <section class="mb-10">
         <h2 class="text-2xl font-bold gold-text mb-4">Tax</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -284,27 +548,97 @@
             <a class="doc-card" href="tax/w2-1099-tracking.html"><h3 class="font-semibold">W-2 / 1099 Tracking</h3><p class="text-xs text-gray-400 mt-1">Form PG-W2-023</p></a>
         </div>
     </section>
-
     <section class="mb-10">
         <h2 class="text-2xl font-bold gold-text mb-4">Compliance</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a class="doc-card" href="compliance/ab1482-exemption-notice.html"><h3 class="font-semibold">AB 1482 Exemption Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-AB-024</p></a>
+            <a class="doc-card" href="compliance/fair-housing-poster.html"><h3 class="font-semibold">Fair Housing Poster</h3><p class="text-xs text-gray-400 mt-1">Form PG-FH-001</p></a>
+            <a class="doc-card" href="compliance/reasonable-accommodation-request.html"><h3 class="font-semibold">Reasonable Accommodation Request</h3><p class="text-xs text-gray-400 mt-1">Form PG-RA-002</p></a>
+            <a class="doc-card" href="compliance/screening-criteria-matrix.html"><h3 class="font-semibold">Screening Criteria Matrix</h3><p class="text-xs text-gray-400 mt-1">Form PG-SC-003</p></a>
+            <a class="doc-card" href="compliance/lead-paint-disclosure.html"><h3 class="font-semibold">Lead-Based Paint Disclosure</h3><p class="text-xs text-gray-400 mt-1">Form PG-LP-026</p></a>
+            <a class="doc-card" href="compliance/bed-bug-disclosure.html"><h3 class="font-semibold">Bed Bug History Disclosure</h3><p class="text-xs text-gray-400 mt-1">Form PG-BB-027</p></a>
+            <a class="doc-card" href="compliance/mold-disclosure.html"><h3 class="font-semibold">Mold Disclosure</h3><p class="text-xs text-gray-400 mt-1">Form PG-MD-028</p></a>
+            <a class="doc-card" href="compliance/sex-offender-database-notice.html"><h3 class="font-semibold">Registered Sex Offender Database Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-SO-029</p></a>
+            <a class="doc-card" href="compliance/utility-responsibility-disclosure.html"><h3 class="font-semibold">Utility Responsibility Disclosure</h3><p class="text-xs text-gray-400 mt-1">Form PG-UR-030</p></a>
+            <a class="doc-card" href="compliance/smoke-co-detector-acknowledgment.html"><h3 class="font-semibold">Smoke / CO Detector Acknowledgment</h3><p class="text-xs text-gray-400 mt-1">Form PG-SC-035</p></a>
+            <a class="doc-card" href="compliance/notice-of-entry.html"><h3 class="font-semibold">24-Hour Right of Entry Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-RE-039</p></a>
+            <a class="doc-card" href="compliance/proof-of-service.html"><h3 class="font-semibold">Proof of Service (Posting & Mailing)</h3><p class="text-xs text-gray-400 mt-1">Form PG-PSV-086</p></a>
+            <a class="doc-card" href="compliance/attorney-referral-form.html"><h3 class="font-semibold">Attorney Referral Form (Unlawful Detainer)</h3><p class="text-xs text-gray-400 mt-1">Form PG-AR-087</p></a>
+            <a class="doc-card" href="compliance/sheriff-lockout-coordination.html"><h3 class="font-semibold">Sheriff Lockout Coordination Form</h3><p class="text-xs text-gray-400 mt-1">Form PG-SL-088</p></a>
+            <a class="doc-card" href="compliance/subpoena-response-log.html"><h3 class="font-semibold">Subpoena Response Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-SUB-089</p></a>
+            <a class="doc-card" href="compliance/incident-accident-report.html"><h3 class="font-semibold">Incident / Accident Report</h3><p class="text-xs text-gray-400 mt-1">Form PG-INC-090</p></a>
+            <a class="doc-card" href="compliance/workplace-injury-report.html"><h3 class="font-semibold">Workplace Injury Report (OSHA)</h3><p class="text-xs text-gray-400 mt-1">Form PG-WI-091</p></a>
+            <a class="doc-card" href="compliance/reasonable-accommodation-approval-denial.html"><h3 class="font-semibold">Reasonable Accommodation Approval / Denial</h3><p class="text-xs text-gray-400 mt-1">Form PG-RAD-092</p></a>
+            <a class="doc-card" href="compliance/rent-increase-justification-worksheet.html"><h3 class="font-semibold">Rent Increase Justification Worksheet (AB 1482)</h3><p class="text-xs text-gray-400 mt-1">Form PG-RIJ-093</p></a>
+            <a class="doc-card" href="compliance/relocation-assistance-authorization.html"><h3 class="font-semibold">Relocation Assistance Payment Authorization</h3><p class="text-xs text-gray-400 mt-1">Form PG-RLA-094</p></a>
+            <a class="doc-card" href="compliance/data-breach-notification.html"><h3 class="font-semibold">Data Breach Notification Template</h3><p class="text-xs text-gray-400 mt-1">Form PG-DB-095</p></a>
             <a class="doc-card" href="compliance/la-rso-registration.html"><h3 class="font-semibold">LA RSO Registration</h3><p class="text-xs text-gray-400 mt-1">Form PG-RSO-025</p></a>
-            <a class="doc-card" href="compliance/lead-paint-disclosure.html"><h3 class="font-semibold">Lead Paint Disclosure</h3><p class="text-xs text-gray-400 mt-1">Form PG-LP-029</p></a>
-            <a class="doc-card" href="compliance/mold-disclosure.html"><h3 class="font-semibold">Mold Disclosure</h3><p class="text-xs text-gray-400 mt-1">Form PG-MD-030</p></a>
-            <a class="doc-card" href="compliance/notice-of-entry.html"><h3 class="font-semibold">Notice of Entry</h3><p class="text-xs text-gray-400 mt-1">Form PG-NE-031</p></a>
+            <a class="doc-card" href="compliance/ab1482-exemption-notice.html"><h3 class="font-semibold">AB 1482 Exemption Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-AB-024</p></a>
         </div>
     </section>
-
     <section class="mb-10">
         <h2 class="text-2xl font-bold gold-text mb-4">Management</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a class="doc-card" href="management/owner-monthly-statement.html"><h3 class="font-semibold">Monthly Owner Statement</h3><p class="text-xs text-gray-400 mt-1">Form PG-OMS-055</p></a>
+            <a class="doc-card" href="management/trust-account-reconciliation.html"><h3 class="font-semibold">Trust Account Reconciliation Sheet</h3><p class="text-xs text-gray-400 mt-1">Form PG-TR-056</p></a>
+            <a class="doc-card" href="management/owner-reserve-fund-request.html"><h3 class="font-semibold">Owner Reserve Fund Request</h3><p class="text-xs text-gray-400 mt-1">Form PG-OR-058</p></a>
+            <a class="doc-card" href="management/cam-reconciliation.html"><h3 class="font-semibold">CAM (Common Area Maintenance) Reconciliation</h3><p class="text-xs text-gray-400 mt-1">Form PG-CAM-059</p></a>
+            <a class="doc-card" href="management/annual-budget-proposal.html"><h3 class="font-semibold">Annual Budget Proposal</h3><p class="text-xs text-gray-400 mt-1">Form PG-AB-060</p></a>
+            <a class="doc-card" href="management/mileage-log.html"><h3 class="font-semibold">Mileage Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-ML-061</p></a>
+            <a class="doc-card" href="management/petty-cash-voucher.html"><h3 class="font-semibold">Petty Cash Voucher</h3><p class="text-xs text-gray-400 mt-1">Form PG-PC-062</p></a>
+            <a class="doc-card" href="management/on-call-duty-log.html"><h3 class="font-semibold">On-Call Duty Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-OC-096</p></a>
+            <a class="doc-card" href="management/after-hours-emergency-call-log.html"><h3 class="font-semibold">After-Hours Emergency Call Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-AH-097</p></a>
+            <a class="doc-card" href="management/manager-overtime-authorization.html"><h3 class="font-semibold">Manager Overtime Authorization Form</h3><p class="text-xs text-gray-400 mt-1">Form PG-MO-098</p></a>
+            <a class="doc-card" href="management/property-condition-audit.html"><h3 class="font-semibold">Property Condition Audit (Annual)</h3><p class="text-xs text-gray-400 mt-1">Form PG-PCA-099</p></a>
+            <a class="doc-card" href="management/sop-acknowledgment-signoff.html"><h3 class="font-semibold">SOP Acknowledgment & Training Sign-off</h3><p class="text-xs text-gray-400 mt-1">Form PG-SOP-100</p></a>
             <a class="doc-card" href="management/property-management-agreement.html"><h3 class="font-semibold">Property Management Agreement</h3><p class="text-xs text-gray-400 mt-1">Form PG-PMA-034</p></a>
-            <a class="doc-card" href="management/owner-monthly-statement.html"><h3 class="font-semibold">Owner Monthly Statement</h3><p class="text-xs text-gray-400 mt-1">Form PG-OMS-035</p></a>
+        </div>
+    <section class="mb-10">
+        <h2 class="text-2xl font-bold gold-text mb-4">Property Sale Compliance</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a class="doc-card" href="property-sale/transfer-disclosure-statement.html"><h3 class="font-semibold">Real Estate Transfer Disclosure Statement (TDS)</h3><p class="text-xs text-gray-400 mt-1">Form PG-TDS-113</p></a>
+            <a class="doc-card" href="property-sale/natural-hazard-disclosure.html"><h3 class="font-semibold">Natural Hazard Disclosure Statement</h3><p class="text-xs text-gray-400 mt-1">Form PG-NHD-114</p></a>
+            <a class="doc-card" href="property-sale/rent-roll-tenancy-disclosure.html"><h3 class="font-semibold">Rent Roll &amp; Tenancy Disclosure</h3><p class="text-xs text-gray-400 mt-1">Form PG-RRD-115</p></a>
+            <a class="doc-card" href="property-sale/notice-of-sale-new-owner.html"><h3 class="font-semibold">Notice to Tenants of Sale / New Ownership</h3><p class="text-xs text-gray-400 mt-1">Form PG-NSO-116</p></a>
+            <a class="doc-card" href="property-sale/security-deposit-transfer-statement.html"><h3 class="font-semibold">Security Deposit Transfer Statement</h3><p class="text-xs text-gray-400 mt-1">Form PG-SDT-117</p></a>
+            <a class="doc-card" href="property-sale/property-sale-compliance-checklist.html"><h3 class="font-semibold">Property Sale Compliance Checklist</h3><p class="text-xs text-gray-400 mt-1">Form PG-SCC-118</p></a>
+        </div>
+    </section>
+    <section class="mb-10">
+        <h2 class="text-2xl font-bold gold-text mb-4">Ellis Act</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a class="doc-card" href="ellis-act/ellis-act-notice-withdraw.html"><h3 class="font-semibold">Ellis Act Notice of Intent to Withdraw</h3><p class="text-xs text-gray-400 mt-1">Form PG-EL-119</p></a>
+            <a class="doc-card" href="ellis-act/ellis-act-tenant-notice.html"><h3 class="font-semibold">Ellis Act Notice to Tenants</h3><p class="text-xs text-gray-400 mt-1">Form PG-EL-120</p></a>
+            <a class="doc-card" href="ellis-act/ellis-act-relocation-assistance.html"><h3 class="font-semibold">Ellis Act Relocation Assistance Authorization</h3><p class="text-xs text-gray-400 mt-1">Form PG-EL-121</p></a>
+            <a class="doc-card" href="ellis-act/ellis-act-compliance-checklist.html"><h3 class="font-semibold">Ellis Act Compliance Checklist</h3><p class="text-xs text-gray-400 mt-1">Form PG-EL-122</p></a>
+        </div>
+    </section>
+    <section class="mb-10">
+        <h2 class="text-2xl font-bold gold-text mb-4">Rent Control</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a class="doc-card" href="rent-control/rent-control-coverage-determination.html"><h3 class="font-semibold">Rent Control Coverage Determination</h3><p class="text-xs text-gray-400 mt-1">Form PG-RC-123</p></a>
+            <a class="doc-card" href="rent-control/rso-rent-increase-notice.html"><h3 class="font-semibold">LA RSO Rent Increase Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-RC-124</p></a>
+            <a class="doc-card" href="rent-control/rso-just-cause-termination-notice.html"><h3 class="font-semibold">LA RSO Just-Cause Termination Notice</h3><p class="text-xs text-gray-400 mt-1">Form PG-RC-125</p></a>
+            <a class="doc-card" href="rent-control/rent-control-compliance-checklist.html"><h3 class="font-semibold">Rent Control Compliance Checklist</h3><p class="text-xs text-gray-400 mt-1">Form PG-RC-126</p></a>
+        </div>
+    </section>
+    <section class="mb-10">
+        <h2 class="text-2xl font-bold gold-text mb-4">High-Value Systems</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a class="doc-card" href="compliance/security-access-control-log.html"><h3 class="font-semibold">Security & Access Control Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-SAC-101</p></a>
+            <a class="doc-card" href="operations/energy-water-usage-log.html"><h3 class="font-semibold">Energy & Water Usage Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-EW-102</p></a>
+            <a class="doc-card" href="operations/pest-ipm-service-log.html"><h3 class="font-semibold">IPM Pest Service Log</h3><p class="text-xs text-gray-400 mt-1">Form PG-IPM-103</p></a>
+            <a class="doc-card" href="compliance/insurance-claim-report.html"><h3 class="font-semibold">Insurance Claim Report</h3><p class="text-xs text-gray-400 mt-1">Form PG-IC-104</p></a>
+            <a class="doc-card" href="compliance/cybersecurity-incident-report.html"><h3 class="font-semibold">Cybersecurity Incident Report</h3><p class="text-xs text-gray-400 mt-1">Form PG-CS-105</p></a>
+            <a class="doc-card" href="management/business-continuity-checklist.html"><h3 class="font-semibold">Business Continuity Checklist</h3><p class="text-xs text-gray-400 mt-1">Form PG-BC-106</p></a>
+            <a class="doc-card" href="management/tenant-satisfaction-survey.html"><h3 class="font-semibold">Tenant Satisfaction Survey</h3><p class="text-xs text-gray-400 mt-1">Form PG-TS-107</p></a>
+            <a class="doc-card" href="management/kpi-performance-report.html"><h3 class="font-semibold">KPI & Performance Report</h3><p class="text-xs text-gray-400 mt-1">Form PG-KPI-108</p></a>
+            <a class="doc-card" href="management/staff-training-plan.html"><h3 class="font-semibold">Staff Training Plan</h3><p class="text-xs text-gray-400 mt-1">Form PG-ST-109</p></a>
+            <a class="doc-card" href="management/quality-assurance-audit.html"><h3 class="font-semibold">Quality Assurance Audit</h3><p class="text-xs text-gray-400 mt-1">Form PG-QA-110</p></a>
+            <a class="doc-card" href="compliance/ada-accessibility-audit.html"><h3 class="font-semibold">ADA Accessibility Audit</h3><p class="text-xs text-gray-400 mt-1">Form PG-ADA-111</p></a>
+            <a class="doc-card" href="operations/vendor-procurement-scorecard.html"><h3 class="font-semibold">Vendor Procurement Scorecard</h3><p class="text-xs text-gray-400 mt-1">Form PG-RFP-112</p></a>
         </div>
     </section>
 </main>
-
 <script src="../js/library/library.js"></script>
 </body>
 </html>

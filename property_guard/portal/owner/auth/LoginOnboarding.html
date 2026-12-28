@@ -1,0 +1,700 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Portal: Login &amp; Onboarding — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-mid': '#1A1A1A',
+        'navy-deep': '#0A0A0A',
+        'gold-light': '#F4E4C1',
+        'gold-dark': '#B8941F',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#3755C3',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#00171F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-surface': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#2A2412',
+        'dark-on-primary-container': '#F4E4C1',
+        'dark-secondary': '#F4E4C1',
+        'dark-on-secondary': '#1A1608',
+        'dark-tertiary': '#81D1F0',
+        'dark-on-tertiary': '#003544',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#0D3B22',
+        'dark-on-success-container': '#BBF7D0',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#2E1A00',
+        'dark-warning-container': '#452800',
+        'dark-on-warning-container': '#FDE68A',
+        'dark-surface': '#0A0A0A',
+        'dark-surface-container-lowest': '#1A1A1A',
+        'dark-surface-container-low': '#222222',
+        'dark-surface-container': '#2A2A2A',
+        'dark-surface-container-high': '#3A3A3A',
+        'dark-on-surface': '#F5F4F6',
+        'dark-on-surface-variant': '#B8B8C2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#3A3A3E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'error-shake': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'error-shake': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'error-shake': 'cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pg-shake {
+      0%, 100% { transform: translateX(0); }
+      15%, 45%, 75% { transform: translateX(-6px); }
+      30%, 60%, 90% { transform: translateX(6px); }
+    }
+    .animate-pg-shake {
+      animation: pg-shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    @keyframes pg-progress {
+      0% { transform: scaleX(0.08); }
+      100% { transform: scaleX(1); }
+    }
+    .animate-pg-progress {
+      transform-origin: left center;
+      animation: pg-progress 1800ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/css/portal-shell.css">
+  <script src="../../assets/js/portal-shell.js" defer></script>
+</head>
+<body class="min-h-[884px] bg-gradient-to-b from-navy-mid to-navy-deep font-body text-dark-on-surface antialiased pg-has-sidebar" data-stitch-vh="min-h-[884px]===min-h-screen" data-pg-page="owner/auth/LoginOnboarding.html">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="../dashboard/MainDashboard.html">PropertyGuard <span>Owner Portal</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Owner Portal navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="../dashboard/MainDashboard.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Owner Portal</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Overview</span>
+          <a class="pg-nav-link" href="../dashboard/MainDashboard.html">Dashboard</a>
+          <a class="pg-nav-link" href="../dashboard/MainDashboardDesktop.html">Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../oversight/ManagerOversightDetail.html">Manager Oversight</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Properties</span>
+          <a class="pg-nav-link" href="../properties/PropertiesList.html">Properties</a>
+          <a class="pg-nav-link" href="../properties/PropertyDetail.html">Property Detail</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Finance</span>
+          <a class="pg-nav-link" href="../payments/PaymentsVendorsDesktop.html">Payments &amp; Vendors</a>
+          <a class="pg-nav-link" href="../payments/VendorOrdersAutopay.html">Vendor Orders &amp; Autopay</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApproval.html">Payroll Approval</a>
+          <a class="pg-nav-link" href="../payroll/PayrollApprovalTimesheetReview.html">Timesheet Review</a>
+          <a class="pg-nav-link" href="../finance/FinancialReports.html">Financial Reports</a>
+          <a class="pg-nav-link" href="../finance/CapitalTracker.html">Capital Tracker</a>
+          <a class="pg-nav-link" href="../finance/CpaTaxCenter.html">CPA Tax Center</a>
+          <a class="pg-nav-link" href="../finance/PlWorksheet.html">P&amp;L Worksheet</a>
+          <a class="pg-nav-link" href="../finance/LiabilityTriggerTracker.html">Liability Tracker</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Compliance</span>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboard.html">Compliance Dashboard</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceDashboardDesktop.html">Compliance Dashboard (Desktop)</a>
+          <a class="pg-nav-link" href="../compliance/ComplianceAlertResolution.html">Alert Resolution</a>
+          <a class="pg-nav-link" href="../compliance/SaleRentControlForms.html">Sale &amp; Rent Control Forms</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Documents</span>
+          <a class="pg-nav-link" href="../documents/DocumentVaultFilingUpload.html">Document Vault</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared &amp; Admin</span>
+          <a class="pg-nav-link" href="../../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+          <a class="pg-nav-link" href="../../admin/operations/OperationsHubDesktop.html">Calendar &amp; Chat</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public &amp; Design</span>
+          <a class="pg-nav-link" href="../../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+          <a class="pg-nav-link" href="../../design-system/FormComponentsLibrary.html">Form Components</a>
+          <a class="pg-nav-link" href="../../design-system/EmptyErrorStates.html">Empty &amp; Error States</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Account</span>
+          <a class="pg-nav-link is-active" href="../auth/LoginOnboarding.html" aria-current="page">Owner Login &amp; Onboarding</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">AR</span>
+        <span class="pg-identity-text"><strong>Alex Rivera</strong><small>Portfolio Owner</small></span>
+      </div>
+      <a class="pg-main-app" href="../../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+  <main class="min-h-[884px] w-full flex flex-col items-center justify-center px-gutter-md py-gutter-lg gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Interactive State Preview Switcher -->
+    <nav aria-label="Portal state preview" class="w-full max-w-sm flex flex-wrap items-center justify-center gap-1.5">
+      <button type="button" data-state-btn="default" class="state-pill px-3 py-1.5 rounded-full font-label text-label-sm bg-dark-surface-container-lowest text-dark-primary transition-colors duration-state-change">
+        <span data-design-text-token="label-sm">Default</span>
+      </button>
+      <button type="button" data-state-btn="loading" class="state-pill px-3 py-1.5 rounded-full font-label text-label-sm bg-navy-mid text-dark-on-primary border border-dark-on-primary/25 hover:bg-dark-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-sm">Loading</span>
+      </button>
+      <button type="button" data-state-btn="error" class="state-pill px-3 py-1.5 rounded-full font-label text-label-sm bg-navy-mid text-dark-on-primary border border-dark-on-primary/25 hover:bg-dark-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-sm">Error</span>
+      </button>
+      <button type="button" data-state-btn="mfa" class="state-pill px-3 py-1.5 rounded-full font-label text-label-sm bg-navy-mid text-dark-on-primary border border-dark-on-primary/25 hover:bg-dark-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-sm">MFA</span>
+      </button>
+      <button type="button" data-state-btn="success" class="state-pill px-3 py-1.5 rounded-full font-label text-label-sm bg-navy-mid text-dark-on-primary border border-dark-on-primary/25 hover:bg-dark-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-sm">Success</span>
+      </button>
+    </nav>
+
+    <!-- Centered White Card -->
+    <section id="auth-card" class="w-full max-w-sm bg-dark-surface-container-lowest rounded-3xl shadow-2xl p-8 flex flex-col gap-gutter-lg">
+
+      <!-- Brand Header -->
+      <header class="flex flex-col items-center text-center gap-2">
+        <div class="flex items-center justify-center gap-2.5">
+          <div class="w-10 h-10 rounded-md bg-dark-primary flex items-center justify-center text-dark-on-primary shadow-sm" aria-hidden="true">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified_user</span>
+          </div>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface">PropertyGuard</h1>
+        </div>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">California Property Compliance, Automated</p>
+      </header>
+
+      <!-- VIEW 1: Login Form (Default / Loading / Error) -->
+      <div id="view-login" class="flex flex-col gap-gutter-md">
+
+        <!-- Error Banner (hidden by default) -->
+        <div id="login-error-banner" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" hidden class="w-full flex items-start gap-2.5 p-3.5 rounded-md bg-dark-error-container text-dark-on-error-container border border-dark-error/20">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="login-error-text" data-design-text-token="body-sm" class="font-body text-body-sm flex-1">Invalid credentials. 3 attempts remaining.</span>
+        </div>
+
+        <form id="login-form" novalidate class="flex flex-col gap-gutter-md">
+          <!-- 1. Email Input -->
+          <div class="flex flex-col gap-1.5">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Work email</span>
+              <div class="relative flex items-center">
+                <input id="email-input" type="email" autocomplete="email" inputmode="email" required placeholder="owner@yourcompany.com" aria-describedby="email-feedback" class="w-full min-h-touch-target pl-3.5 pr-10 py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change">
+                <span id="email-valid-icon" hidden class="material-symbols-outlined text-[18px] text-dark-success absolute right-3 pointer-events-none" aria-hidden="true">check_circle</span>
+              </div>
+            </label>
+            <span id="email-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-error" hidden>Enter a valid work email address.</span>
+          </div>
+
+          <!-- 2. Password Input + Strength Indicator -->
+          <div class="flex flex-col gap-1.5">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5 w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Password</span>
+              <div class="relative flex items-center">
+                <input id="password-input" type="password" autocomplete="current-password" required placeholder="Enter password" aria-describedby="password-feedback" class="w-full min-h-touch-target pl-3.5 pr-11 py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change">
+                <button id="toggle-password-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Show password" class="p-2 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-low absolute right-1.5 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <!-- Password Strength Indicator -->
+            <div id="strength-meter" hidden class="flex flex-col gap-1 pt-0.5">
+              <div class="grid grid-cols-4 gap-1" aria-hidden="true">
+                <span id="str-bar-1" class="h-1 rounded-full bg-dark-surface-container-high transition-colors duration-state-change"></span>
+                <span id="str-bar-2" class="h-1 rounded-full bg-dark-surface-container-high transition-colors duration-state-change"></span>
+                <span id="str-bar-3" class="h-1 rounded-full bg-dark-surface-container-high transition-colors duration-state-change"></span>
+                <span id="str-bar-4" class="h-1 rounded-full bg-dark-surface-container-high transition-colors duration-state-change"></span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span id="strength-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Password strength</span>
+              </div>
+            </div>
+
+            <span id="password-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-error" hidden>Password is required.</span>
+          </div>
+
+          <!-- 3. Forgot password? Link -->
+          <div class="flex items-center justify-end">
+            <a id="forgot-password-link" href="#forgot-password" class="font-label text-label-md text-dark-secondary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded-sm">
+              <span data-design-text-token="label-md">Forgot password?</span>
+            </a>
+          </div>
+
+          <!-- 4. Primary Button: Sign In -->
+          <button id="signin-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-touch-target px-gutter-lg py-3 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary focus-visible:ring-offset-2 active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed">
+            <svg id="signin-spinner" hidden class="animate-spin h-5 w-5 text-dark-on-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+              <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+            </svg>
+            <span id="signin-btn-label" data-design-text-token="label-lg">Sign In</span>
+          </button>
+        </form>
+
+        <!-- 5. Divider: "or" -->
+        <div class="flex items-center gap-3 my-0.5" role="separator">
+          <span class="h-px flex-1 bg-dark-outline-variant"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">or</span>
+          <span class="h-px flex-1 bg-dark-outline-variant"></span>
+        </div>
+
+        <!-- 6. Secondary Button: Sign in with Google -->
+        <button id="google-signin-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full min-h-touch-target px-gutter-lg py-3 rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-label text-label-lg inline-flex items-center justify-center gap-3 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary focus-visible:ring-offset-2 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Sign in with Google</span>
+        </button>
+
+      </div>
+
+      <!-- VIEW 2: MFA Prompt State -->
+      <div id="view-mfa" hidden class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full bg-dark-surface-container-low text-dark-primary flex items-center justify-center mb-1" aria-hidden="true">
+            <span class="material-symbols-outlined text-[22px]">phonelink_lock</span>
+          </div>
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Two-Factor Verification</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+            Enter the 6-digit code from your authenticator app for <strong id="mfa-email-display" class="text-dark-on-surface font-medium">owner@yourcompany.com</strong>
+          </p>
+        </div>
+
+        <form id="mfa-form" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-6 gap-2" role="group" aria-label="6-digit verification code">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" class="mfa-digit w-full min-h-touch-target text-center font-mono text-mono-lg tabular-nums rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" class="mfa-digit w-full min-h-touch-target text-center font-mono text-mono-lg tabular-nums rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" class="mfa-digit w-full min-h-touch-target text-center font-mono text-mono-lg tabular-nums rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" class="mfa-digit w-full min-h-touch-target text-center font-mono text-mono-lg tabular-nums rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" class="mfa-digit w-full min-h-touch-target text-center font-mono text-mono-lg tabular-nums rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" class="mfa-digit w-full min-h-touch-target text-center font-mono text-mono-lg tabular-nums rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none">
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span id="mfa-countdown-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-dark-on-surface-variant">Expires in 60s</span>
+            <button id="mfa-resend-btn" type="button" disabled class="font-label text-label-md text-dark-secondary disabled:text-dark-on-surface-variant/60 disabled:cursor-not-allowed hover:underline">
+              <span data-design-text-token="label-md">Resend code</span>
+            </button>
+          </div>
+
+          <button id="mfa-verify-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-touch-target px-gutter-lg py-3 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Verify &amp; Sign In</span>
+          </button>
+
+          <button id="mfa-back-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full py-2 rounded-md text-dark-primary font-label text-label-md inline-flex items-center justify-center gap-1.5 hover:bg-dark-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to sign in</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- VIEW 3: Success State (Redirect Animation) -->
+      <div id="view-success" hidden class="flex flex-col items-center text-center gap-gutter-md py-gutter-md">
+        <div class="w-14 h-14 rounded-full bg-dark-success-container text-dark-on-success-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[30px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Welcome back, Owner</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+            Redirecting to California Compliance Portal...
+          </p>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-dark-surface-container-high overflow-hidden" role="progressbar" aria-label="Redirecting">
+          <div id="success-progress-bar" class="h-full w-full rounded-full bg-dark-success animate-pg-progress"></div>
+        </div>
+        <a href="../dashboard/MainDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-touch-target px-gutter-lg py-3 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 hover:bg-dark-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Continue to Dashboard</span>
+        </a>
+        <button id="success-reset-btn" type="button" class="font-label text-label-md text-dark-secondary hover:underline mt-1">
+          <span data-design-text-token="label-md">Return to sign in</span>
+        </button>
+      </div>
+
+      <!-- Card Footer -->
+      <footer class="pt-gutter-md border-t border-dark-outline-variant/60 flex flex-col items-center text-center gap-2.5">
+        <p class="font-body text-body-sm text-dark-on-surface-variant">
+          <span data-design-text-token="body-sm">New to PropertyGuard?</span>
+          <a href="#trial" class="font-label text-label-md text-dark-secondary hover:underline ml-1">
+            <span data-design-text-token="label-md">Start 30-day trial</span>
+          </a>
+        </p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">
+          SOC 2 Compliant • CA Data Residency • AES-256 Encrypted
+        </p>
+      </footer>
+
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const authCard = document.getElementById('auth-card');
+      const viewLogin = document.getElementById('view-login');
+      const viewMfa = document.getElementById('view-mfa');
+      const viewSuccess = document.getElementById('view-success');
+
+      const loginForm = document.getElementById('login-form');
+      const emailInput = document.getElementById('email-input');
+      const emailValidIcon = document.getElementById('email-valid-icon');
+      const emailFeedback = document.getElementById('email-feedback');
+
+      const passwordInput = document.getElementById('password-input');
+      const passwordFeedback = document.getElementById('password-feedback');
+      const togglePasswordBtn = document.getElementById('toggle-password-btn');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+
+      const strengthMeter = document.getElementById('strength-meter');
+      const strengthLabel = document.getElementById('strength-label');
+      const strBars = [
+        document.getElementById('str-bar-1'),
+        document.getElementById('str-bar-2'),
+        document.getElementById('str-bar-3'),
+        document.getElementById('str-bar-4')
+      ];
+
+      const errorBanner = document.getElementById('login-error-banner');
+      const signinBtn = document.getElementById('signin-btn');
+      const signinSpinner = document.getElementById('signin-spinner');
+      const signinBtnLabel = document.getElementById('signin-btn-label');
+      const googleBtn = document.getElementById('google-signin-btn');
+
+      const mfaForm = document.getElementById('mfa-form');
+      const mfaDigits = Array.from(document.querySelectorAll('.mfa-digit'));
+      const mfaCountdownText = document.getElementById('mfa-countdown-text');
+      const mfaResendBtn = document.getElementById('mfa-resend-btn');
+      const mfaBackBtn = document.getElementById('mfa-back-btn');
+      const mfaEmailDisplay = document.getElementById('mfa-email-display');
+
+      const successProgressBar = document.getElementById('success-progress-bar');
+      const successResetBtn = document.getElementById('success-reset-btn');
+      const statePills = Array.from(document.querySelectorAll('.state-pill'));
+
+      let countdownTimer = null;
+      let secondsLeft = 60;
+
+      function triggerHaptic(pattern) {
+        try {
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern || 20);
+          }
+        } catch (e) {}
+      }
+
+      function triggerShake() {
+        authCard.classList.remove('animate-pg-shake');
+        void authCard.offsetWidth;
+        authCard.classList.add('animate-pg-shake');
+        triggerHaptic([40, 30, 40]);
+      }
+
+      function validateEmail(showError) {
+        const val = emailInput.value.trim();
+        const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        emailValidIcon.hidden = !isValid;
+        if (isValid) {
+          emailFeedback.hidden = true;
+          emailInput.removeAttribute('aria-invalid');
+          return true;
+        }
+        if (showError) {
+          emailFeedback.hidden = false;
+          emailInput.setAttribute('aria-invalid', 'true');
+        }
+        return false;
+      }
+
+      function updateStrength(val) {
+        if (!val) {
+          strengthMeter.hidden = true;
+          return;
+        }
+        strengthMeter.hidden = false;
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        const palette = [
+          { color: 'bg-dark-error', text: 'Weak password' },
+          { color: 'bg-dark-warning', text: 'Fair password' },
+          { color: 'bg-dark-secondary', text: 'Good password' },
+          { color: 'bg-dark-success', text: 'Strong password' }
+        ];
+        const tier = palette[Math.max(0, score - 1)];
+        strBars.forEach((bar, idx) => {
+          bar.className = 'h-1 rounded-full transition-colors duration-state-change ' +
+            (idx < score ? tier.color : 'bg-dark-surface-container-high');
+        });
+        strengthLabel.textContent = tier.text;
+      }
+
+      function startCountdown() {
+        if (countdownTimer) clearInterval(countdownTimer);
+        secondsLeft = 60;
+        mfaResendBtn.disabled = true;
+        mfaCountdownText.textContent = 'Expires in ' + secondsLeft + 's';
+        countdownTimer = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft <= 0) {
+            clearInterval(countdownTimer);
+            mfaCountdownText.textContent = 'Code expired';
+            mfaResendBtn.disabled = false;
+          } else {
+            mfaCountdownText.textContent = 'Expires in ' + secondsLeft + 's';
+          }
+        }, 1000);
+      }
+
+      function setPortalState(state) {
+        statePills.forEach((pill) => {
+          const active = pill.dataset.stateBtn === state;
+          pill.className = active
+            ? 'state-pill px-3 py-1.5 rounded-full font-label text-label-sm bg-dark-surface-container-lowest text-dark-primary transition-colors duration-state-change'
+            : 'state-pill px-3 py-1.5 rounded-full font-label text-label-sm bg-navy-mid text-dark-on-primary border border-dark-on-primary/25 hover:bg-dark-primary-container transition-colors duration-state-change';
+        });
+
+        viewLogin.hidden = state === 'mfa' || state === 'success';
+        viewMfa.hidden = state !== 'mfa';
+        viewSuccess.hidden = state !== 'success';
+        errorBanner.hidden = state !== 'error';
+
+        const isLoading = state === 'loading';
+        signinBtn.disabled = isLoading;
+        googleBtn.disabled = isLoading;
+        emailInput.disabled = isLoading;
+        passwordInput.disabled = isLoading;
+        signinSpinner.hidden = !isLoading;
+        signinBtnLabel.textContent = isLoading ? 'Signing in...' : 'Sign In';
+
+        if (state === 'error') {
+          triggerShake();
+        }
+        if (state === 'mfa') {
+          mfaEmailDisplay.textContent = emailInput.value.trim() || 'owner@yourcompany.com';
+          startCountdown();
+          setTimeout(() => mfaDigits[0].focus(), 50);
+        } else if (countdownTimer) {
+          clearInterval(countdownTimer);
+        }
+        if (state === 'success') {
+          successProgressBar.classList.remove('animate-pg-progress');
+          void successProgressBar.offsetWidth;
+          successProgressBar.classList.add('animate-pg-progress');
+          triggerHaptic(30);
+          if (window._pgRedirectTimer) clearTimeout(window._pgRedirectTimer);
+          window._pgRedirectTimer = setTimeout(() => {
+            window.location.href = '../dashboard/MainDashboard.html';
+          }, 1400);
+        } else if (window._pgRedirectTimer) {
+          clearTimeout(window._pgRedirectTimer);
+          window._pgRedirectTimer = null;
+        }
+      }
+
+      googleBtn.addEventListener('click', () => {
+        triggerHaptic(15);
+        setPortalState('loading');
+        setTimeout(() => setPortalState('success'), 800);
+      });
+
+      emailInput.addEventListener('input', () => validateEmail(false));
+      emailInput.addEventListener('blur', () => {
+        if (emailInput.value.trim().length > 0) validateEmail(true);
+      });
+
+      passwordInput.addEventListener('input', () => {
+        updateStrength(passwordInput.value);
+        if (passwordInput.value.length > 0) {
+          passwordFeedback.hidden = true;
+          passwordInput.removeAttribute('aria-invalid');
+        }
+      });
+
+      togglePasswordBtn.addEventListener('click', () => {
+        const isMasked = passwordInput.type === 'password';
+        passwordInput.type = isMasked ? 'text' : 'password';
+        togglePasswordIcon.textContent = isMasked ? 'visibility_off' : 'visibility';
+        togglePasswordBtn.setAttribute('aria-label', isMasked ? 'Hide password' : 'Show password');
+        triggerHaptic(10);
+      });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailOk = validateEmail(true);
+        const passOk = passwordInput.value.trim().length > 0;
+        if (!passOk) {
+          passwordFeedback.hidden = false;
+          passwordInput.setAttribute('aria-invalid', 'true');
+        }
+        if (!emailOk || !passOk) {
+          triggerShake();
+          return;
+        }
+        setPortalState('loading');
+        setTimeout(() => setPortalState('mfa'), 900);
+      });
+
+      mfaDigits.forEach((input, idx) => {
+        input.addEventListener('input', (e) => {
+          const clean = e.target.value.replace(/\D/g, '');
+          e.target.value = clean.slice(-1);
+          if (e.target.value && idx < mfaDigits.length - 1) {
+            mfaDigits[idx + 1].focus();
+          }
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !input.value && idx > 0) {
+            mfaDigits[idx - 1].focus();
+          }
+        });
+        input.addEventListener('paste', (e) => {
+          const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+          if (!pasted) return;
+          e.preventDefault();
+          pasted.split('').forEach((ch, i) => {
+            if (mfaDigits[i]) mfaDigits[i].value = ch;
+          });
+          mfaDigits[Math.min(pasted.length, 5)].focus();
+        });
+      });
+
+      mfaForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        setPortalState('success');
+      });
+
+      mfaResendBtn.addEventListener('click', () => {
+        triggerHaptic(15);
+        startCountdown();
+      });
+
+      mfaBackBtn.addEventListener('click', () => setPortalState('default'));
+      successResetBtn.addEventListener('click', () => setPortalState('default'));
+
+      statePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          triggerHaptic(10);
+          setPortalState(pill.dataset.stateBtn);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

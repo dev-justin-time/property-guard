@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Portal: My Day Dashboard — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-mid': '#1A1A1A',
+        'navy-deep': '#0A0A0A',
+        'gold-light': '#F4E4C1',
+        'gold-dark': '#B8941F',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#3755C3',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#00171F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-surface': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#2A2412',
+        'dark-on-primary-container': '#F4E4C1',
+        'dark-secondary': '#F4E4C1',
+        'dark-on-secondary': '#1A1608',
+        'dark-tertiary': '#81D1F0',
+        'dark-on-tertiary': '#003544',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#0D3B22',
+        'dark-on-success-container': '#BBF7D0',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#2E1A00',
+        'dark-warning-container': '#452800',
+        'dark-on-warning-container': '#FDE68A',
+        'dark-surface': '#0A0A0A',
+        'dark-surface-container-lowest': '#1A1A1A',
+        'dark-surface-container-low': '#222222',
+        'dark-surface-container': '#2A2A2A',
+        'dark-surface-container-high': '#3A3A3A',
+        'dark-on-surface': '#F5F4F6',
+        'dark-on-surface-variant': '#B8B8C2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#3A3A3E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'error-shake': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'error-shake': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'error-shake': 'cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <link rel="stylesheet" href="../../assets/css/portal-shell.css">
+  <script src="../../assets/js/portal-shell.js" defer></script>
+</head>
+<body class="min-h-[884px] bg-dark-surface font-body text-dark-on-surface antialiased pg-has-sidebar" data-stitch-vh="min-h-[884px]===min-h-screen" data-pg-page="manager/dashboard/MyDayDashboard.html">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="MyDayDashboard.html">PropertyGuard <span>Manager Portal</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Manager Portal navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="MyDayDashboard.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Manager Portal</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Overview</span>
+          <a class="pg-nav-link is-active" href="MyDayDashboard.html" aria-current="page">My Day (Dashboard)</a>
+          <a class="pg-nav-link" href="MyDayDesktop.html">My Day (Desktop)</a>
+          <a class="pg-nav-link" href="../time-clock/TimeClockBreakControls.html">Time Clock</a>
+          <a class="pg-nav-link" href="../time-clock/BreakViolationWarningModal.html">Break Warning Modal</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Work</span>
+          <a class="pg-nav-link" href="../work-orders/WorkOrders.html">Work Orders</a>
+          <a class="pg-nav-link" href="../units-tenants/UnitsTenants.html">Units &amp; Tenants</a>
+          <a class="pg-nav-link" href="../documents/MyDocumentsPayStubs.html">Pay &amp; Documents</a>
+          <a class="pg-nav-link" href="../profile/ProfileSettings.html">Profile &amp; Settings</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared &amp; Admin</span>
+          <a class="pg-nav-link" href="../../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+          <a class="pg-nav-link" href="../../admin/operations/OperationsHubDesktop.html">Calendar &amp; Chat</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public &amp; Design</span>
+          <a class="pg-nav-link" href="../../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+          <a class="pg-nav-link" href="../../design-system/FormComponentsLibrary.html">Form Components</a>
+          <a class="pg-nav-link" href="../../design-system/EmptyErrorStates.html">Empty &amp; Error States</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Account</span>
+          <a class="pg-nav-link" href="../auth/Login.html">Manager Login</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">RR</span>
+        <span class="pg-identity-text"><strong>Rose Robles</strong><small>Resident Manager</small></span>
+      </div>
+      <a class="pg-main-app" href="../../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+
+  <!-- TOP HEADER (sticky) -->
+  <header class="sticky top-0 z-30 bg-dark-surface-container-lowest border-b border-dark-outline-variant/60 px-gutter-md py-2">
+    <div class="max-w-lg mx-auto min-h-[44px] flex items-center justify-between gap-2">
+      <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">Good morning, Rose</h1>
+      <div class="flex items-center gap-2 shrink-0">
+        <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full bg-dark-surface-container-low font-mono text-mono-sm text-dark-on-surface tabular-nums">8:47 AM</span>
+        <a href="../../shared/notifications/NotificationCenter.html" aria-label="Notifications" class="relative p-1.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-low">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-dark-error" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-gutter-md pt-gutter-md pb-24 flex flex-col gap-gutter-lg">
+
+    <!-- SECTION 1: TODAY'S STATUS CARD (Emerald-to-Navy Gradient Hero) -->
+    <section aria-labelledby="today-status-title" class="p-gutter-md rounded-3xl bg-gradient-to-br from-dark-success to-navy-mid text-dark-on-success shadow-md flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span id="today-status-title" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-success/90">Clocked In Since 8:02 AM</span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-dark-surface-container-lowest/20 font-label text-label-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-dark-success-container" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">On Shift</span>
+        </span>
+      </div>
+
+      <span id="live-shift-timer" data-design-text-token="headline-lg-mobile" class="font-mono text-headline-lg-mobile tabular-nums">06:32:15</span>
+
+      <div class="flex flex-col gap-1">
+        <div class="flex justify-between text-label-sm font-label text-dark-on-success/90 tabular-nums">
+          <span>6.5 hrs / 8.0 hrs target</span>
+          <span>81%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-dark-on-success/20 overflow-hidden">
+          <div class="h-full w-[81%] rounded-full bg-dark-success-container"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <a href="../time-clock/TimeClockBreakControls.html" class="min-h-[44px] px-2 py-2 rounded-md bg-dark-surface-container-lowest text-dark-primary font-label text-label-sm inline-flex items-center justify-center gap-1 text-center">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restaurant</span>
+          <span>Meal Break</span>
+        </a>
+        <a href="../time-clock/TimeClockBreakControls.html" class="min-h-[44px] px-2 py-2 rounded-md bg-dark-surface-container-lowest/20 text-dark-on-success font-label text-label-sm inline-flex items-center justify-center gap-1 text-center">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">coffee</span>
+          <span>Rest Break</span>
+        </a>
+        <a href="../time-clock/TimeClockBreakControls.html" class="min-h-[44px] px-2 py-2 rounded-md bg-dark-error text-dark-on-error font-label text-label-sm inline-flex items-center justify-center gap-1 text-center">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Clock Out</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BREAK COMPLIANCE -->
+    <section aria-labelledby="break-comp-title" class="p-gutter-md rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-2.5">
+      <h2 id="break-comp-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Break Compliance</h2>
+      <div class="flex items-center gap-2 text-body-sm font-body text-dark-on-surface tabular-nums">
+        <span class="material-symbols-outlined text-[18px] text-dark-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <span>Meal Break: Taken 11:30 AM – 12:05 PM (35 min)</span>
+      </div>
+      <div class="flex items-center gap-2 text-body-sm font-body text-dark-on-surface tabular-nums">
+        <span class="material-symbols-outlined text-[18px] text-dark-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <span>Rest Breaks: 2 of 2 taken (10:00 AM, 2:30 PM)</span>
+      </div>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">Next rest break eligible: 4:30 PM</span>
+      <div class="p-2.5 rounded-md bg-dark-warning-container text-dark-on-warning-container flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Take meal break before 1:02 PM to avoid penalty</span>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TODAY'S TASKS -->
+    <section aria-labelledby="tasks-today-title" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 id="tasks-today-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Tasks Today</h2>
+        <button id="open-add-task-btn" type="button" class="px-3 py-1.5 rounded-md bg-dark-primary text-dark-on-primary font-label text-label-sm inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-sm">Add Task</span>
+        </button>
+      </div>
+
+      <div id="tasks-stack" class="flex flex-col gap-2.5">
+        <!-- Task 1 -->
+        <article class="p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Fix water leak — Unit B-204</span>
+            <span class="px-2 py-0.5 rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm shrink-0">Done 10:15 AM</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">Maintenance • 45 min • Required</span>
+        </article>
+
+        <!-- Task 2 -->
+        <article class="p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Show unit to prospective tenant — 2:00 PM</span>
+            <span class="px-2 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm shrink-0">Scheduled</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">Tenant Relations • 30 min • Required</span>
+        </article>
+
+        <!-- Task 3 -->
+        <article class="p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Process rent payments</span>
+            <span class="px-2 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm shrink-0">Not started</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">Administrative • 60 min • Required</span>
+        </article>
+
+        <!-- Task 4 (Personal/Owner Warning) -->
+        <article class="p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-warning/50 shadow-sm flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Help owner with personal errand</span>
+            <span class="px-2 py-0.5 rounded-full bg-dark-warning-container text-dark-on-warning-container font-label text-label-sm shrink-0">Review</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">Personal/Owner Task • 30 min</span>
+          <div class="px-2.5 py-1.5 rounded-sm bg-dark-warning-container text-dark-on-warning-container flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">This may be compensable under CA law</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ACTIVE WORK ORDERS (Horizontal Scroll) -->
+    <section aria-labelledby="active-wo-title" class="flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <h2 id="active-wo-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Active Work Orders</h2>
+        <a href="../work-orders/WorkOrders.html" class="font-label text-label-md text-dark-secondary hover:underline">View All</a>
+      </div>
+      <div class="flex overflow-x-auto gap-3 pb-1 no-scrollbar">
+        <a href="../work-orders/WorkOrders.html" class="shrink-0 w-[230px] p-3.5 rounded-lg bg-dark-error-container text-dark-on-error-container flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">WO #4472 • Urgent</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">HVAC noise — Unit A-301</span>
+        </a>
+        <a href="../work-orders/WorkOrders.html" class="shrink-0 w-[230px] p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">WO #4473 • Routine</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Light bulb — Common area</span>
+        </a>
+        <a href="../work-orders/WorkOrders.html" class="shrink-0 w-[230px] p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">WO #4474 • Scheduled</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Paint touch-up — Unit C-102</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ALERTS & REMINDERS -->
+    <section aria-label="Alerts and reminders" class="flex flex-col gap-2">
+      <div class="p-3 rounded-md bg-dark-warning-container text-dark-on-warning-container flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Weekly OT approaching: 36.5 hrs / 40 hrs</span>
+      </div>
+      <div class="p-3 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant/60 flex items-center justify-between gap-2">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface tabular-nums">Pay stub available for Dec 1–15</span>
+        <a href="../documents/MyDocumentsPayStubs.html" class="font-label text-label-md text-dark-secondary hover:underline">View</a>
+      </div>
+      <div class="p-3 rounded-md bg-dark-success-container text-dark-on-success-container flex items-center justify-between gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Compliance score: 96/100</span>
+        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+      </div>
+    </section>
+
+    <!-- SECTION 6: QUICK ACTIONS (2x2 Grid) -->
+    <section aria-label="Quick actions" class="grid grid-cols-2 gap-3 items-stretch">
+      <a href="../work-orders/WorkOrders.html" class="h-full p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-2 hover:bg-dark-surface-container-low">
+        <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">add_a_photo</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Log Work Order</span>
+      </a>
+      <a href="../units-tenants/UnitsTenants.html" class="h-full p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-2 hover:bg-dark-surface-container-low">
+        <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">chat</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Message Tenant</span>
+      </a>
+      <a href="../documents/MyDocumentsPayStubs.html" class="h-full p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex flex-col gap-2 hover:bg-dark-surface-container-low">
+        <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">View Pay Stub</span>
+      </a>
+      <a href="../work-orders/WorkOrders.html" class="h-full p-3.5 rounded-lg bg-dark-error-container text-dark-on-error-container shadow-sm flex flex-col gap-2">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emergency_home</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Report Emergency</span>
+      </a>
+    </section>
+
+    <a href="../../shared/cameras/RingCameraFeeds.html" class="p-3.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex items-center justify-between gap-3 hover:bg-dark-surface-container-low">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">videocam</span>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Common Area Ring Cameras</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Lobby, Parking Gate &amp; Courtyard • 4 Online</span>
+        </div>
+      </div>
+      <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+    </a>
+
+  </main>
+
+  <!-- BOTTOM NAV (5 tabs) -->
+
+  <!-- ADD TASK BOTTOM SHEET -->
+  <div id="add-task-sheet" hidden class="fixed inset-0 z-50 bg-dark-surface/75 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="sheet-task-title">
+    <div class="w-full max-w-lg rounded-t-3xl bg-dark-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="sheet-task-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Add Daily Task</h2>
+        <button id="close-task-sheet" type="button" aria-label="Close" class="p-1.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <input id="new-task-input" type="text" placeholder="Task description..." class="w-full min-h-touch-target px-3.5 rounded-md border border-dark-outline-variant font-body text-body-md">
+      <button id="save-task-btn" type="button" class="w-full min-h-touch-target rounded-md bg-dark-success text-dark-on-success font-label text-label-lg">
+        <span data-design-text-token="label-lg">Save Task</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sheet = document.getElementById('add-task-sheet');
+      document.getElementById('open-add-task-btn').addEventListener('click', () => { sheet.hidden = false; });
+      document.getElementById('close-task-sheet').addEventListener('click', () => { sheet.hidden = true; });
+      document.getElementById('save-task-btn').addEventListener('click', () => { sheet.hidden = true; });
+
+      let sec = 6 * 3600 + 32 * 60 + 15;
+      const timerEl = document.getElementById('live-shift-timer');
+      setInterval(() => {
+        sec += 1;
+        const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        timerEl.textContent = h + ':' + m + ':' + s;
+      }, 1000);
+    })();
+  </script>
+
+
+</body></html>

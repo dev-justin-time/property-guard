@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Portal: Payroll Approval — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-mid': '#1A1A1A',
+        'navy-deep': '#0A0A0A',
+        'gold-light': '#F4E4C1',
+        'gold-dark': '#B8941F',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#3755C3',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#00171F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-surface': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#2A2412',
+        'dark-on-primary-container': '#F4E4C1',
+        'dark-secondary': '#F4E4C1',
+        'dark-on-secondary': '#1A1608',
+        'dark-tertiary': '#81D1F0',
+        'dark-on-tertiary': '#003544',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#0D3B22',
+        'dark-on-success-container': '#BBF7D0',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#2E1A00',
+        'dark-warning-container': '#452800',
+        'dark-on-warning-container': '#FDE68A',
+        'dark-surface': '#0A0A0A',
+        'dark-surface-container-lowest': '#1A1A1A',
+        'dark-surface-container-low': '#222222',
+        'dark-surface-container': '#2A2A2A',
+        'dark-surface-container-high': '#3A3A3A',
+        'dark-on-surface': '#F5F4F6',
+        'dark-on-surface-variant': '#B8B8C2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#3A3A3E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'error-shake': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'error-shake': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'error-shake': 'cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-dark-surface font-body text-dark-on-surface antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-dark-surface-container-lowest border-b border-dark-outline-variant/60 px-gutter-md py-2">
+    <div class="max-w-lg mx-auto min-h-[44px] flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../owner-portal-dashboard/OwnerPortalDashboard.html" aria-label="Back to dashboard" class="p-1.5 -ml-1.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-low shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">Payroll Approval</h1>
+      </div>
+
+      <button type="button" class="open-approve-modal px-3 py-1.5 rounded-md bg-dark-success text-dark-on-success font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change shrink-0">
+        <span data-design-text-token="label-sm">Batch Approve All</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-gutter-md pt-gutter-md pb-36 flex flex-col gap-gutter-lg">
+
+    <!-- SECTION 1: PAY PERIOD SELECTOR -->
+    <section aria-label="Pay period selector" class="p-gutter-md rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined text-[20px] text-dark-primary shrink-0" aria-hidden="true">calendar_month</span>
+        <select aria-label="Select pay period" class="min-w-0 border-0 bg-transparent p-0 pr-6 font-label text-label-lg text-dark-on-surface focus:ring-0 tabular-nums">
+          <option selected>Dec 15–31, 2026</option>
+          <option>Dec 1–15, 2026</option>
+          <option>Nov 15–30, 2026</option>
+        </select>
+      </div>
+      <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-dark-warning-container text-dark-on-warning-container font-label text-label-sm tabular-nums shrink-0">Pending Approval (2)</span>
+    </section>
+
+    <!-- SECTION 2: MANAGER PAYROLL CARDS -->
+    <section aria-label="Manager payroll cards" class="flex flex-col gap-gutter-md">
+
+      <!-- CARD 1: Rose Robles -->
+      <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md">RR</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">Rose Robles</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant truncate">Sunset Apartments • Dec 15–31, 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hours Breakdown -->
+        <div class="p-3 rounded-md bg-dark-surface-container-low flex flex-col gap-1.5">
+          <div class="flex justify-between text-body-sm font-body text-dark-on-surface tabular-nums">
+            <span>Regular: 72 hrs × $18.50</span>
+            <span>$1,332.00</span>
+          </div>
+          <div class="flex justify-between text-body-sm font-body text-dark-on-surface tabular-nums">
+            <span>Overtime: 8.5 hrs × $27.75</span>
+            <span>$235.88</span>
+          </div>
+          <div class="flex justify-between text-body-sm font-body text-dark-on-surface-variant tabular-nums">
+            <span>Double-time: 0 hrs</span>
+            <span>$0.00</span>
+          </div>
+          <div class="flex justify-between text-body-sm font-body text-dark-on-surface-variant tabular-nums pt-1 border-t border-dark-outline-variant/50">
+            <span>Lodging Credit (deduction)</span>
+            <span>-$1,411.85</span>
+          </div>
+          <div class="flex justify-between text-label-lg font-label text-dark-on-surface tabular-nums pt-1">
+            <span>Gross Pay</span>
+            <span>$1,567.88</span>
+          </div>
+        </div>
+
+        <!-- Expandable Deductions -->
+        <div class="rounded-md border border-dark-outline-variant/60 overflow-hidden">
+          <button type="button" id="toggle-deductions-btn" aria-expanded="false" class="w-full px-3 py-2.5 bg-dark-surface-container-low flex items-center justify-between text-left">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface tabular-nums">Tax &amp; Statutory Deductions (-$420.10)</span>
+            <span id="deductions-icon" class="material-symbols-outlined text-[18px] text-dark-on-surface-variant transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="deductions-panel" hidden class="p-3 flex flex-col gap-1.5 bg-dark-surface-container-lowest">
+            <div class="flex justify-between text-body-sm font-body text-dark-on-surface-variant tabular-nums"><span>Federal Tax</span><span>$187.22</span></div>
+            <div class="flex justify-between text-body-sm font-body text-dark-on-surface-variant tabular-nums"><span>CA Tax</span><span>$94.07</span></div>
+            <div class="flex justify-between text-body-sm font-body text-dark-on-surface-variant tabular-nums"><span>FICA</span><span>$120.02</span></div>
+            <div class="flex justify-between text-body-sm font-body text-dark-on-surface-variant tabular-nums"><span>SDI</span><span>$18.81</span></div>
+          </div>
+        </div>
+
+        <!-- Net Pay -->
+        <div class="flex items-center justify-between px-3 py-2.5 rounded-md bg-dark-surface-container">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Net Pay</span>
+          <span id="rose-net-pay" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-on-surface tabular-nums">$1,147.78</span>
+        </div>
+
+        <!-- Compliance Checks -->
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Compliance Checks</span>
+          <div class="flex items-center gap-2 text-body-sm font-body text-dark-on-surface">
+            <span class="material-symbols-outlined text-[16px] text-dark-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span class="tabular-nums">Minimum wage met ($22.47 effective rate)</span>
+          </div>
+          <div class="flex items-center gap-2 text-body-sm font-body text-dark-on-surface">
+            <span class="material-symbols-outlined text-[16px] text-dark-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span>OT calculated correctly</span>
+          </div>
+          <div class="flex items-center gap-2 text-body-sm font-body text-dark-on-surface">
+            <span class="material-symbols-outlined text-[16px] text-dark-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span>Lodging credit valid (agreement on file)</span>
+          </div>
+          <div class="flex items-center gap-2 text-body-sm font-body text-dark-on-surface">
+            <span class="material-symbols-outlined text-[16px] text-dark-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span>Pay stub complete (LC § 226)</span>
+          </div>
+          <div class="flex items-start gap-2 px-2.5 py-1.5 rounded-sm bg-dark-warning-container text-dark-on-warning-container text-body-sm font-body">
+            <span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+            <span class="tabular-nums">Time log mismatch: 0.5 hrs (manager logged 81.5, payroll shows 81.0)</span>
+          </div>
+        </div>
+
+        <!-- Violations -->
+        <div id="meal-premium-banner" class="p-3 rounded-md bg-dark-error-container text-dark-on-error-container flex items-center justify-between gap-2">
+          <div class="flex items-start gap-2 min-w-0">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Missed meal break premium not included</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Add $37.00?</span>
+            </div>
+          </div>
+          <button id="add-premium-btn" type="button" class="px-2.5 py-1.5 rounded-md bg-dark-error text-dark-on-error font-label text-label-sm shrink-0 hover:opacity-90">
+            <span data-design-text-token="label-sm">Yes, Add</span>
+          </button>
+        </div>
+
+        <!-- Card Actions -->
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-dark-outline-variant/50">
+          <a href="../owner-portal-manager-oversight/ManagerOversight.html" class="min-h-[44px] px-2 py-2 rounded-md font-label text-label-sm text-dark-primary hover:bg-dark-surface-container-low inline-flex items-center justify-center text-center">
+            <span data-design-text-token="label-sm">View Pay Stub</span>
+          </a>
+          <button type="button" class="min-h-[44px] px-2 py-2 rounded-md border border-dark-warning text-dark-warning font-label text-label-sm hover:bg-dark-warning-container/40">
+            <span data-design-text-token="label-sm">Request Changes</span>
+          </button>
+          <button type="button" class="open-approve-modal min-h-[44px] px-2 py-2 rounded-md bg-dark-success text-dark-on-success font-label text-label-sm hover:opacity-90">
+            <span data-design-text-token="label-sm">Approve &amp; Pay</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- CARD 2: Carlos Mendez -->
+      <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm p-gutter-md flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md">CM</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface truncate">Carlos Mendez</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant truncate">Harbor View Villas • Dec 15–31, 2026</span>
+            </div>
+          </div>
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-on-surface tabular-nums">$1,699.78</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm font-body text-dark-on-surface-variant tabular-nums pt-2 border-t border-dark-outline-variant/50">
+          <span>80 hrs regular • 5.5 hrs OT ($176.42)</span>
+          <span class="text-dark-success font-label text-label-sm">LC § 226 Ready</span>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- SECTION 3: STICKY BATCH SUMMARY -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant/60 px-gutter-md py-3 shadow-lg">
+    <div class="max-w-lg mx-auto flex flex-col gap-2.5">
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Net Pay</span>
+          <span id="batch-net-total" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">$2,847.56</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total OT</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">$412.30</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total Premiums</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">$74.00</span>
+        </div>
+      </div>
+
+      <button type="button" data-component-id="button-success" data-component-type="button" data-component-variant="success" class="open-approve-modal w-full min-h-touch-target px-gutter-lg py-3 rounded-md bg-dark-success text-dark-on-success font-label text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg">Approve All</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- MODAL: Approve Confirmation -->
+  <div id="approve-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/75 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-sm rounded-3xl bg-dark-surface-container-lowest p-gutter-lg shadow-2xl flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-full bg-dark-success-container text-dark-on-success-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance</span>
+        </div>
+        <h2 id="modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Confirm Payroll Run</h2>
+      </div>
+
+      <div class="flex flex-col gap-2 text-body-md font-body text-dark-on-surface-variant">
+        <p data-design-text-token="body-md" class="tabular-nums">You are approving <strong class="text-dark-on-surface">$2,847.56</strong> in payroll for 2 managers.</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Funds will be debited from bank ending ••4521 on Dec 31.</p>
+      </div>
+
+      <label class="flex items-center gap-2.5 p-3 rounded-md bg-dark-surface-container-low cursor-pointer">
+        <input id="confirm-hours-checkbox" type="checkbox" class="rounded-sm border-dark-outline text-dark-success focus:ring-dark-success">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">I confirm these hours are accurate</span>
+      </label>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="modal-cancel-btn" type="button" class="min-h-touch-target px-4 py-2.5 rounded-md border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-low">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="modal-confirm-btn" type="button" disabled class="min-h-touch-target px-4 py-2.5 rounded-md bg-dark-success text-dark-on-success font-label text-label-lg disabled:opacity-40 hover:opacity-90">
+          <span data-design-text-token="label-lg">Confirm &amp; Pay</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const dedBtn = document.getElementById('toggle-deductions-btn');
+      const dedPanel = document.getElementById('deductions-panel');
+      const dedIcon = document.getElementById('deductions-icon');
+      dedBtn.addEventListener('click', () => {
+        const next = dedPanel.hidden;
+        dedPanel.hidden = !next;
+        dedBtn.setAttribute('aria-expanded', String(next));
+        dedIcon.classList.toggle('rotate-180', next);
+      });
+
+      const addPremBtn = document.getElementById('add-premium-btn');
+      const premBanner = document.getElementById('meal-premium-banner');
+      const roseNet = document.getElementById('rose-net-pay');
+      const batchNet = document.getElementById('batch-net-total');
+      addPremBtn.addEventListener('click', () => {
+        premBanner.className = 'p-3 rounded-md bg-dark-success-container text-dark-on-success-container flex items-center justify-between gap-2';
+        premBanner.innerHTML = '<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: \'FILL\' 1;">check_circle</span><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Meal break premium (+$37.00) added</span></div>';
+        roseNet.textContent = '$1,184.78';
+        batchNet.textContent = '$2,884.56';
+      });
+
+      const modal = document.getElementById('approve-modal');
+      const cancelBtn = document.getElementById('modal-cancel-btn');
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      const check = document.getElementById('confirm-hours-checkbox');
+
+      document.querySelectorAll('.open-approve-modal').forEach((btn) => {
+        btn.addEventListener('click', () => { modal.hidden = false; });
+      });
+      cancelBtn.addEventListener('click', () => { modal.hidden = true; });
+      check.addEventListener('change', () => { confirmBtn.disabled = !check.checked; });
+      confirmBtn.addEventListener('click', () => {
+        confirmBtn.textContent = 'Paid ✓';
+        setTimeout(() => { modal.hidden = true; }, 600);
+      });
+    })();
+  </script>
+
+
+</body></html>

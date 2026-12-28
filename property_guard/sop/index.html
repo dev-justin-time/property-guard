@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — Standard Operating Procedures (SOP) Binder</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="../js/tailwind-config.js"></script>
+<link rel="stylesheet" href="../css/propertyguard.css">
+<style>
+.sop-nav { width:260px; position:fixed; left:0; top:0; height:100vh; overflow-y:auto; background:#1a1a1a; border-right:1px solid rgba(212,175,55,0.2); padding:1rem; }
+.sop-main { margin-left:260px; padding:2rem; max-width:1100px; }
+.sop-section { margin-bottom:3rem; padding:1.5rem; background:#1a1a1a; border:1px solid rgba(212,175,55,0.2); border-radius:12px; }
+.sop-section h2 { color:#d4af37; }
+.sop-section h3 { color:#f4e4c1; margin-top:1rem; }
+table { width:100%; border-collapse:collapse; }
+th,td { border:1px solid rgba(212,175,55,0.2); padding:0.5rem; vertical-align:top; }
+th { background:#2a2a2a; color:#d4af37; }
+.form-link { color:#d4af37; text-decoration:none; }
+.form-link:hover { text-decoration:underline; }
+</style>
+</head>
+<body class="bg-dark-900 text-white">
+<aside class="sop-nav no-print">
+  <div class="flex items-center space-x-2 mb-4">
+    <i class="fas fa-shield-alt text-2xl gold-text"></i>
+    <span class="text-lg font-bold gold-text">PropertyGuard SOP</span>
+  </div>
+  <p class="text-xs text-gray-400 mb-4">Binder Navigation</p>
+  <div class="mb-4 no-print">
+    <input id="sop-search" type="text" placeholder="Search SOP..." class="w-full bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none">
+  </div>
+  <nav class="space-y-1 text-sm">
+    <a href="#howto" class="block px-2 py-1 hover:text-gold text-gray-300">How to Use</a>
+    <a href="#s1" class="block px-2 py-1 hover:text-gold text-gray-300">1. Company Policies & Ethics</a>
+    <a href="#s2" class="block px-2 py-1 hover:text-gold text-gray-300">2. Pre-Leasing & Marketing</a>
+    <a href="#s3" class="block px-2 py-1 hover:text-gold text-gray-300">3. Leasing & Move-In</a>
+    <a href="#s4" class="block px-2 py-1 hover:text-gold text-gray-300">4. Operations & Maintenance</a>
+    <a href="#s5" class="block px-2 py-1 hover:text-gold text-gray-300">5. Financial Management</a>
+    <a href="#s6" class="block px-2 py-1 hover:text-gold text-gray-300">6. Tenant Relations & Conflict</a>
+    <a href="#s7" class="block px-2 py-1 hover:text-gold text-gray-300">7. Move-Out & Turnover</a>
+    <a href="#s8" class="block px-2 py-1 hover:text-gold text-gray-300">8. Emergency Response Matrix</a>
+    <a href="#s9" class="block px-2 py-1 hover:text-gold text-gray-300">9. Legal, Compliance & Risk</a>
+    <a href="#s10" class="block px-2 py-1 hover:text-gold text-gray-300">10. Forms Index (112)</a>
+    <a href="#s11" class="block px-2 py-1 hover:text-gold text-gray-300">11. High-Value Systems</a>
+    <a href="#verify" class="block px-2 py-1 hover:text-gold text-gray-300">2026 Verification</a>
+    <a href="#best" class="block px-2 py-1 hover:text-gold text-gray-300">Best Practices</a>
+  </nav>
+</aside>
+<main class="sop-main">
+  <h1 class="text-3xl font-bold gold-text mb-2">PropertyGuard: Standard Operating Procedures (SOP) Binder</h1>
+  <p class="text-gray-400 mb-6">Production-ready framework based on IREM, NAA, BOMA standards; weighted toward California compliance.</p>
+  <div class="no-print mb-6 flex gap-2">
+    <input id="sop-search-main" type="text" placeholder="Search sections and forms..." class="flex-1 bg-dark-700 border border-gold/20 rounded-lg px-3 py-2 text-sm focus:border-gold focus:outline-none">
+    <button id="sop-print" class="px-4 py-2 bg-gold text-black rounded-lg text-sm font-semibold">Print</button>
+  </div>
+
+  <section id="howto" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">How to Use This Binder</h2>
+    <ul class="list-disc ml-6 text-sm space-y-1">
+      <li><strong>Policy:</strong> The rule or standard we follow (The "Why").</li>
+      <li><strong>Procedure:</strong> The step-by-step actions to take (The "How").</li>
+      <li><strong>Who to Call:</strong> Escalation matrix for the specific situation.</li>
+      <li><strong>Associated Forms:</strong> The exact document to pull from the Top 100 Forms Index (Section 10).</li>
+    </ul>
+  </section>
+
+  <section id="s1" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 1: Company Policies &amp; Ethics</h2>
+    <h3 class="font-semibold">SOP 1.1: Fair Housing &amp; Anti-Discrimination</h3>
+    <p class="text-sm"><strong>Policy:</strong> Zero tolerance for discrimination based on race, color, religion, sex, national origin, familial status, disability, sexual orientation, gender identity, source of income (Section 8), military status, or age (CA FEHA &amp; Federal FHA).</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>All advertising must be reviewed for discriminatory language.</li>
+      <li>Screening criteria (income, credit, criminal) must be applied uniformly to all applicants.</li>
+      <li>Reasonable Accommodation requests must be processed within 10 business days.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Compliance Officer / Legal Counsel.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/compliance/fair-housing-poster.html">#01 Fair Housing Poster</a>, <a class="form-link" href="../library/compliance/reasonable-accommodation-request.html">#02 Reasonable Accommodation Request</a>, <a class="form-link" href="../library/compliance/screening-criteria-matrix.html">#03 Screening Criteria Matrix</a>.</p>
+  </section>
+
+  <section id="s2" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 2: Pre-Leasing &amp; Marketing</h2>
+    <h3 class="font-semibold">SOP 2.1: Advertising &amp; Showings</h3>
+    <p class="text-sm"><strong>Policy:</strong> All listings must be accurate, include required disclosures, and be shown promptly and equally to all qualified prospects.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Verify unit is legally rentable (no active code violations).</li>
+      <li>Post listing with required disclosures (e.g., Registered Sex Offender database notice).</li>
+      <li>Agent must carry a copy of the Fair Housing poster during showings.</li>
+      <li>Log all inquiries and showings in the CRM within 24 hours.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Marketing Manager, Maintenance.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/tenant-lease/listing-agreement.html">#04 Listing Agreement</a>, <a class="form-link" href="../library/tenant-lease/showing-log.html">#05 Showing Log</a>, <a class="form-link" href="../library/tenant-lease/open-house-sign-in.html">#06 Open House Sign-in Sheet</a>.</p>
+
+    <h3 class="font-semibold">SOP 2.2: Application Processing</h3>
+    <p class="text-sm"><strong>Policy:</strong> Applications are processed first-come, first-served, based only on published, objective criteria. Application fees cannot exceed actual out-of-pocket costs (CA law).</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Collect completed application + ID + fee.</li>
+      <li>Run credit, criminal, and eviction history.</li>
+      <li>Verify income (3x rent minimum) via 2 recent pay stubs or bank statements.</li>
+      <li>Contact previous 2 landlords.</li>
+      <li>Issue Approval, Conditional Approval, or Denial letter in writing within 48 hours.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Owner (borderline override).</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/tenant-lease/rental-application.html">#07 Rental Application</a>, <a class="form-link" href="../library/tenant-lease/application-fee-receipt.html">#08 Application Fee Receipt</a>, <a class="form-link" href="../library/tenant-lease/adverse-action-notice.html">#09 Adverse Action Notice (Denial Letter)</a>.</p>
+  </section>
+
+  <section id="s3" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 3: Leasing &amp; Move-In</h2>
+    <h3 class="font-semibold">SOP 3.1: Lease Execution</h3>
+    <p class="text-sm"><strong>Policy:</strong> No tenant may occupy a unit without a fully executed lease and cleared funds.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Review lease terms with tenant (or provide summary).</li>
+      <li>Ensure all adult occupants sign the lease.</li>
+      <li>Collect Security Deposit (max 1 month's rent in CA since 7/1/2024; small-landlord exception up to 2 months) and First Month's Rent.</li>
+      <li>Provide tenant with move-in packet (rules, emergency contacts, utility setup info).</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Owner (lease clause deviations).</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/tenant-lease/residential-lease.html">#10 Residential Lease Agreement</a>, <a class="form-link" href="../library/compliance/lead-paint-disclosure.html">#11 Lead-Based Paint Disclosure (pre-1978)</a>, <a class="form-link" href="../library/compliance/bed-bug-disclosure.html">#12 Bed Bug Disclosure</a>, <a class="form-link" href="../library/tenant-lease/move-in-welcome-packet.html">#13 Move-In Welcome Packet</a>.</p>
+
+    <h3 class="font-semibold">SOP 3.2: Move-In Inspection</h3>
+    <p class="text-sm"><strong>Policy:</strong> A joint inspection must be offered to the tenant before or within 14 days of move-in to establish baseline condition (CA Civil Code § 1950.5).</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Schedule inspection with tenant.</li>
+      <li>Walk through unit with the checklist, noting all existing damage.</li>
+      <li>Take timestamped photos of all rooms and existing damage.</li>
+      <li>Have tenant sign the checklist. If they refuse, note "Tenant declined to sign" and have a witness sign.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Maintenance.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/tenant-lease/pre-occupancy-inspection-report.html">#14 Pre-Occupancy Inspection Report</a>, <a class="form-link" href="../library/tenant-lease/move-in-photo-log.html">#15 Photo Log Sheet</a>.</p>
+  </section>
+
+  <section id="s4" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 4: Ongoing Operations &amp; Maintenance</h2>
+    <h3 class="font-semibold">SOP 4.1: Work Order Triage &amp; Resolution</h3>
+    <p class="text-sm"><strong>Policy:</strong> All maintenance requests must be logged, prioritized, and resolved within mandated habitability timeframes.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li><strong>Log:</strong> Receive request. Create WO # immediately.</li>
+      <li><strong>Triage:</strong> Emergency (life/safety) dispatch within 2 hours; Urgent (habitability) within 24 hours; Routine within 3-5 business days.</li>
+      <li><strong>Assign:</strong> Dispatch to in-house staff or approved vendor.</li>
+      <li><strong>Verify:</strong> Manager must visually verify completion or receive photo proof.</li>
+      <li><strong>Close:</strong> Update tenant, close WO, process vendor invoice.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Approved Vendor, Owner (repair &gt; $500).</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/tenant-lease/tenant-complaint-log.html">#16 Maintenance Request Form</a>, <a class="form-link" href="../library/operations/work-order.html">#17 Work Order (In-House)</a>, <a class="form-link" href="../library/operations/vendor-work-order.html">#18 Vendor Work Order</a>, <a class="form-link" href="../library/compliance/notice-of-entry.html">#19 Right of Entry Notice (24-hr)</a>.</p>
+
+    <h3 class="font-semibold">SOP 4.2: Vendor Management</h3>
+    <p class="text-sm"><strong>Policy:</strong> No vendor may perform work without a valid CA CSLB license and current COI naming the property as additionally insured.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Before hiring, collect W-9, CSLB license #, and COI.</li>
+      <li>Verify license status on cslb.ca.gov.</li>
+      <li>Enter vendor into the approved database.</li>
+      <li>Set calendar alert for COI renewal 30 days before expiration.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Vendor, Owner.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/operations/vendor-application.html">#20 Vendor Application</a>, <a class="form-link" href="../library/operations/vendor-w9.html">#21 W-9 Form</a>, <a class="form-link" href="../library/operations/vendor-coi-verification.html">#22 COI Verification Checklist</a>, <a class="form-link" href="../library/operations/vendor-performance-evaluation.html">#23 Vendor Performance Evaluation</a>.</p>
+  </section>
+
+  <section id="s5" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 5: Financial Management</h2>
+    <h3 class="font-semibold">SOP 5.1: Rent Collection &amp; Delinquency</h3>
+    <p class="text-sm"><strong>Policy:</strong> Rent is due on the 1st, late on the 5th (or as specified in lease). Late fees must be reasonable and explicitly stated in the lease.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ul class="list-disc ml-6 text-sm space-y-1">
+      <li>Day 1-4: Send automated "Rent Due Soon" reminder.</li>
+      <li>Day 5: Assess late fee. Send "Late Rent Notice."</li>
+      <li>Day 8: Phone call to tenant.</li>
+      <li>Day 10: If no contact/payment, serve 3-Day Notice to Pay Rent or Quit.</li>
+      <li>Day 14: If notice expires unpaid, forward file to legal counsel for Unlawful Detainer.</li>
+    </ul>
+    <p class="text-sm"><strong>Who to Call:</strong> Tenant, Owner, Eviction Attorney.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/operations/payment-receipt.html">#24 Rent Receipt</a>, <a class="form-link" href="../library/tenant-lease/late-rent-notice.html">#25 Late Rent Notice</a>, <a class="form-link" href="../library/tenant-lease/three-day-notice.html">#26 3-Day Notice to Pay or Quit</a>, <a class="form-link" href="../library/payments/payment-plan-agreement.html">#27 Payment Plan Agreement</a>.</p>
+
+    <h3 class="font-semibold">SOP 5.2: Trust Accounting &amp; Commingling</h3>
+    <p class="text-sm"><strong>Policy:</strong> Owner and tenant funds must never be commingled with the property management company's operating funds.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>All rent/deposits go directly into the designated Trust (IOLTA) Account.</li>
+      <li>Management fees are only transferred to the Operating Account on the 5th of the month after the owner's statement is generated.</li>
+      <li>Monthly reconciliation must be completed by the 10th of the following month.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> CPA / Bookkeeper.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/management/owner-monthly-statement.html">#28 Monthly Owner Statement</a>, <a class="form-link" href="../library/management/trust-account-reconciliation.html">#29 Trust Account Reconciliation Sheet</a>, <a class="form-link" href="../library/payments/vendor-invoice-payment-request.html">#30 Vendor Invoice Payment Request</a>.</p>
+  </section>
+
+  <section id="s6" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 6: Tenant Relations &amp; Conflict</h2>
+    <h3 class="font-semibold">SOP 6.1: Noise &amp; Nuisance Complaints</h3>
+    <p class="text-sm"><strong>Policy:</strong> All tenants have a right to quiet enjoyment. Complaints must be investigated objectively.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Log complaint from Complainant.</li>
+      <li>Contact Respondent (accused tenant) without revealing Complainant's identity.</li>
+      <li>Issue formal "Lease Violation Warning" if behavior continues.</li>
+      <li>If a 3rd violation occurs, issue "3-Day Notice to Cure or Quit."</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Local Non-Emergency Police (after 10 PM).</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/tenant-lease/tenant-complaint-log.html">#31 Tenant Complaint Log</a>, <a class="form-link" href="../library/tenant-lease/lease-violation-warning.html">#32 Lease Violation Warning</a>, <a class="form-link" href="../library/tenant-lease/three-day-notice-cure-or-quit.html">#33 3-Day Notice to Cure or Quit</a>.</p>
+  </section>
+
+  <section id="s7" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 7: Move-Out &amp; Turnover</h2>
+    <h3 class="font-semibold">SOP 7.1: Move-Out Process &amp; Deposit Disposition</h3>
+    <p class="text-sm"><strong>Policy:</strong> Security deposits must be itemized and returned within 21 days of the tenant vacating (CA Civil Code § 1950.5).</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Receive Notice to Vacate. Acknowledge in writing.</li>
+      <li>Offer a Pre-Move-Out Inspection 14 days before departure.</li>
+      <li>Conduct Final Inspection after keys are returned. Compare to Move-In Checklist.</li>
+      <li>Obtain estimates/receipts for all deductions (no charge for normal wear and tear).</li>
+      <li>Mail the Itemized Statement and remaining deposit via certified mail within 21 days.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Turnover Maintenance Crew.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/tenant-lease/notice-to-vacate.html">#34 Notice to Vacate (Tenant)</a>, <a class="form-link" href="../library/tenant-lease/pre-move-out-inspection-offer.html">#35 Pre-Move-Out Inspection Offer</a>, <a class="form-link" href="../library/tenant-lease/final-move-out-inspection-report.html">#36 Final Move-Out Inspection Report</a>, <a class="form-link" href="../library/tenant-lease/security-deposit-itemization.html">#37 Security Deposit Itemized Disposition Statement</a>.</p>
+  </section>
+
+  <section id="s8" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 8: Emergency Response Matrix (CRITICAL)</h2>
+    <p class="text-sm mb-3">Print this section in red and keep it on the desk of every on-site manager.</p>
+    <div class="overflow-x-auto">
+    <table class="text-sm">
+      <tr><th>Emergency Scenario</th><th>Immediate Action</th><th>Who to Call (In Order)</th><th>Required Form</th></tr>
+      <tr><td>Fire / Smoke</td><td>1. Evacuate building. 2. Call 911. 3. Do NOT re-enter. 4. Shut off gas if safe.</td><td>1. 911<br>2. Fire Dept<br>3. Owner<br>4. Insurance Agent</td><td><a class="form-link" href="../library/compliance/incident-accident-report.html">#38 Incident/Accident Report</a></td></tr>
+      <tr><td>Major Water Leak / Flood</td><td>1. Shut off main water valve. 2. Move belongings if safe. 3. Extract water.</td><td>1. Emergency Water Mitigation Vendor<br>2. Owner<br>3. Insurance</td><td><a class="form-link" href="../library/compliance/incident-accident-report.html">#38 Incident Report</a>, <a class="form-link" href="../library/operations/vendor-work-order.html">#18 Vendor WO</a></td></tr>
+      <tr><td>Gas Leak Smell</td><td>1. Evacuate immediately. 2. Do NOT use phones, switches, or flames. 3. Open doors on way out.</td><td>1. 911<br>2. Gas Company<br>3. Owner</td><td><a class="form-link" href="../library/compliance/incident-accident-report.html">#38 Incident Report</a></td></tr>
+      <tr><td>No Heat (Winter) / No AC (Extreme Heat)</td><td>1. Verify thermostat settings. 2. Dispatch HVAC vendor immediately.</td><td>1. Approved HVAC Vendor<br>2. Owner (if &gt;$500)</td><td><a class="form-link" href="../library/operations/work-order.html">#17 Work Order</a></td></tr>
+      <tr><td>Violent Tenant / Domestic Dispute</td><td>1. Do NOT intervene physically. 2. Evacuate staff/other tenants. 3. Lock down if necessary.</td><td>1. 911<br>2. Owner<br>3. Legal Counsel</td><td><a class="form-link" href="../library/compliance/incident-accident-report.html">#38 Incident Report</a>, <a class="form-link" href="../library/compliance/restraining-order-notice.html">#39 Restraining Order Notice</a></td></tr>
+      <tr><td>Death in Unit</td><td>1. Call 911/Coroner. 2. Secure the unit. 3. Do NOT remove belongings without release.</td><td>1. 911 / Coroner<br>2. Owner<br>3. Legal Counsel</td><td><a class="form-link" href="../library/compliance/incident-accident-report.html">#38 Incident Report</a>, <a class="form-link" href="../library/compliance/estate-executor-contact.html">#40 Estate/Executor Contact Form</a></td></tr>
+      <tr><td>Natural Disaster (Earthquake)</td><td>1. Drop, Cover, Hold On. 2. Evacuate to open area. 3. Check gas leaks/injuries. 4. Assess structural damage.</td><td>1. 911 (if injuries)<br>2. Structural Engineer<br>3. Owner</td><td><a class="form-link" href="../library/compliance/incident-accident-report.html">#38 Incident Report</a>, <a class="form-link" href="../library/compliance/post-disaster-unit-assessment.html">#41 Post-Disaster Unit Assessment</a></td></tr>
+    </table>
+    </div>
+    <p class="text-xs text-gray-400 mt-2">Note: Some emergency forms (#39-#41, restraining order notice, estate/executor contact, post-disaster assessment) are placeholders not yet in the library; add as needed per SOP content policy.</p>
+  </section>
+
+  <section id="s9" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 9: Legal, Compliance &amp; Risk Management</h2>
+    <h3 class="font-semibold">SOP 9.1: Eviction &amp; Lockout Protocol</h3>
+    <p class="text-sm"><strong>Policy:</strong> NEVER perform a "self-help" eviction (changing locks, shutting off utilities, removing belongings). Illegal (CA Civil Code § 789.3); severe penalties.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Serve proper legal notice (3-day, 30-day, or 60-day) via certified mail AND posting.</li>
+      <li>Wait for the cure period to expire.</li>
+      <li>If not cured, provide all documentation to the designated Eviction Attorney.</li>
+      <li>Attorney files Unlawful Detainer (UD).</li>
+      <li>Only the County Sheriff, with a Writ of Possession, may physically remove a tenant.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Designated Eviction Attorney.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/compliance/proof-of-service.html">#42 Proof of Service</a>, <a class="form-link" href="../library/compliance/attorney-referral-form.html">#43 Attorney Referral Form</a>, <a class="form-link" href="../library/compliance/sheriff-lockout-coordination.html">#44 Sheriff Lockout Coordination Form</a>.</p>
+
+    <h3 class="font-semibold">SOP 9.2: Rent Control &amp; Just Cause (AB 1482 / Local RSO)</h3>
+    <p class="text-sm"><strong>Policy:</strong> No rent increase may exceed the legal cap (AB 1482: 5% + CPI or 10%, whichever is lower; LA RSO: 3% for 7/1/2026-6/30/2027). No-fault evictions require relocation assistance.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Before any rent increase, verify exemption status and calculate max allowable increase.</li>
+      <li>Ensure proper notice period (30 days for ≤10%, 90 days for &gt;10%).</li>
+      <li>For no-fault terminations, issue relocation payment within 15 days of notice.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Compliance Officer / Owner.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/compliance/rent-increase-justification-worksheet.html">#45 Rent Increase Notice (AB 1482/RSO Compliant)</a>, <a class="form-link" href="../library/compliance/relocation-assistance-authorization.html">#46 Relocation Assistance Payment Authorization</a>.</p>
+  </section>
+
+  <section id="s10" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 10: The Forms Index (112)</h2>
+    <p class="text-sm mb-3">Mapped to the SOP sections above for rapid retrieval. Click a form to open it.</p>
+    <div class="text-sm space-y-2">
+      <p><strong>1. Company &amp; HR (Forms 01-10):</strong>
+        <a class="form-link" href="../library/compliance/fair-housing-poster.html">01 Fair Housing Poster</a> |
+        <a class="form-link" href="../library/compliance/reasonable-accommodation-request.html">02 Reasonable Accommodation Request</a> |
+        <a class="form-link" href="../library/compliance/screening-criteria-matrix.html">03 Screening Criteria Matrix</a> |
+        <a class="form-link" href="../library/employment/employee-handbook-acknowledgment.html">04 Employee Handbook Acknowledgment</a> |
+        <a class="form-link" href="../library/employment/manager-employment-agreement.html">05 Resident Manager Employment Agreement</a> |
+        <a class="form-link" href="../library/employment/lodging-credit-agreement.html">06 Lodging Credit Agreement</a> |
+        <a class="form-link" href="../library/employment/meal-break-waiver.html">07 Meal/Rest Break Waiver</a> |
+        <a class="form-link" href="../library/employment/time-log.html">08 Time Log Sheet</a> |
+        <a class="form-link" href="../library/employment/pay-stub.html">09 Itemized Pay Stub</a> |
+        <a class="form-link" href="../library/employment/expense-reimbursement-request.html">10 Expense Reimbursement Request</a>
+      </p>
+      <p><strong>2. Marketing &amp; Leasing (Forms 11-25):</strong>
+        <a class="form-link" href="../library/tenant-lease/listing-agreement.html">11 Listing Agreement</a> |
+        <a class="form-link" href="../library/tenant-lease/showing-log.html">12 Showing Log</a> |
+        <a class="form-link" href="../library/tenant-lease/open-house-sign-in.html">13 Open House Sign-In</a> |
+        <a class="form-link" href="../library/tenant-lease/rental-application.html">14 Rental Application</a> |
+        <a class="form-link" href="../library/tenant-lease/application-fee-receipt.html">15 Application Fee Receipt</a> |
+        <a class="form-link" href="../library/tenant-lease/income-verification-form.html">16 Income Verification Form</a> |
+        <a class="form-link" href="../library/tenant-lease/landlord-reference-check.html">17 Landlord Reference Check</a> |
+        <a class="form-link" href="../library/tenant-lease/adverse-action-notice.html">18 Adverse Action Notice</a> |
+        <a class="form-link" href="../library/tenant-lease/residential-lease.html">19 Lease (Residential)</a> |
+        <a class="form-link" href="../library/tenant-lease/commercial-lease.html">20 Lease (Commercial)</a> |
+        <a class="form-link" href="../library/tenant-lease/roommate-agreement.html">21 Roommate/Joint Tenant Agreement</a> |
+        <a class="form-link" href="../library/tenant-lease/pet-addendum.html">22 Pet Agreement &amp; Addendum</a> |
+        <a class="form-link" href="../library/tenant-lease/parking-space-assignment.html">23 Parking Space Assignment</a> |
+        <a class="form-link" href="../library/tenant-lease/storage-unit-addendum.html">24 Storage Unit Addendum</a> |
+        <a class="form-link" href="../library/tenant-lease/move-in-welcome-packet.html">25 Move-In Welcome Packet</a>
+      </p>
+      <p><strong>3. Disclosures &amp; Move-In (Forms 26-35):</strong>
+        <a class="form-link" href="../library/compliance/lead-paint-disclosure.html">26 Lead-Based Paint Disclosure</a> |
+        <a class="form-link" href="../library/compliance/bed-bug-disclosure.html">27 Bed Bug History Disclosure</a> |
+        <a class="form-link" href="../library/compliance/mold-disclosure.html">28 Mold Disclosure</a> |
+        <a class="form-link" href="../library/compliance/sex-offender-database-notice.html">29 Registered Sex Offender Database Notice</a> |
+        <a class="form-link" href="../library/compliance/utility-responsibility-disclosure.html">30 Utility Responsibility Disclosure</a> |
+        <a class="form-link" href="../library/tenant-lease/pre-occupancy-inspection-report.html">31 Pre-Occupancy Inspection Report</a> |
+        <a class="form-link" href="../library/tenant-lease/move-in-photo-log.html">32 Move-In Photo Log</a> |
+        <a class="form-link" href="../library/tenant-lease/keys-access-device-receipt.html">33 Keys &amp; Access Device Receipt</a> |
+        <a class="form-link" href="../library/tenant-lease/garage-door-opener-receipt.html">34 Garage Door Opener Receipt</a> |
+        <a class="form-link" href="../library/compliance/smoke-co-detector-acknowledgment.html">35 Smoke/CO Detector Acknowledgment</a>
+      </p>
+      <p><strong>4. Maintenance &amp; Operations (Forms 36-50):</strong>
+        <a class="form-link" href="../library/operations/maintenance-request-form.html">36 Maintenance Request Form</a> |
+        <a class="form-link" href="../library/operations/work-order.html">37 Work Order (In-House)</a> |
+        <a class="form-link" href="../library/operations/vendor-work-order.html">38 Vendor Work Order</a> |
+        <a class="form-link" href="../library/compliance/notice-of-entry.html">39 24-Hour Right of Entry Notice</a> |
+        <a class="form-link" href="../library/operations/emergency-maintenance-authorization.html">40 Emergency Maintenance Authorization</a> |
+        <a class="form-link" href="../library/operations/preventive-maintenance-checklist.html">41 Preventive Maintenance Checklist</a> |
+        <a class="form-link" href="../library/operations/vendor-application.html">42 Vendor Application</a> |
+        <a class="form-link" href="../library/operations/vendor-w9.html">43 Vendor W-9</a> |
+        <a class="form-link" href="../library/operations/vendor-coi-verification.html">44 COI Verification Checklist</a> |
+        <a class="form-link" href="../library/operations/vendor-performance-evaluation.html">45 Vendor Performance Evaluation</a> |
+        <a class="form-link" href="../library/operations/capital-improvement-request.html">46 Capital Improvement Request</a> |
+        <a class="form-link" href="../library/operations/unit-turnover-checklist.html">47 Unit Turnover Checklist</a> |
+        <a class="form-link" href="../library/operations/pool-spa-service-log.html">48 Pool/Spa Service Log</a> |
+        <a class="form-link" href="../library/operations/elevator-maintenance-log.html">49 Elevator Maintenance Log</a> |
+        <a class="form-link" href="../library/operations/landscape-service-log.html">50 Landscape Service Log</a>
+      </p>
+      <p><strong>5. Financial &amp; Accounting (Forms 51-65):</strong>
+        <a class="form-link" href="../library/operations/payment-receipt.html">51 Rent Receipt</a> |
+        <a class="form-link" href="../library/tenant-lease/late-rent-notice.html">52 Late Rent Notice</a> |
+        <a class="form-link" href="../library/payments/payment-plan-agreement.html">53 Payment Plan Agreement</a> |
+        <a class="form-link" href="../library/payments/nsf-check-notice.html">54 NSF Check Notice &amp; Fee</a> |
+        <a class="form-link" href="../library/management/owner-monthly-statement.html">55 Monthly Owner Statement</a> |
+        <a class="form-link" href="../library/management/trust-account-reconciliation.html">56 Trust Account Reconciliation Sheet</a> |
+        <a class="form-link" href="../library/payments/vendor-invoice-payment-request.html">57 Vendor Invoice Payment Request</a> |
+        <a class="form-link" href="../library/management/owner-reserve-fund-request.html">58 Owner Reserve Fund Request</a> |
+        <a class="form-link" href="../library/management/cam-reconciliation.html">59 CAM Reconciliation</a> |
+        <a class="form-link" href="../library/management/annual-budget-proposal.html">60 Annual Budget Proposal</a> |
+        <a class="form-link" href="../library/management/mileage-log.html">61 Mileage Log</a> |
+        <a class="form-link" href="../library/management/petty-cash-voucher.html">62 Petty Cash Voucher</a> |
+        <a class="form-link" href="../library/payments/refund-request-form.html">63 Refund Request Form</a> |
+        <a class="form-link" href="../library/payments/ach-payment-authorization.html">64 ACH Authorization Form</a> |
+        <a class="form-link" href="../library/payments/card-payment-authorization.html">65 Credit Card Payment Authorization</a>
+      </p>
+      <p><strong>6. Tenant Relations &amp; Violations (Forms 66-75):</strong>
+        <a class="form-link" href="../library/tenant-lease/tenant-complaint-log.html">66 Tenant Complaint Log</a> |
+        <a class="form-link" href="../library/tenant-lease/lease-violation-warning.html">67 Lease Violation Warning (1st Offense)</a> |
+        <a class="form-link" href="../library/tenant-lease/three-day-notice-cure-or-quit.html">68 3-Day Notice to Cure or Quit (Violation)</a> |
+        <a class="form-link" href="../library/tenant-lease/three-day-notice.html">69 3-Day Notice to Pay Rent or Quit</a> |
+        <a class="form-link" href="../library/tenant-lease/notice-change-in-terms.html">70 30-Day Notice of Change in Terms</a> |
+        <a class="form-link" href="../library/tenant-lease/termination-notice.html">71 30-Day Notice to Vacate (&lt;1 yr)</a> |
+        <a class="form-link" href="../library/tenant-lease/termination-notice.html">72 60-Day Notice to Vacate (≥1 yr)</a> |
+        <a class="form-link" href="../library/compliance/notice-of-entry.html">73 Notice of Entry for Inspections</a> |
+        <a class="form-link" href="../library/tenant-lease/noise-disturbance-warning.html">74 Noise Disturbance Warning</a> |
+        <a class="form-link" href="../library/tenant-lease/unauthorized-occupant-pet-notice.html">75 Unauthorized Occupant/Pet Notice</a>
+      </p>
+      <p><strong>7. Move-Out &amp; Deposits (Forms 76-85):</strong>
+        <a class="form-link" href="../library/tenant-lease/notice-to-vacate.html">76 Notice to Vacate (Tenant)</a> |
+        <a class="form-link" href="../library/tenant-lease/pre-move-out-inspection-offer.html">77 Pre-Move-Out Inspection Offer</a> |
+        <a class="form-link" href="../library/tenant-lease/final-move-out-inspection-report.html">78 Final Move-Out Inspection Report</a> |
+        <a class="form-link" href="../library/tenant-lease/security-deposit-itemization.html">79 Security Deposit Itemized Disposition Statement</a> |
+        <a class="form-link" href="../library/tenant-lease/forwarding-address-confirmation.html">80 Forwarding Address Confirmation</a> |
+        <a class="form-link" href="../library/tenant-lease/key-return-walkthrough.html">81 Key Return &amp; Final Walkthrough Sign-off</a> |
+        <a class="form-link" href="../library/tenant-lease/abandoned-property-notice.html">82 Abandoned Property Notice (CA § 1980)</a> |
+        <a class="form-link" href="../library/tenant-lease/abandoned-property-inventory.html">83 Storage of Abandoned Property Inventory</a> |
+        <a class="form-link" href="../library/tenant-lease/abandoned-property-disposal.html">84 Disposal of Abandoned Property Notice</a> |
+        <a class="form-link" href="../library/tenant-lease/lease-renewal.html">85 Lease Renewal Offer</a>
+      </p>
+      <p><strong>8. Legal, Compliance &amp; Risk (Forms 86-95):</strong>
+        <a class="form-link" href="../library/compliance/proof-of-service.html">86 Proof of Service (Posting &amp; Mailing)</a> |
+        <a class="form-link" href="../library/compliance/attorney-referral-form.html">87 Attorney Referral Form (Unlawful Detainer)</a> |
+        <a class="form-link" href="../library/compliance/sheriff-lockout-coordination.html">88 Sheriff Lockout Coordination Form</a> |
+        <a class="form-link" href="../library/compliance/subpoena-response-log.html">89 Subpoena Response Log</a> |
+        <a class="form-link" href="../library/compliance/incident-accident-report.html">90 Incident / Accident Report</a> |
+        <a class="form-link" href="../library/compliance/workplace-injury-report.html">91 Workplace Injury Report (OSHA)</a> |
+        <a class="form-link" href="../library/compliance/reasonable-accommodation-approval-denial.html">92 Reasonable Accommodation Approval/Denial</a> |
+        <a class="form-link" href="../library/compliance/rent-increase-justification-worksheet.html">93 Rent Increase Justification Worksheet (AB 1482)</a> |
+        <a class="form-link" href="../library/compliance/relocation-assistance-authorization.html">94 Relocation Assistance Payment Authorization</a> |
+        <a class="form-link" href="../library/compliance/data-breach-notification.html">95 Data Breach Notification Template</a>
+      </p>
+      <p><strong>9. Specialized / Manager Specific (Forms 96-100):</strong>
+        <a class="form-link" href="../library/management/on-call-duty-log.html">96 On-Call Duty Log</a> |
+        <a class="form-link" href="../library/management/after-hours-emergency-call-log.html">97 After-Hours Emergency Call Log</a> |
+        <a class="form-link" href="../library/management/manager-overtime-authorization.html">98 Manager Overtime Authorization Form</a> |
+        <a class="form-link" href="../library/management/property-condition-audit.html">99 Property Condition Audit (Annual)</a> |
+        <a class="form-link" href="../library/management/sop-acknowledgment-signoff.html">100 SOP Acknowledgment &amp; Training Sign-off</a>
+      </p>
+      <p><strong>10. High-Value Systems (Forms 101-112):</strong>
+        <a class="form-link" href="../library/compliance/security-access-control-log.html">101 Security &amp; Access Control Log</a> |
+        <a class="form-link" href="../library/operations/energy-water-usage-log.html">102 Energy &amp; Water Usage Log</a> |
+        <a class="form-link" href="../library/operations/pest-ipm-service-log.html">103 IPM Pest Service Log</a> |
+        <a class="form-link" href="../library/compliance/insurance-claim-report.html">104 Insurance Claim Report</a> |
+        <a class="form-link" href="../library/compliance/cybersecurity-incident-report.html">105 Cybersecurity Incident Report</a> |
+        <a class="form-link" href="../library/management/business-continuity-checklist.html">106 Business Continuity Checklist</a> |
+        <a class="form-link" href="../library/management/tenant-satisfaction-survey.html">107 Tenant Satisfaction Survey</a> |
+        <a class="form-link" href="../library/management/kpi-performance-report.html">108 KPI &amp; Performance Report</a> |
+        <a class="form-link" href="../library/management/staff-training-plan.html">109 Staff Training Plan</a> |
+        <a class="form-link" href="../library/management/quality-assurance-audit.html">110 Quality Assurance Audit</a> |
+        <a class="form-link" href="../library/compliance/ada-accessibility-audit.html">111 ADA Accessibility Audit</a> |
+        <a class="form-link" href="../library/operations/vendor-procurement-scorecard.html">112 Vendor Procurement Scorecard</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="s11" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Section 11: High-Value Systems &amp; Programs</h2>
+    <p class="text-sm mb-3">Systems that raise property value, reduce risk, and improve tenant experience. Each follows the Policy / Procedure / Who to Call / Forms structure.</p>
+
+    <h3 class="font-semibold">SOP 11.1: Security &amp; Access Control System</h3>
+    <p class="text-sm"><strong>Policy:</strong> Control access to buildings, units, and common areas; log all key and device issuance; review access events monthly.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Issue keys/access devices only to authorized persons; record in the access log.</li>
+      <li>Change locks or revoke devices on move-out, staff change, or loss.</li>
+      <li>Review access logs monthly for anomalies; escalate suspicious events.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Security vendor, Owner, Legal Counsel.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/compliance/security-access-control-log.html">#101 Security &amp; Access Control Log</a>, <a class="form-link" href="../library/tenant-lease/keys-access-device-receipt.html">#33 Keys &amp; Access Device Receipt</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.2: Smart Building, Energy &amp; Water Management</h3>
+    <p class="text-sm"><strong>Policy:</strong> Track energy and water use, find waste, and act on anomalies to cut cost and meet codes.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Record monthly utility readings per building.</li>
+      <li>Compare to prior year and flag spikes over 10%.</li>
+      <li>Schedule efficiency upgrades; verify savings after 3 months.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Utility provider, HVAC vendor, Owner.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/operations/energy-water-usage-log.html">#102 Energy &amp; Water Usage Log</a>, <a class="form-link" href="../library/operations/capital-improvement-request.html">#46 Capital Improvement Request</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.3: Pest Management (IPM) &amp; Environmental Health</h3>
+    <p class="text-sm"><strong>Policy:</strong> Use integrated pest management; log all treatments; protect habitability and health.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Inspect on complaint and on a set schedule.</li>
+      <li>Apply least-toxic methods first; escalate only if needed.</li>
+      <li>Notify tenants before treatment; log date, product, and area.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Licensed pest control vendor, Maintenance.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/operations/pest-ipm-service-log.html">#103 IPM Pest Service Log</a>, <a class="form-link" href="../library/compliance/mold-disclosure.html">#28 Mold Disclosure</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.4: Insurance, Risk &amp; Claims Management</h3>
+    <p class="text-sm"><strong>Policy:</strong> Keep coverage current; report claims fast; document loss and mitigation.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Review policies annually with the broker.</li>
+      <li>Report any incident within 24 hours to the carrier.</li>
+      <li>Keep photos, receipts, and the incident report on file.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Insurance broker, Owner, Legal Counsel.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/compliance/insurance-claim-report.html">#104 Insurance Claim Report</a>, <a class="form-link" href="../library/compliance/incident-accident-report.html">#90 Incident / Accident Report</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.5: Data Privacy, Cybersecurity &amp; Records Retention</h3>
+    <p class="text-sm"><strong>Policy:</strong> Protect tenant and owner data; report breaches; retain records per law.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Limit data access by role; use strong passwords and MFA.</li>
+      <li>Report any suspected breach the same day.</li>
+      <li>Follow the retention schedule; destroy records securely when due.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> IT support, Compliance Officer, Legal Counsel.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/compliance/cybersecurity-incident-report.html">#105 Cybersecurity Incident Report</a>, <a class="form-link" href="../library/compliance/data-breach-notification.html">#95 Data Breach Notification Template</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.6: Business Continuity &amp; Disaster Recovery</h3>
+    <p class="text-sm"><strong>Policy:</strong> Keep a tested plan to keep operations running through outages and disasters.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Maintain an emergency contact tree and backup vendors.</li>
+      <li>Back up data off-site; test restore twice a year.</li>
+      <li>Run a tabletop drill annually and update the plan.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Owner, Emergency services, IT support.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/management/business-continuity-checklist.html">#106 Business Continuity Checklist</a>, <a class="form-link" href="../library/compliance/post-disaster-unit-assessment.html">#41 Post-Disaster Unit Assessment</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.7: Tenant Experience &amp; Communication</h3>
+    <p class="text-sm"><strong>Policy:</strong> Communicate clearly and often; measure satisfaction; act on feedback.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Send a welcome packet and a 30-day check-in.</li>
+      <li>Run an annual satisfaction survey.</li>
+      <li>Track and close all tenant feedback within 14 days.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Manager, Owner.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/management/tenant-satisfaction-survey.html">#107 Tenant Satisfaction Survey</a>, <a class="form-link" href="../library/tenant-lease/move-in-welcome-packet.html">#25 Move-In Welcome Packet</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.8: Revenue Management, Reporting &amp; KPIs</h3>
+    <p class="text-sm"><strong>Policy:</strong> Track rent roll, vacancy, and costs; report to owners monthly; act on trends.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Run the rent roll and vacancy report monthly.</li>
+      <li>Review delinquency and collection rates.</li>
+      <li>Send the owner statement with KPIs by the 5th.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Bookkeeper, Owner.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/management/kpi-performance-report.html">#108 KPI &amp; Performance Report</a>, <a class="form-link" href="../library/management/owner-monthly-statement.html">#28 Monthly Owner Statement</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.9: Staff Training, Development &amp; Performance</h3>
+    <p class="text-sm"><strong>Policy:</strong> Train all staff on SOPs; track completion; review performance yearly.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Onboard new staff with the SOP binder and Form #100.</li>
+      <li>Set annual training goals; log completion.</li>
+      <li>Review performance and document feedback.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Manager, Owner.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/management/staff-training-plan.html">#109 Staff Training Plan</a>, <a class="form-link" href="../library/management/sop-acknowledgment-signoff.html">#100 SOP Acknowledgment &amp; Training Sign-off</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.10: Quality Assurance, Audits &amp; Inspections</h3>
+    <p class="text-sm"><strong>Policy:</strong> Audit properties and processes on a set schedule; fix findings and track closure.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Run a property condition audit annually.</li>
+      <li>Score findings; assign owners and due dates.</li>
+      <li>Verify closure and report to owners.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Manager, Owner, Compliance Officer.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/management/quality-assurance-audit.html">#110 Quality Assurance Audit</a>, <a class="form-link" href="../library/management/property-condition-audit.html">#99 Property Condition Audit (Annual)</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.11: Accessibility &amp; ADA Compliance</h3>
+    <p class="text-sm"><strong>Policy:</strong> Remove barriers; log accommodation requests; audit annually.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Respond to accommodation requests within 10 business days.</li>
+      <li>Inspect common areas for barriers annually.</li>
+      <li>Track fixes and verify completion.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Compliance Officer, Owner, ADA consultant.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/compliance/ada-accessibility-audit.html">#111 ADA Accessibility Audit</a>, <a class="form-link" href="../library/compliance/reasonable-accommodation-request.html">#02 Reasonable Accommodation Request</a>.</p>
+
+    <h3 class="font-semibold">SOP 11.12: Vendor Procurement &amp; Contract Management</h3>
+    <p class="text-sm"><strong>Policy:</strong> Bid and score vendors; keep contracts current; review performance yearly.</p>
+    <p class="text-sm"><strong>Procedure:</strong></p>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li>Collect at least 3 bids for jobs over $5,000.</li>
+      <li>Score bids on price, quality, and references.</li>
+      <li>Sign a written contract; review performance annually.</li>
+    </ol>
+    <p class="text-sm"><strong>Who to Call:</strong> Manager, Owner.</p>
+    <p class="text-sm"><strong>Forms:</strong> <a class="form-link" href="../library/operations/vendor-procurement-scorecard.html">#112 Vendor Procurement Scorecard</a>, <a class="form-link" href="../library/operations/vendor-performance-evaluation.html">#45 Vendor Performance Evaluation</a>.</p>
+  </section>
+
+  <section id="verify" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Compliance Verification (2026)</h2>
+    <p class="text-sm mb-2">Statements in this SOP were checked against California sources for 2026:</p>
+    <ul class="list-disc ml-6 text-sm space-y-1">
+      <li>CA minimum wage: $16.90/hour effective 1/1/2026 (DIR).</li>
+      <li>Security deposit: max 1 month's rent since 7/1/2024 (AB 12, CC § 1950.5); small-landlord exception up to 2 months (individual/LLC owning ≤2 properties, ≤4 units total); never from service members; pre-7/1/2024 deposits unaffected.</li>
+      <li>Application screening fee: actual out-of-pocket cost, capped at $30 base adjusted for CPI since 1998 (approx. $65 in 2026).</li>
+      <li>AB 1482 rent cap: 5% + CPI or 10%, whichever is lower, over 12 months; max 2 increases per 12 months; sunsets 1/1/2030; 2026 regional caps 8.1%-8.8% (8/1/2026-7/31/2027).</li>
+      <li>LA RSO: 3% for 7/1/2026-6/30/2027; new 90%-of-CPI formula (1%-4% band) effective 2/2/2026; no utility add-on.</li>
+      <li>Wage Order 5 lodging credit caps (2026): room alone $79.46/week; shared $65.59/week; apartment 2/3 of ordinary rental value, max $954.43/month (single) / $1,411.85/month (couple).</li>
+      <li>Habitability (from 1/1/2026): working stove and refrigerator are part of a habitable dwelling.</li>
+      <li>Security deposit return: 21 days (CC § 1950.5); notice of entry: 24 hours (CC § 1954).</li>
+    </ul>
+    <p class="text-xs text-gray-400 mt-2">Re-verify all figures before use; laws change. Update this section when values change.</p>
+  </section>
+
+  <section id="best" class="sop-section">
+    <h2 class="text-xl font-bold mb-2">Implementation Best Practices</h2>
+    <ol class="list-decimal ml-6 text-sm space-y-1">
+      <li><strong>Red Folder Rule:</strong> The Emergency Response Matrix (Section 8) and key legal notices should be printed in a physical, highly visible red folder on the manager's desk.</li>
+      <li><strong>Digital + Physical:</strong> Certain legal documents (Notices to Vacate, 3-Day Notices) must be physically posted on the door and sent via certified mail.</li>
+      <li><strong>Annual SOP Training:</strong> Require all on-site managers and owners to sign Form #100 (SOP Acknowledgment) annually.</li>
+      <li><strong>Audit Trail:</strong> Every form generated or action taken must be logged in the PropertyGuard immutable audit trail with a timestamp and user ID.</li>
+    </ol>
+  </section>
+</main>
+<script>
+(function(){
+  function filter(q){
+    q = (q||'').toLowerCase();
+    document.querySelectorAll('.sop-section').forEach(function(sec){
+      var txt = sec.textContent.toLowerCase();
+      sec.style.display = (!q || txt.indexOf(q)!==-1) ? '' : 'none';
+    });
+  }
+  var a = document.getElementById('sop-search');
+  var b = document.getElementById('sop-search-main');
+  if(a) a.addEventListener('input', function(){ filter(a.value); if(b) b.value=a.value; });
+  if(b) b.addEventListener('input', function(){ filter(b.value); if(a) a.value=b.value; });
+  var p = document.getElementById('sop-print');
+  if(p) p.addEventListener('click', function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
+"""
