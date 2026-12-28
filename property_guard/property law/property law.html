@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyGuard — California Property Law</title>
+<link rel="stylesheet" href="../css/propertyguard.css">
+<script src="../css/style-engine.js"></script>
+<style>
+:root { --ink:#1c1b18; --muted:#5b574d; --paper:#f5f1e6; --panel:#fffdf7; --line:#d9d1bc; --gold:#8a6a1f; --gold-soft:#f1e6c8; --side:#171614; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:'Inter', system-ui, sans-serif; line-height:1.5; }
+.law-shell { display:grid; grid-template-columns:310px minmax(0,1fr); min-height:100vh; }
+.law-side { background:var(--side); color:#e9e4d6; padding:22px 18px 40px; position:sticky; top:0; align-self:start; max-height:100vh; overflow-y:auto; }
+.law-brand { display:flex; gap:10px; align-items:center; margin-bottom:18px; }
+.law-mark { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#f4e4c1,#d4af37 55%,#b8941f); color:#171614; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:15px; }
+.law-brand strong { display:block; font-size:15px; }
+.law-brand small { color:#b9b29f; font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+.law-search-label { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#b9b29f; margin:0 0 6px 2px; }
+#law-search { width:100%; padding:10px 12px; border-radius:9px; border:1px solid #3a362e; background:#23211d; color:#fff; font-size:14px; outline:none; }
+#law-search:focus { border-color:#d4af37; }
+.side-head { font-size:11px; text-transform:uppercase; letter-spacing:.09em; color:#b9b29f; margin:20px 2px 8px; }
+.law-nav-link { display:flex; justify-content:space-between; gap:8px; padding:7px 9px; border-radius:7px; color:#dcd6c6; text-decoration:none; font-size:13px; }
+.law-nav-link:hover { background:rgba(212,175,55,.14); color:#f4e4c1; }
+.law-nav-n { color:#9c9480; font-size:11px; }
+.law-jump a { display:block; padding:5px 9px; color:#d4af37; text-decoration:none; font-size:13px; }
+.law-jump a:hover { text-decoration:underline; }
+.law-main { padding:34px clamp(18px, 4vw, 56px) 70px; max-width:1180px; }
+.law-eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:11px; color:var(--gold); font-weight:700; margin:0 0 8px; }
+.law-hero h1 { font-family:'Playfair Display', Georgia, serif; font-size:clamp(30px, 4vw, 46px); line-height:1.1; margin:0 0 12px; }
+.law-lede { font-size:16px; color:var(--muted); max-width:760px; margin:0 0 18px; }
+#law-stats { display:flex; flex-wrap:wrap; gap:10px 22px; font-size:13px; color:var(--muted); margin-bottom:16px; }
+#law-stats strong { color:var(--ink); font-size:15px; }
+.law-notice { background:#fff8e6; border:1px solid #e2c98f; border-left:5px solid var(--gold); border-radius:8px; padding:12px 16px; font-size:13px; color:#4a3d1f; margin-bottom:22px; }
+.law-filterbar { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:22px; }
+.law-filterbar-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+#law-clear { border:1px solid var(--gold); background:#fff; color:var(--gold); border-radius:7px; padding:3px 10px; font-size:12px; cursor:pointer; }
+#law-clear:hover { background:var(--gold-soft); }
+#law-tag-bar { display:flex; flex-wrap:wrap; gap:6px; max-height:150px; overflow-y:auto; }
+.tag { border:1px solid var(--line); background:#fff; color:#4b473d; border-radius:999px; padding:3px 9px; font-size:12px; cursor:pointer; font-family:inherit; }
+.tag:hover { border-color:var(--gold); color:var(--gold); }
+.tag.active { background:var(--gold); border-color:var(--gold); color:#fff; }
+.tag-n { opacity:.65; font-size:11px; }
+.tag-lg { font-size:12.5px; }
+.law-topic { margin:0 0 34px; scroll-margin-top:16px; }
+.law-topic-head { display:flex; align-items:baseline; gap:12px; border-bottom:2px solid var(--ink); padding-bottom:6px; }
+.law-topic-head h2 { font-family:'Playfair Display', Georgia, serif; font-size:24px; margin:0; }
+.law-count { font-size:12px; color:var(--muted); }
+.law-topic-blurb { color:var(--muted); font-size:13.5px; margin:8px 0 14px; }
+.law-cards { display:grid; gap:12px; }
+.law-card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; scroll-margin-top:16px; }
+.law-card:target { outline:2px solid var(--gold); }
+.law-card-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:8px; }
+.law-card-head h3 { margin:0; font-size:16px; }
+.law-card-head h3 a { color:var(--ink); text-decoration:none; }
+.law-card-head h3 a:hover { color:var(--gold); text-decoration:underline; }
+.law-code { font-size:11px; font-weight:600; color:var(--gold); background:var(--gold-soft); border-radius:5px; padding:2px 6px; white-space:nowrap; }
+.law-cites { border-left:3px solid var(--gold); padding-left:12px; display:grid; gap:5px; }
+.law-cite { font-size:13.5px; }
+.law-cite .cite { font-weight:600; margin-right:6px; }
+.law-cite .note { color:var(--muted); }
+.law-card-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.law-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.law-open { font-size:13px; font-weight:600; color:var(--gold); text-decoration:none; white-space:nowrap; }
+.law-open:hover { text-decoration:underline; }
+.law-index { margin:0 0 38px; scroll-margin-top:16px; }
+.law-index > h2 { font-family:'Playfair Display', Georgia, serif; font-size:24px; border-bottom:2px solid var(--ink); padding-bottom:6px; margin:0 0 14px; }
+.idx-group { margin-bottom:14px; }
+.idx-letter { font-size:13px; color:#fff; background:var(--ink); display:inline-block; border-radius:5px; padding:1px 9px; margin:0 0 8px; }
+.idx-item { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin-bottom:7px; font-size:13.5px; scroll-margin-top:16px; }
+.idx-item:target { outline:2px solid var(--gold); background:#fff8e6; }
+.idx-title a { color:var(--ink); font-weight:600; text-decoration:none; }
+.idx-title a:hover { color:var(--gold); text-decoration:underline; }
+.idx-folder { font-size:11px; color:var(--muted); }
+.idx-law { margin-top:4px; font-size:12.5px; color:var(--muted); }
+.idx-label { font-weight:600; color:var(--ink); }
+.idx-cite { color:#3f3a2e; }
+.idx-tags { color:var(--gold); font-size:11.5px; margin-left:4px; }
+.law-idx-item .idx-cite-strong { font-weight:700; font-size:14px; }
+.law-idx-note { color:var(--muted); font-size:12.5px; margin:3px 0 5px; }
+.law-idx-forms { font-size:12.5px; }
+.law-idx-forms a { color:var(--gold); text-decoration:none; }
+.law-idx-forms a:hover { text-decoration:underline; }
+.tag-row { display:grid; grid-template-columns:auto auto 1fr; align-items:start; gap:8px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:12.5px; }
+.tag-count { color:var(--muted); font-size:11px; padding-top:3px; }
+.tag-forms a { color:var(--gold); text-decoration:none; }
+.tag-forms a:hover { text-decoration:underline; }
+.law-sources { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 18px; font-size:13px; }
+.law-sources ul { margin:0; padding-left:18px; }
+.law-sources li { margin-bottom:5px; }
+.law-sources a { color:var(--gold); }
+.law-footer { border-top:1px solid var(--line); padding-top:16px; font-size:12px; color:var(--muted); }
+#law-no-results { background:#fff; border:1px dashed var(--gold); border-radius:9px; padding:18px; margin-bottom:20px; font-size:14px; }
+[hidden] { display:none !important; }
+@media (max-width: 900px) {
+  .law-shell { grid-template-columns:1fr; }
+  .law-side { position:static; max-height:none; }
+  .law-main { padding:24px 16px 50px; }
+}
+@media print {
+  .law-side, .law-filterbar, .law-jump { display:none !important; }
+  .law-shell { display:block; }
+  body { background:#fff; }
+  .law-card, .idx-item { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<div class="law-shell">
+    <aside class="law-side no-print" aria-label="Property law navigation">
+        <div class="law-brand">
+            <span class="law-mark">PG</span>
+            <div><strong>PropertyGuard</strong><small>California Property Law</small></div>
+        </div>
+        <label class="law-search-label" for="law-search">Search law, form, code or tag</label>
+        <input id="law-search" type="search" placeholder="e.g. 1950.5, eviction, TDS" autocomplete="off">
+        <p class="side-head">Topics</p>
+        <nav id="law-topic-nav" aria-label="Law topics"></nav>
+        <p class="side-head">Index</p>
+        <nav class="law-jump" aria-label="Indexes">
+            <a href="#form-index">Form index (A–Z)</a>
+            <a href="#law-index">Law index (A–Z)</a>
+            <a href="#tag-index">Tag index</a>
+            <a href="#sources">Law sources</a>
+            <a href="../library/form.html">&larr; Form library</a>
+        </nav>
+    </aside>
+
+    <main class="law-main">
+        <header class="law-hero">
+            <p class="law-eyebrow">PropertyGuard &middot; California reference</p>
+            <h1>California Property Law</h1>
+            <p class="law-lede">A working index of the statutes, ordinances and codes that govern rental housing, property management and sales in California. Organised by topic, tagged, and linked to every PropertyGuard form. Each form is backed by the authority that governs it.</p>
+            <div id="law-stats" aria-live="polite"></div>
+            <div class="law-notice"><strong>Planning aid only.</strong> This page summarises the law for day-to-day operations. It is not legal advice. Statutes, caps, fees and local ordinances change each year. Confirm the current text and consult counsel before you act.</div>
+        </header>
+
+        <section class="law-filterbar no-print" aria-label="Filter by tag">
+            <div class="law-filterbar-head"><span>Filter by tag</span><button type="button" id="law-clear" hidden>Clear filter</button></div>
+            <div id="law-tag-bar"></div>
+        </section>
+
+        <div id="law-no-results" hidden><strong>No matches.</strong> Try a code number (for example 1950.5), a form name, or choose another tag.</div>
+
+        <div id="law-content"></div>
+
+        <section class="law-index" id="form-index">
+            <h2>Form index (A–Z)</h2>
+            <p class="law-topic-blurb">Every form in the library, with the law that governs it. Click a title to open the form. Each form footer links back to its entry here.</p>
+            <div id="law-form-index"></div>
+        </section>
+
+        <section class="law-index" id="law-index">
+            <h2>Law index (A–Z)</h2>
+            <p class="law-topic-blurb">Each authority cited in the library, with the forms it governs.</p>
+            <div id="law-law-index"></div>
+        </section>
+
+        <section class="law-index" id="tag-index">
+            <h2>Tag index</h2>
+            <p class="law-topic-blurb">Click a tag to filter the page. Tags group forms by subject, level of government and process.</p>
+            <div id="law-tag-index"></div>
+        </section>
+
+        <section class="law-index" id="sources">
+            <h2>Law sources</h2>
+            <div class="law-sources">
+                <p>Official sources to read the current text of each authority cited on this page:</p>
+                <ul>
+                    <li><a href="https://leginfo.legislature.ca.gov/faces/codes.xhtml" target="_blank" rel="noopener">California Legislative Information</a> &mdash; Civil Code, Code of Civil Procedure, Government Code, Health &amp; Safety Code, Labor Code, Revenue &amp; Taxation Code, Business &amp; Professions Code, Unemployment Insurance Code, Probate Code, Penal Code, Family Code, Commercial Code, Water Code and the California Constitution.</li>
+                    <li><a href="https://www.ecfr.gov/" target="_blank" rel="noopener">eCFR</a> &mdash; Code of Federal Regulations (ADA, Fair Housing, Reg E, IRS, HUD, OSHA, EPA lead rules).</li>
+                    <li><a href="https://www.hud.gov/program_offices/fair_housing_equal_opp" target="_blank" rel="noopener">HUD Fair Housing</a> &mdash; federal Fair Housing Act guidance and 24 C.F.R. Part 100.</li>
+                    <li><a href="https://www.dfeh.ca.gov/" target="_blank" rel="noopener">California Civil Rights Department</a> &mdash; FEHA housing rules (Gov. Code &sect; 12955; 2 CCR &sect; 12000 et seq.).</li>
+                    <li><a href="https://housing.lacity.gov/" target="_blank" rel="noopener">Los Angeles Housing Department (LAHD)</a> &mdash; Rent Stabilization Ordinance (LA Municipal Code &sect; 151.00 et seq.), registration, caps and relocation amounts.</li>
+                    <li><a href="https://assessor.lacounty.gov/" target="_blank" rel="noopener">LA County Assessor</a> and <a href="https://treasurerandtaxcollector.lacounty.gov/" target="_blank" rel="noopener">LA County Treasurer and Tax Collector</a> &mdash; property tax assessment, exemptions and due dates.</li>
+                    <li><a href="https://www.dre.ca.gov/" target="_blank" rel="noopener">California Department of Real Estate</a> &mdash; licensing, trust funds and broker duties (Bus. &amp; Prof. Code &sect; 10130 et seq.).</li>
+                    <li><a href="https://www.dir.ca.gov/dlse/" target="_blank" rel="noopener">DIR &mdash; Division of Labor Standards Enforcement</a> and <a href="https://www.dir.ca.gov/dosh/" target="_blank" rel="noopener">Cal/OSHA</a> &mdash; wage orders, pay records, safety rules.</li>
+                    <li><a href="https://edd.ca.gov/" target="_blank" rel="noopener">California EDD</a> &mdash; DE 9 and DE 9C quarterly payroll reports, UI, ETT and SDI.</li>
+                    <li><a href="https://www.cdtfa.ca.gov/" target="_blank" rel="noopener">California CDTFA</a> and <a href="https://tax.lacity.org/" target="_blank" rel="noopener">LA City Office of Finance</a> &mdash; sales tax and business tax filings.</li>
+                    <li><a href="https://www.irs.gov/" target="_blank" rel="noopener">IRS</a> &mdash; Forms 941, W-2, 1099, FICA, FUTA and information return rules.</li>
+                    <li><a href="https://www.cslb.ca.gov/" target="_blank" rel="noopener">Contractors State License Board</a> &mdash; contractor licensing and enforcement.</li>
+                    <li><a href="https://oag.ca.gov/privacy/ccpa" target="_blank" rel="noopener">California Attorney General &mdash; CCPA</a> &mdash; privacy, data security and breach notice.</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="law-footer">
+            <p>PropertyGuard California Property Law reference &middot; data updated December 28, 2026 &middot; <span id="law-footer-count"></span></p>
+            <p>Planning aid only; not legal advice. Verify current law and local ordinances before you act.</p>
+        </footer>
+    </main>
+</div>
+
+<script src="../js/law/property-law-data.js"></script>
+<script src="../js/law/property-law-data-compliance.js"></script>
+<script src="../js/law/property-law-data-employment.js"></script>
+<script src="../js/law/property-law-data-operations.js"></script>
+<script src="../js/law/property-law-data-property.js"></script>
+<script src="../js/law/property-law-data-tenant-a.js"></script>
+<script src="../js/law/property-law-data-tenant-b.js"></script>
+<script src="../js/law/property-law.js"></script>
+<script>
+(function () {
+    'use strict';
+    var el = document.getElementById('law-footer-count');
+    if (window.PG && PG.propertyLaw) {
+        el.textContent = PG.propertyLaw.forms.length + ' forms backed by ' + PG.propertyLaw.topics.length + ' topics';
+    }
+})();
+</script>
+</body>
+</html>

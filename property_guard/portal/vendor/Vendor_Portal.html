@@ -24,6 +24,7 @@
         <span class="text-xl font-bold gold-text">PropertyGuard</span>
         <span class="text-gray-400 text-sm ml-2">Vendor Portal</span>
       </div>
+      <a href="short-term-rentals/CleaningVendorSetup.html" class="text-gold text-sm hover:underline mr-3">Cleaning Vendor Setup</a>
       <a href="../../index.html" class="text-gold text-sm hover:underline">Back to Main App</a>
     </header>
 
@@ -50,11 +51,17 @@
           <a href="../../library/operations/vendor-coi-verification.html" class="px-3 py-1 gold-border text-gold rounded-lg hover:bg-gold/10 transition text-sm">COI Verification</a>
           <a href="../../library/operations/work-order.html" class="px-3 py-1 gold-border text-gold rounded-lg hover:bg-gold/10 transition text-sm">Work Order</a>
           <a href="../../library/payments/vendor-ach-payout.html" class="px-3 py-1 gold-border text-gold rounded-lg hover:bg-gold/10 transition text-sm">Vendor Payout</a>
+          <a href="short-term-rentals/CleaningVendorSetup.html" class="px-3 py-1 gold-border text-gold rounded-lg hover:bg-gold/10 transition text-sm">Cleaning Vendor Setup</a>
         </div>
+      </section>
+      <section class="bg-dark-800 rounded-xl gold-border p-6">
+        <div id="pg-rental-widget" data-rental-widget="vendor" data-vendor-id="CV-001" data-link="short-term-rentals/CleaningVendorSetup.html?vendor=CV-001"></div>
       </section>
     </div>
   </div>
 
+  <script src="../../js/rentals/rental-core.js"></script>
+  <script src="../../js/rentals/rental-widgets.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (window.PG && PG.portalCore) {

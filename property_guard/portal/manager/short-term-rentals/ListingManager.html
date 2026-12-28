@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Portal: Short-Term Rental Listing Manager — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/portal-shell.css">
+  <link rel="stylesheet" href="../../assets/css/finance-pages.css">
+  <link rel="stylesheet" href="../../assets/css/rentals.css">
+  <script src="../../assets/js/portal-shell.js" defer></script>
+</head>
+<body class="min-h-screen pg-finance pg-has-sidebar" data-pg-page="manager/short-term-rentals/ListingManager.html" data-rental-role="manager">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="../dashboard/MyDayDashboard.html">PropertyGuard <span>Manager Portal</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Manager Portal navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="../dashboard/MyDayDashboard.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Manager Portal</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Overview</span>
+          <a class="pg-nav-link" href="../dashboard/MyDayDashboard.html">My Day (Dashboard)</a>
+          <a class="pg-nav-link" href="../dashboard/MyDayDesktop.html">My Day (Desktop)</a>
+          <a class="pg-nav-link" href="../time-clock/TimeClockBreakControls.html">Time Clock</a>
+          <a class="pg-nav-link" href="../time-clock/BreakViolationWarningModal.html">Break Warning Modal</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Work</span>
+          <a class="pg-nav-link" href="../work-orders/WorkOrders.html">Work Orders</a>
+          <a class="pg-nav-link" href="../units-tenants/UnitsTenants.html">Units &amp; Tenants</a>
+          <a class="pg-nav-link" href="../documents/MyDocumentsPayStubs.html">Pay &amp; Documents</a>
+          <a class="pg-nav-link" href="../profile/ProfileSettings.html">Profile &amp; Settings</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Short-Term Rentals</span>
+          <a class="pg-nav-link is-active" href="ListingManager.html" aria-current="page">Listing Manager</a>
+          <a class="pg-nav-link" href="../../public/ShortTermRentals.html">Public Stays</a>
+          <a class="pg-nav-link" href="../../tenant/short-term-rentals/TenantListingAccess.html">Tenant Access</a>
+          <a class="pg-nav-link" href="../../vendor/short-term-rentals/CleaningVendorSetup.html">Cleaning Vendors</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared &amp; Admin</span>
+          <a class="pg-nav-link" href="../../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+          <a class="pg-nav-link" href="../../admin/operations/OperationsHubDesktop.html">Calendar &amp; Chat</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public &amp; Design</span>
+          <a class="pg-nav-link" href="../../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+          <a class="pg-nav-link" href="../../design-system/FormComponentsLibrary.html">Form Components</a>
+          <a class="pg-nav-link" href="../../design-system/EmptyErrorStates.html">Empty &amp; Error States</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Account</span>
+          <a class="pg-nav-link" href="../auth/Login.html">Manager Login</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">RR</span>
+        <span class="pg-identity-text"><strong>Rose Robles</strong><small>Resident Manager</small></span>
+      </div>
+      <a class="pg-main-app" href="../../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+    <header class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 id="rt-admin-title" class="text-2xl font-bold">Manager Short-Term Rental Listing Portal</h1>
+        <p id="rt-admin-sub" class="pg-muted text-sm mt-1">Manager view: create and publish listings, approve requests, sync channels and schedule turnovers</p>
+      </div>
+      <div class="rt-row">
+        <a class="pg-btn pg-btn-ghost pg-btn-sm" href="../../public/ShortTermRentals.html">Open public stays page</a>
+        <button type="button" id="rt-reset" class="pg-btn pg-btn-ghost pg-btn-sm">Reset demo data</button>
+      </div>
+    </header>
+
+    <div id="rt-admin-result" aria-live="polite"></div>
+
+    <section id="rt-admin-stats" class="rt-stats-grid" aria-label="Short-term rental summary"></section>
+
+    <div class="rt-tabs" role="tablist" aria-label="Short-term rental sections">
+      <button type="button" class="pg-tab is-active" role="tab" data-rt-tab="listings">Listings</button>
+      <button type="button" class="pg-tab" role="tab" data-rt-tab="bookings">Bookings</button>
+      <button type="button" class="pg-tab" role="tab" data-rt-tab="channels">Channel sync</button>
+      <button type="button" class="pg-tab" role="tab" data-rt-tab="vendors">Cleaning vendors</button>
+      <button type="button" class="pg-tab" role="tab" data-rt-tab="settings" data-role-only="owner">Settings</button>
+    </div>
+
+    <section id="rt-tab-listings" class="rt-tab-panel flex flex-col gap-4" role="tabpanel">
+      <div class="rt-results-head">
+        <div>
+          <h2 class="text-lg font-bold">Listings</h2>
+          <p class="pg-muted text-sm">Create, edit, publish and pause short-term rental homes. Published homes appear on the public stays page.</p>
+        </div>
+        <button type="button" id="rt-add-listing" class="pg-btn">Add listing</button>
+      </div>
+      <div id="rt-listings"></div>
+      <p class="rt-disclaimer">Short-term rental registration, day caps and transient occupancy tax are set by the city. Add the registration number and confirm current rules before you publish. This app is a management tool, not legal or tax advice.</p>
+    </section>
+
+    <section id="rt-tab-bookings" class="rt-tab-panel flex flex-col gap-4" role="tabpanel" hidden>
+      <div class="rt-results-head">
+        <div>
+          <h2 class="text-lg font-bold">Bookings and requests</h2>
+          <p class="pg-muted text-sm">Approve pending requests, cancel stays or complete checked-out stays. Confirmed stays create a checkout-day cleaning job.</p>
+        </div>
+        <div class="rt-row">
+          <label class="pg-label" for="rt-booking-filter" style="margin:0">Status</label>
+          <select id="rt-booking-filter" class="pg-select" style="width:auto">
+            <option value="all">All bookings</option>
+            <option value="pending">Pending approval</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div id="rt-bookings"></div>
+    </section>
+
+    <section id="rt-tab-channels" class="rt-tab-panel flex flex-col gap-4" role="tabpanel" hidden>
+      <div>
+        <h2 class="text-lg font-bold">Platform connections</h2>
+        <p class="pg-muted text-sm mt-1">Connect Airbnb, VRBO and Booking.com per listing. "Save &amp; sync" stores the listing and iCal URLs and stamps a sync time.</p>
+      </div>
+      <div id="rt-channels" class="flex flex-col gap-4"></div>
+      <p class="rt-disclaimer">Channel connections and sync are local demo records stored in this browser. They do not call the platform APIs and do not publish or pull live calendars. Connect real iCal or API feeds before you take live bookings on a platform.</p>
+    </section>
+
+    <section id="rt-tab-vendors" class="rt-tab-panel flex flex-col gap-5" role="tabpanel" hidden>
+      <div class="rt-results-head">
+        <div>
+          <h2 class="text-lg font-bold">Cleaning vendor setup</h2>
+          <p class="pg-muted text-sm">Add cleaning vendors, complete the required setup checklist, assign vendors to listings and track turnover jobs.</p>
+        </div>
+        <button type="button" id="rt-add-vendor" class="pg-btn">Add cleaning vendor</button>
+      </div>
+      <div id="rt-vendors"></div>
+
+      <section class="pg-card flex flex-col gap-3" aria-labelledby="rt-assign-title">
+        <div>
+          <h2 id="rt-assign-title" class="text-lg font-bold">Listing → cleaning vendor assignment</h2>
+          <p class="pg-muted text-sm">Each listing uses its assigned vendor for new checkout-day turnover jobs.</p>
+        </div>
+        <div id="rt-vendor-assign"></div>
+      </section>
+
+      <section class="pg-card flex flex-col gap-3" aria-labelledby="rt-jobs-title">
+        <div>
+          <h2 id="rt-jobs-title" class="text-lg font-bold">Turnover and cleaning jobs</h2>
+          <p class="pg-muted text-sm">Confirmed stays create a turnover job on checkout day. Update the job status as the cleaner works.</p>
+        </div>
+        <div id="rt-jobs"></div>
+      </section>
+    </section>
+
+    <section id="rt-tab-settings" class="rt-tab-panel" role="tabpanel" data-role-only="owner" hidden>
+      <div class="pg-card flex flex-col gap-4" style="max-width:760px">
+        <div>
+          <h2 class="text-lg font-bold">Pricing, tax and channel fees</h2>
+          <p class="pg-muted text-sm mt-1">Owner-only settings.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rt-modal-root"></div>
+
+  <script src="../../../js/finance/finance-core.js"></script>
+  <script src="../../../js/rentals/rental-core.js"></script>
+  <script src="../../../js/rentals/rental-ui.js"></script>
+  <script src="../../../js/rentals/rental-admin.js"></script>
+</body></html>

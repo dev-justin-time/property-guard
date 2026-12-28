@@ -488,6 +488,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>
       </section>
 
+      <!-- SHORT-TERM RENTAL WIDGET -->
+      <section aria-label="Short-term rentals" class="grid grid-cols-1 gap-gutter-md">
+        <article class="p-gutter-md rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm">
+          <div id="pg-rental-widget" data-rental-widget="owner" data-link="../short-term-rentals/OwnerListingPortal.html"></div>
+        </article>
+      </section>
+
     </main>
   </div>
 
@@ -495,4 +502,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script src="../../../js/finance/finance-core.js"></script>
   <script src="../../../js/finance/dashboard-widgets.js"></script>
+  <script src="../../../js/rentals/rental-core.js"></script>
+  <script src="../../../js/rentals/rental-widgets.js"></script>
 </body></html>

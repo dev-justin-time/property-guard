@@ -41,6 +41,20 @@
 - **Liability Trigger Tracker** (`finance/LiabilityTriggerTracker.html`) — common and edge-case triggers with cost, fee, savings, legality, rules and lawful options.
 - **Sale, Ellis Act & Rent Control Forms** (`compliance/SaleRentControlForms.html`) — 14 printable forms linked from `library/property-sale/`, `library/ellis-act/` and `library/rent-control/`.
 
+### ⚖️ **California Property Law Reference (in `property law/`)**
+- **`property law/property law.html`** — California property law document organised by topic, with search, tag filters and A–Z indexes of forms, laws and tags. It links to all 139 forms.
+- **Every form is backed by its law** — each form in `library/` now has a **Governing Law** block that names the statute, ordinance or code that governs it and links back to the matching entry in the Property Law reference.
+- Open it from the form library sidebar link or the form library header.
+
+### 🏡 **Short-Term Rentals (Public Stays and Listing Portals)**
+- **Public stays portal** (`portal/public/ShortTermRentals.html`) — public search, filters, listing details with photo tour, live quote and direct booking (instant book or request).
+- **Owner listing portal** (`portal/owner/short-term-rentals/OwnerListingPortal.html`) — listings, bookings, channel connections (Airbnb, VRBO, Booking.com), cleaning vendor setup, jobs and owner settings.
+- **Manager listing portal** (`portal/manager/short-term-rentals/ListingManager.html`) — create and publish listings, approve requests, sync channels and schedule turnovers.
+- **Tenant listing access** (`portal/tenant/short-term-rentals/TenantListingAccess.html`) — read-only unit listing view, reserved dates (no guest names), blackout holds and tenant stay requests.
+- **Cleaning vendor setup** (`portal/vendor/short-term-rentals/CleaningVendorSetup.html`) — vendor profile, rates, setup checklist, activation and turnover jobs.
+- **Logic** lives in `js/rentals/` (`rental-core.js` plus page scripts and `rental-widgets.js`). Data is stored in browser `localStorage` under `pg_rentals_v1`. Confirmed stays create checkout-day cleaning jobs; marking a job done posts the cleaning pay to the finance expense ledger. Channel sync is a local demo record, not a live platform connection. Short-term rental rules and tax rates vary by city and are not legal or tax advice.
+- **Dashboard widgets** show short-term rental revenue and stays (owner), turnovers and requests (manager), listing access (tenant) and cleaning jobs (vendor).
+
 ### 🏛️ **California Compliance Built-In**
 - AB 1482 / LA RSO tracking
 - Wage Order 5 lodging credit

@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Portal: Cleaning Vendor Setup — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/finance-pages.css">
+  <link rel="stylesheet" href="../../assets/css/rentals.css">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="pg-finance pg-rentals-public" data-pg-page="vendor/short-term-rentals/CleaningVendorSetup.html">
+  <header class="rt-public-nav">
+    <a class="rt-brand" href="../Vendor_Portal.html">
+      <span class="rt-brand-mark"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">cleaning_services</span></span>
+      <span>PropertyGuard <small>Cleaning vendor setup</small></span>
+    </a>
+    <nav class="rt-public-links" aria-label="Cleaning vendor navigation">
+      <a href="../Vendor_Portal.html">Vendor Portal</a>
+      <a class="is-active" href="CleaningVendorSetup.html" aria-current="page">Cleaning Setup</a>
+      <a href="../../public/ShortTermRentals.html">Public Stays</a>
+      <a href="../../owner/short-term-rentals/OwnerListingPortal.html">Owner Listings</a>
+      <a href="../../manager/short-term-rentals/ListingManager.html">Manager Listings</a>
+    </nav>
+  </header>
+
+  <main class="rt-page flex flex-col gap-5" style="padding-top:24px;padding-bottom:44px">
+    <header class="rt-results-head" style="margin-bottom:0">
+      <div>
+        <h1 style="margin:0;font-size:26px">Cleaning Vendor Setup</h1>
+        <p class="pg-muted text-sm mt-1">Set up your cleaning company, finish the checklist, get activated and track turnover jobs.</p>
+      </div>
+      <div class="rt-row">
+        <label class="pg-label" for="rt-vendor-select" style="margin:0">Vendor profile</label>
+        <select id="rt-vendor-select" class="pg-select" style="width:auto"></select>
+        <button type="button" id="rt-new-vendor" class="pg-btn">Register new vendor</button>
+      </div>
+    </header>
+
+    <div id="rt-vendor-page-result" aria-live="polite"></div>
+
+    <section id="rt-vendor-stats" class="rt-stats-grid" aria-label="Cleaning vendor summary"></section>
+
+    <div id="rt-vendor-empty" class="rt-empty" hidden>
+      <strong>No cleaning vendors yet</strong>
+      <p>Use "Register new vendor" to create the first cleaning company profile.</p>
+    </div>
+
+    <div id="rt-vendor-content" class="flex flex-col gap-5" style="display:flex;flex-direction:column;gap:20px">
+      <div class="rt-access-panel">
+        <section class="pg-card flex flex-col gap-3" aria-labelledby="rt-vp-profile-title">
+          <div class="rt-row">
+            <h2 id="rt-vp-profile-title" class="text-lg font-bold">Company profile &amp; rates</h2>
+            <span class="rt-spacer"></span>
+            <span id="rt-vendor-status-badge"></span>
+          </div>
+          <form id="rt-vendor-page-form" class="flex flex-col gap-3" novalidate>
+            <div class="rt-form-grid">
+              <div><label class="pg-label" for="rt-vp-name">Cleaning company</label><input id="rt-vp-name" class="pg-input" type="text" placeholder="Bright &amp; Tidy Turnovers"></div>
+              <div><label class="pg-label" for="rt-vp-contact">Contact name</label><input id="rt-vp-contact" class="pg-input" type="text" placeholder="Ana Gutierrez"></div>
+              <div><label class="pg-label" for="rt-vp-email">Email</label><input id="rt-vp-email" class="pg-input" type="email" placeholder="ana@example.com"></div>
+              <div><label class="pg-label" for="rt-vp-phone">Phone</label><input id="rt-vp-phone" class="pg-input" type="tel" placeholder="(310) 555-0100"></div>
+              <div><label class="pg-label" for="rt-vp-rate">Rate per turnover ($)</label><input id="rt-vp-rate" class="pg-input" type="number" min="1" step="1" value="65"></div>
+              <div><label class="pg-label" for="rt-vp-deep">Deep clean rate ($)</label><input id="rt-vp-deep" class="pg-input" type="number" min="0" step="1" value="140"></div>
+              <div><label class="pg-label" for="rt-vp-avail">Availability</label><input id="rt-vp-avail" class="pg-input" type="text" placeholder="7 days, before 3 PM"></div>
+              <div><label class="pg-label" for="rt-vp-response">Response time (hours)</label><input id="rt-vp-response" class="pg-input" type="number" min="1" step="1" value="4"></div>
+            </div>
+            <div>
+              <span class="pg-label">Service areas</span>
+              <div class="rt-check-grid" id="rt-vendor-areas"></div>
+            </div>
+            <div class="rt-row">
+              <label class="rt-check"><input type="checkbox" id="rt-vp-supplies"><span>Brings own supplies</span></label>
+              <label class="rt-check"><input type="checkbox" id="rt-vp-linens"><span>Linens included</span></label>
+            </div>
+            <div><label class="pg-label" for="rt-vp-notes">Notes</label><textarea id="rt-vp-notes" class="pg-textarea" rows="2" placeholder="Laundry, guest-ready photo report, key handling"></textarea></div>
+            <div><button type="submit" class="pg-btn">Save profile</button></div>
+          </form>
+        </section>
+
+        <section class="pg-card flex flex-col gap-3" aria-labelledby="rt-vp-setup-title">
+          <div class="rt-row">
+            <h2 id="rt-vp-setup-title" class="text-lg font-bold">Setup checklist</h2>
+            <span class="rt-spacer"></span>
+            <span id="rt-vendor-score" class="pg-muted text-xs"></span>
+          </div>
+          <div class="rt-progress"><span id="rt-vendor-progress" style="width:0%"></span></div>
+          <form id="rt-vendor-setup-form" class="flex flex-col gap-3" novalidate>
+            <div class="rt-check-grid" id="rt-vendor-checklist"></div>
+            <div class="rt-form-grid">
+              <div><label class="pg-label" for="rt-vp-coi-exp">COI expiry date</label><input id="rt-vp-coi-exp" class="pg-input" type="date"></div>
+              <div><label class="pg-label" for="rt-vp-bank">Bank name (for payout)</label><input id="rt-vp-bank" class="pg-input" type="text" placeholder="Canyon Credit Union"></div>
+              <div><label class="pg-label" for="rt-vp-last4">Account last 4</label><input id="rt-vp-last4" class="pg-input" type="text" inputmode="numeric" maxlength="4" placeholder="4821"></div>
+            </div>
+            <div id="rt-vendor-setup-result" aria-live="polite"></div>
+            <div class="rt-row">
+              <button type="submit" class="pg-btn">Save setup checklist</button>
+              <button type="button" id="rt-vendor-activate" class="pg-btn pg-btn-success">Activate vendor</button>
+              <button type="button" id="rt-vendor-deactivate" class="pg-btn pg-btn-ghost">Set inactive</button>
+            </div>
+          </form>
+          <p class="rt-disclaimer">Required items: COI, W-9, background check, service agreement and direct deposit. This demo stores only the last 4 digits of the payout account. Confirm current insurance and licensing needs with your carrier. This checklist is a management aid, not legal advice.</p>
+        </section>
+      </div>
+
+      <section class="pg-card flex flex-col gap-3" aria-labelledby="rt-vp-jobs-title">
+        <div>
+          <h2 id="rt-vp-jobs-title" class="text-lg font-bold">Your turnover jobs</h2>
+          <p class="pg-muted text-sm mt-1">Jobs come from confirmed short-term stays. Mark a job done when the home is guest-ready.</p>
+        </div>
+        <div id="rt-vendor-jobs"></div>
+      </section>
+
+      <section class="pg-card flex flex-col gap-2">
+        <h2 class="text-lg font-bold">How cleaning pay works</h2>
+        <ul class="rt-list">
+          <li>Each confirmed stay creates a turnover job on checkout day, assigned to the vendor linked to that listing.</li>
+          <li>Job pay is your rate per turnover at the time the job is created.</li>
+          <li>When you mark a job done, the host or manager sees it as posted to the finance expense ledger under Vendor Services.</li>
+          <li>The host or manager assigns vendors to listings in the owner or manager listing portal.</li>
+        </ul>
+        <p class="rt-disclaimer">All data on this page is stored in this browser only. It is a working demo, not a live payout system.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="rt-modal-root"></div>
+
+  <script src="../../../js/finance/finance-core.js"></script>
+  <script src="../../../js/rentals/rental-core.js"></script>
+  <script src="../../../js/rentals/rental-ui.js"></script>
+  <script src="../../../js/rentals/rental-cleaning.js"></script>
+</body></html>

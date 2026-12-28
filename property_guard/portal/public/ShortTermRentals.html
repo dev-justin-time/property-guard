@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stays — Short-Term Rentals by PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/finance-pages.css">
+  <link rel="stylesheet" href="../assets/css/rentals.css">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="pg-finance pg-rentals-public" data-pg-page="public/ShortTermRentals.html">
+  <header class="rt-public-nav">
+    <a class="rt-brand" href="ShortTermRentals.html">
+      <span class="rt-brand-mark"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">holiday_village</span></span>
+      <span>PropertyGuard <small>Public stays portal</small></span>
+    </a>
+    <nav class="rt-public-links" aria-label="Short-term rental navigation">
+      <a class="is-active" href="ShortTermRentals.html" aria-current="page">Stays</a>
+      <a href="#how">How it works</a>
+      <a href="../owner/short-term-rentals/OwnerListingPortal.html">Owner listings</a>
+      <a href="../manager/short-term-rentals/ListingManager.html">Manager listings</a>
+      <a href="../tenant/short-term-rentals/TenantListingAccess.html">Tenant access</a>
+      <a href="../vendor/short-term-rentals/CleaningVendorSetup.html">Cleaning vendors</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="rt-public-hero">
+      <div class="rt-page">
+        <span class="rt-eyebrow"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span> Book direct from registered California homes</span>
+        <h1>Find your next <span>short stay</span>.<br>Book direct. No guesswork.</h1>
+        <p class="rt-lead">Browse short-term rentals from the PropertyGuard portfolio. Check real availability, see every fee and get your total price before you request a stay.</p>
+        <form class="rt-search" id="rt-search-form" role="search" novalidate>
+          <div>
+            <label class="pg-label" for="rt-q">Where or what</label>
+            <input id="rt-q" class="pg-input" type="search" placeholder="Sunset, studio, pool, parking">
+          </div>
+          <div>
+            <label class="pg-label" for="rt-checkin">Check-in</label>
+            <input id="rt-checkin" class="pg-input" type="date">
+          </div>
+          <div>
+            <label class="pg-label" for="rt-checkout">Check-out</label>
+            <input id="rt-checkout" class="pg-input" type="date">
+          </div>
+          <div>
+            <label class="pg-label" for="rt-guests">Guests</label>
+            <select id="rt-guests" class="pg-select"></select>
+          </div>
+          <button type="submit" class="rt-btn rt-btn-main rt-search-btn">Search stays</button>
+        </form>
+        <div class="rt-stats-row" id="rt-hero-stats" aria-label="Portfolio stay summary"></div>
+      </div>
+    </section>
+
+    <section class="rt-section rt-page" aria-labelledby="rt-results-title">
+      <div class="rt-results-head">
+        <div>
+          <h2 id="rt-results-title">Available stays</h2>
+          <p id="rt-results-count">Loading stays…</p>
+        </div>
+        <div class="rt-row">
+          <label class="pg-label" for="rt-sort" style="margin:0">Sort</label>
+          <select id="rt-sort" class="pg-select" style="width:auto">
+            <option value="recommended">Recommended</option>
+            <option value="price_asc">Price: low to high</option>
+            <option value="price_desc">Price: high to low</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rt-chips" id="rt-property-chips" role="group" aria-label="Filter by property"></div>
+
+      <div class="rt-grid" id="rt-grid"></div>
+
+      <div class="rt-empty" id="rt-empty" hidden>
+        <strong>No stays match your search</strong>
+        <p id="rt-empty-text">Change the dates, guest count or filters and try again.</p>
+        <button type="button" class="rt-btn rt-btn-outline" id="rt-clear-filters" style="margin-top:12px">Clear filters</button>
+      </div>
+    </section>
+
+    <section class="rt-section rt-page" id="how" aria-labelledby="rt-how-title">
+      <div class="rt-results-head">
+        <div>
+          <h2 id="rt-how-title">How booking works</h2>
+          <p>One flow from search to clean, guest-ready home.</p>
+        </div>
+        <a class="rt-btn rt-btn-outline rt-btn-sm" href="../owner/short-term-rentals/OwnerListingPortal.html">List a home</a>
+      </div>
+      <div class="rt-how-grid">
+        <article class="rt-how-card">
+          <div class="rt-num">1</div>
+          <h3>Search real availability</h3>
+          <p>Pick dates and guests. The search checks booked stays, min-nights rules and host holds, then hides homes that are not open.</p>
+        </article>
+        <article class="rt-how-card">
+          <div class="rt-num">2</div>
+          <h3>Book direct or request</h3>
+          <p>Instant-book homes confirm at once. Other homes send a request to the host. You see the full price, cleaning fee and tax before you submit.</p>
+        </article>
+        <article class="rt-how-card">
+          <div class="rt-num">3</div>
+          <h3>Turnover and cleaning</h3>
+          <p>Each confirmed stay creates a checkout-day cleaning job. The host or manager can assign an active cleaning vendor.</p>
+        </article>
+        <article class="rt-how-card">
+          <div class="rt-num">4</div>
+          <h3>Local rules apply</h3>
+          <p>Short-term rental registration, day caps and transient occupancy tax are set by the city. Confirm current rules before you list or book.</p>
+        </article>
+      </div>
+      <p class="rt-disclaimer" style="margin-top:16px">This is a management demo. Bookings, listings and tax figures are stored in this browser only. No payment is taken on this page, and channel sync is a local demo. This is not legal or tax advice.</p>
+    </section>
+  </main>
+
+  <footer class="rt-public-footer">
+    <p><strong style="color:#F4E4C1">PropertyGuard Stays</strong> — public short-term rental portal.</p>
+    <p><a href="LandingPricingDesktop.html">PropertyGuard home</a> • <a href="../owner/short-term-rentals/OwnerListingPortal.html">Owner listing portal</a> • <a href="../manager/short-term-rentals/ListingManager.html">Manager listing portal</a> · <a href="../tenant/short-term-rentals/TenantListingAccess.html">Tenant listing access</a> · <a href="../vendor/short-term-rentals/CleaningVendorSetup.html">Cleaning vendor setup</a></p>
+  </footer>
+
+  <div id="rt-modal-root"></div>
+
+  <script src="../../js/rentals/rental-core.js"></script>
+  <script src="../../js/rentals/rental-ui.js"></script>
+  <script src="../../js/rentals/rental-public.js"></script>
+</body></html>

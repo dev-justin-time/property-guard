@@ -9,7 +9,7 @@
     color: #1a1a1a;
     width: 8.5in;
     min-height: 11in;
-    padding: 0.6in 0.7in;
+    padding: 0.6in 0.7in 0.9in;
     margin: 0 auto 2rem;
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     position: relative;
@@ -246,6 +246,50 @@
 .gap-3 { gap: 0.75rem; }
 .p-0 { padding: 0; }
 .col-span-1 { grid-column: span 1; }
+
+/* Governing law block: every form names the authority that governs it */
+.legal-authority {
+    margin-top: 18px;
+    padding: 10px 12px;
+    border: 1px solid #000;
+    border-top: 2px solid #000;
+    background: #fff;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    page-break-inside: avoid;
+}
+
+.legal-authority-title {
+    font-weight: 700;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.legal-authority-list {
+    margin: 0 0 6px;
+    padding-left: 16px;
+}
+
+.legal-authority-list li {
+    margin-bottom: 3px;
+}
+
+.legal-authority-list strong {
+    font-weight: 700;
+}
+
+.legal-authority-note {
+    margin: 0;
+    font-size: 8pt;
+    color: #222;
+}
+
+.legal-authority a {
+    color: #000;
+    text-decoration: underline;
+}
 
 /* Print overrides */
 @media print {

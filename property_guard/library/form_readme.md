@@ -36,6 +36,19 @@ Forms are grouped by topic under `library/`:
 ### Form Categories (112 SOP Forms)
 All forms map to the PropertyGuard SOP Binder Section 10 "Forms Index" (Forms 01-112). See `sop/` folder. Forms 101-112 are High-Value Systems forms (SOP Section 11).
 
+### Governing Law (every form)
+
+Every form carries a **Governing Law** block above the footer. The block lists the statute, ordinance, code or regulation that governs the form and links back to the correct entry in `property law/property law.html`.
+
+The reference page `property law/property law.html` is the California property law master index:
+- **By topic** — 17 topics (leasing, rent control, eviction, deposits, habitability, screening, disclosures, safety, sale, Ellis Act, privacy, payments, employment, tax, management, operations, accessibility).
+- **Form index (A–Z)** — all 139 forms with the law that governs each one. Each form links back to its entry.
+- **Law index (A–Z)** — each authority cited, with the forms it governs.
+- **Tag index** — subject, process and level-of-government tags. Search and tag filters work offline.
+- **Law sources** — official links to confirm the current text of each law.
+
+The data lives in `js/law/property-law-data*.js` and the renderer in `js/law/property-law.js`. Add a new form by adding a record there and giving the form the same Governing Law block.
+
 ### Key Compliance Features Built-In
 - ✅ Von Nothdurft minimum wage reference in lodging agreement
 - ✅ AB 1482 / LA RSO cap calculations auto-populated
@@ -51,3 +64,28 @@ All forms map to the PropertyGuard SOP Binder Section 10 "Forms Index" (Forms 01
 - ✅ 24-hour notice of entry per CC § 1954
 
 This library serves as both **digital fillable templates** and **print-ready PDF masters** for your PropertyGuard document vault.
+SECTION 10: THE "TOP 100" FORMS INDEX
+(Mapped to the SOP Sections above for rapid retrieval)
+1. Company & HR (Forms 01-10)
+01. Fair Housing Poster | 02. Reasonable Accommodation Request | 03. Screening Criteria Matrix | 04. Employee Handbook Acknowledgment | 05. Resident Manager Employment Agreement | 06. Lodging Credit Agreement (Wage Order 5) | 07. Meal/Rest Break Waiver | 08. Time Log Sheet | 09. Itemized Pay Stub (LC § 226) | 10. Expense Reimbursement Request
+2. Marketing & Leasing (Forms 11-25)
+11. Listing Agreement | 12. Showing Log | 13. Open House Sign-In | 14. Rental Application | 15. Application Fee Receipt | 16. Income Verification Form | 17. Landlord Reference Check | 18. Adverse Action Notice (Denial) | 19. Lease Agreement (Residential) | 20. Lease Agreement (Commercial) | 21. Roommate/Joint Tenant Agreement | 22. Pet Agreement & Addendum | 23. Parking Space Assignment | 24. Storage Unit Addendum | 25. Move-In Welcome Packet
+3. Disclosures & Move-In (Forms 26-35)
+26. Lead-Based Paint Disclosure | 27. Bed Bug History Disclosure | 28. Mold Disclosure | 29. Registered Sex Offender Database Notice | 30. Utility Responsibility Disclosure | 31. Pre-Occupancy Inspection Report | 32. Move-In Photo Log | 33. Keys & Access Device Receipt | 34. Garage Door Opener Receipt | 35. Smoke/CO Detector Acknowledgment
+4. Maintenance & Operations (Forms 36-50)
+36. Maintenance Request Form | 37. Work Order (In-House) | 38. Vendor Work Order | 39. 24-Hour Right of Entry Notice | 40. Emergency Maintenance Authorization | 41. Preventive Maintenance Checklist (Quarterly) | 42. Vendor Application | 43. Vendor W-9 | 44. COI Verification Checklist | 45. Vendor Performance Evaluation | 46. Capital Improvement Request | 47. Unit Turnover Checklist | 48. Pool/Spa Service Log | 49. Elevator Maintenance Log | 50. Landscape Service Log
+5. Financial & Accounting (Forms 51-65)
+51. Rent Receipt | 52. Late Rent Notice | 53. Payment Plan Agreement | 54. NSF Check Notice & Fee | 55. Monthly Owner Statement | 56. Trust Account Reconciliation Sheet | 57. Vendor Invoice Payment Request | 58. Owner Reserve Fund Request | 59. CAM (Common Area Maintenance) Reconciliation | 60. Annual Budget Proposal | 61. Mileage Log | 62. Petty Cash Voucher | 63. Refund Request Form | 64. ACH Authorization Form | 65. Credit Card Payment Authorization
+6. Tenant Relations & Violations (Forms 66-75)
+66. Tenant Complaint Log | 67. Lease Violation Warning (1st Offense) | 68. 3-Day Notice to Cure or Quit (Violation) | 69. 3-Day Notice to Pay Rent or Quit | 70. 30-Day Notice of Change in Terms | 71. 30-Day Notice to Vacate (<1 yr tenancy) | 72. 60-Day Notice to Vacate (≥1 yr tenancy) | 73. Notice of Entry for Inspections | 74. Noise Disturbance Warning | 75. Unauthorized Occupant/Pet Notice
+7. Move-Out & Deposits (Forms 76-85)
+76. Notice to Vacate (Tenant) | 77. Pre-Move-Out Inspection Offer (CA § 1950.5) | 78. Final Move-Out Inspection Report | 79. Security Deposit Itemized Disposition Statement | 80. Forwarding Address Confirmation | 81. Key Return & Final Walkthrough Sign-off | 82. Abandoned Property Notice (CA § 1980) | 83. Storage of Abandoned Property Inventory | 84. Disposal of Abandoned Property Notice | 85. Lease Renewal Offer
+8. Legal, Compliance & Risk (Forms 86-95)
+86. Proof of Service (Posting & Mailing) | 87. Attorney Referral Form (Unlawful Detainer) | 88. Sheriff Lockout Coordination Form | 89. Subpoena Response Log | 90. Incident / Accident Report | 91. Workplace Injury Report (OSHA) | 92. Reasonable Accommodation Approval/Denial | 93. Rent Increase Justification Worksheet (AB 1482) | 94. Relocation Assistance Payment Authorization | 95. Data Breach Notification Template
+9. Specialized / Manager Specific (Forms 96-100)
+96. On-Call Duty Log | 97. After-Hours Emergency Call Log | 98. Manager Overtime Authorization Form | 99. Property Condition Audit (Annual) | 100. SOP Acknowledgment & Training Sign-off
+Implementation Best Practices for the Manager/Owner
+The "Red Folder" Rule: The Emergency Response Matrix (Section 8) and key legal notices (3-Day, 60-Day) should be printed in a physical, highly visible red folder on the manager's desk.
+Digital + Physical: While PropertyGuard handles digital workflows, certain legal documents (Notices to Vacate, 3-Day Notices) must be physically posted on the door and sent via certified mail to be legally defensible in court.
+Annual SOP Training: Require all on-site managers and owners to sign Form #100 (SOP Acknowledgment) annually. This proves to a judge or DLSE auditor that the company actively trains its staff on compliance, which is a strong defense against claims of "reckless disregard" for the law.
+Audit Trail: Every form generated or action taken must be logged in the PropertyGuard immutable audit trail with a timestamp and user ID.

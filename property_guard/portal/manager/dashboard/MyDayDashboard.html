@@ -402,6 +402,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
     </a>
 
+    <!-- SHORT-TERM RENTAL WIDGET -->
+    <section aria-label="Short-term rentals" class="p-gutter-md rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 shadow-sm">
+      <div id="pg-rental-widget" data-rental-widget="manager" data-link="../short-term-rentals/ListingManager.html"></div>
+    </section>
+
   </main>
 
   <!-- BOTTOM NAV (5 tabs) -->
@@ -441,5 +446,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
 
-
+  <script src="../../../js/rentals/rental-core.js"></script>
+  <script src="../../../js/rentals/rental-widgets.js"></script>
 </body></html>

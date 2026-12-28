@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resident Portal: Short-Term Rental Listing Access — PropertyGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/portal-shell.css">
+  <link rel="stylesheet" href="../../assets/css/finance-pages.css">
+  <link rel="stylesheet" href="../../assets/css/rentals.css">
+  <script src="../../assets/js/portal-shell.js" defer></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="min-h-screen pg-finance pg-has-sidebar" data-pg-page="tenant/short-term-rentals/TenantListingAccess.html">
+  <div class="pg-mobile-bar">
+    <button type="button" class="pg-menu-btn" id="pg-menu-btn" aria-controls="pg-sidebar" aria-expanded="false" aria-label="Open portal menu">&#9776;</button>
+    <a class="pg-mobile-brand" href="../dashboard/DashboardDesktop.html">PropertyGuard <span>Resident Portal</span></a>
+  </div>
+  <div class="pg-sidebar-backdrop" id="pg-sidebar-backdrop"></div>
+  <aside class="pg-sidebar" id="pg-sidebar" aria-label="Resident Portal navigation">
+    <div class="pg-sidebar-top">
+      <a class="pg-brand" href="../dashboard/DashboardDesktop.html">
+        <span class="pg-brand-mark" aria-hidden="true">PG</span>
+        <span class="pg-brand-text"><strong>PropertyGuard</strong><small>Resident Portal</small></span>
+      </a>
+      <button type="button" class="pg-sidebar-close" id="pg-sidebar-close" aria-label="Close portal menu">&times;</button>
+    </div>
+    <nav class="pg-nav" aria-label="Portal pages">
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Overview</span>
+          <a class="pg-nav-link" href="../dashboard/DashboardDesktop.html">Dashboard</a>
+          <a class="pg-nav-link" href="../payments/HomePayRent.html">Home &amp; Pay Rent</a>
+          <a class="pg-nav-link" href="../work-orders/WorkOrders.html">Work Orders</a>
+          <a class="pg-nav-link" href="../messages/Messages.html">Messages</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Short-Term Rentals</span>
+          <a class="pg-nav-link is-active" href="TenantListingAccess.html" aria-current="page">Listing Access</a>
+          <a class="pg-nav-link" href="../../public/ShortTermRentals.html">Public Stays</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Documents</span>
+          <a class="pg-nav-link" href="../documents/LeaseDocsInsurance.html">Lease &amp; Docs</a>
+          <a class="pg-nav-link" href="../inspection/PreMoveInInspection.html">Move-In Inspection</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Shared</span>
+          <a class="pg-nav-link" href="../../shared/notifications/NotificationCenter.html">Notifications</a>
+          <a class="pg-nav-link" href="../../shared/cameras/RingCameraFeeds.html">Access Cameras</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Public</span>
+          <a class="pg-nav-link" href="../../public/LandingPricingDesktop.html">Landing &amp; Pricing</a>
+        </div>
+        <div class="pg-nav-group">
+          <span class="pg-nav-label">Account</span>
+          <a class="pg-nav-link" href="../auth/Login.html">Tenant Login</a>
+        </div>
+    </nav>
+    <div class="pg-sidebar-bottom">
+      <div class="pg-identity">
+        <span class="pg-avatar" aria-hidden="true">ML</span>
+        <span class="pg-identity-text"><strong id="rt-tenant-name">Maria Lopez</strong><small id="rt-tenant-sub">Resident • Unit A-301</small></span>
+      </div>
+      <a class="pg-main-app" href="../../../index.html">Back to main app</a>
+    </div>
+  </aside>
+
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+    <header class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">Short-Term Rental Listing Access</h1>
+        <p class="pg-muted text-sm mt-1">Your unit's listing status, reserved dates, blackout holds and stays you can request</p>
+      </div>
+      <div class="rt-row">
+        <label class="pg-label" for="rt-unit-select" style="margin:0">Unit</label>
+        <select id="rt-unit-select" class="pg-select" style="width:auto"></select>
+      </div>
+    </header>
+
+    <div id="rt-tenant-result" aria-live="polite"></div>
+
+    <section id="rt-tenant-stats" class="rt-stats-grid" aria-label="Listing access summary"></section>
+
+    <div class="rt-access-panel">
+      <section class="pg-card flex flex-col gap-3" aria-labelledby="rt-own-listing-title">
+        <div class="rt-row">
+          <h2 id="rt-own-listing-title" class="text-lg font-bold">Your unit listing</h2>
+          <span class="rt-spacer"></span>
+          <span id="rt-own-listing-badge"></span>
+        </div>
+        <div id="rt-own-listing"></div>
+      </section>
+
+      <section class="pg-card flex flex-col gap-3" aria-labelledby="rt-holds-title">
+        <h2 id="rt-holds-title" class="text-lg font-bold">Blackout holds</h2>
+        <p class="pg-muted text-sm">Ask the host to block dates when you need quiet use of your unit. Blocked dates cannot be booked by guests.</p>
+        <div id="rt-holds"></div>
+        <form id="rt-hold-form" class="flex flex-col gap-3" novalidate>
+          <div class="rt-form-row">
+            <div><label class="pg-label" for="rt-hold-from">From</label><input id="rt-hold-from" class="pg-input" type="date"></div>
+            <div><label class="pg-label" for="rt-hold-to">To</label><input id="rt-hold-to" class="pg-input" type="date"></div>
+          </div>
+          <div><label class="pg-label" for="rt-hold-reason">Reason</label><input id="rt-hold-reason" class="pg-input" type="text" placeholder="Family visit, exam week, repair"></div>
+          <div id="rt-hold-result" aria-live="polite"></div>
+          <div><button type="submit" class="pg-btn">Request hold</button></div>
+        </form>
+      </section>
+    </div>
+
+    <section class="pg-card flex flex-col gap-3" aria-labelledby="rt-tenant-requests-title">
+      <h2 id="rt-tenant-requests-title" class="text-lg font-bold">Your short-term rental requests</h2>
+      <p class="pg-muted text-sm">Requests you send from this portal wait for host or manager approval before they are confirmed.</p>
+      <div id="rt-tenant-requests"></div>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="rt-tenant-directory-title">
+      <div>
+        <h2 id="rt-tenant-directory-title" class="text-lg font-bold">Stays open to you</h2>
+        <p class="pg-muted text-sm mt-1">Read-only view of published homes. Open a stay for details, or request a stay for visiting family and friends.</p>
+      </div>
+      <div id="rt-tenant-directory" class="rt-mini-grid"></div>
+    </section>
+
+    <section class="pg-card flex flex-col gap-2" aria-labelledby="rt-rules-title">
+      <h2 id="rt-rules-title" class="text-lg font-bold">Good-neighbor rules for short stays</h2>
+      <ul class="rt-list">
+        <li>Quiet hours are 10 PM – 8 AM. Keep music and voices low in shared areas.</li>
+        <li>Guests must not exceed the posted sleeping capacity for the home.</li>
+        <li>No parties, events or commercial filming.</li>
+        <li>Turnover cleaning happens on checkout day between 11:00 AM and 2:00 PM. The host assigns an active cleaning vendor.</li>
+        <li>Report damage, lost keys or lock problems to the manager the same day.</li>
+      </ul>
+      <p class="rt-disclaimer">Short-term rental registration, day caps and transient occupancy tax are set by the city. This page shows local demo data stored in this browser and is not legal or tax advice.</p>
+    </section>
+  </main>
+
+  <div id="rt-modal-root"></div>
+
+  <script src="../../../js/rentals/rental-core.js"></script>
+  <script src="../../../js/rentals/rental-ui.js"></script>
+  <script src="../../../js/rentals/rental-tenant.js"></script>
+</body></html>
